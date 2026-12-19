@@ -1,0 +1,3744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Natcom Enterprise — Quản lý Giao việc Tuần, Tổng kho & Điều vận Xe</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Carbon surface & ink tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+      --surface-tv: #161616;
+      --surface-tv-card: #262626;
+      --surface-tv-border: #393939;
+      --on-tv: #f4f4f4;
+      --on-tv-muted: #c6c6c6;
+      --error-tv: #ff8389;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* 2. Natcom Brand Orange Customization (WCAG AA compliant) */
+      --brand-orange: #FF6B00;       /* Natcom signature bright orange (6.16:1 with #161616) */
+      --brand-orange-deep: #E65100;  /* Natcom deep orange (borders, large indicators, bars) */
+      --primary: #C2410C;            /* Accessible primary orange (>= 5.1:1 with #ffffff and #f4f4f4) */
+      --on-primary: #ffffff;
+      --primary-container: #FFE8D6;  /* Soft orange 20 for selected rows & tags */
+      --on-primary-container: #161616;
+
+      --secondary: #525252;
+      --tertiary: #198038;           /* Green 60: completed / on-time */
+      --tertiary-container: #DEFBE6;
+      --error: #da1e28;              /* Red 60: overdue / error / locked */
+      --error-container: #FFD7D9;
+      --on-error: #ffffff;
+      --warning: #B45309;            /* Amber 70: passes >= 4.5:1 on white/gray 10 */
+      --warning-container: #FEF3C7;
+
+      /* Map surface colors */
+      --map-ocean: #E6EEF4;
+      --map-land: #EFECE6;
+      --map-border: #8D8D8D;
+      --map-route-outbound: #C2410C;
+      --map-route-inbound: #005D5D;
+      --map-route-delayed: #DA1E28;
+
+      /* Data series */
+      --data-1: #FF6B00;
+      --data-2: #0F62FE;
+      --data-3: #005D5D;
+      --data-4: #6929C4;
+      --data-5: #DA1E28;
+      --data-context: #8D8D8D;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Carbon Shapes */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--brand-orange-deep);
+      --brand-stripe: 4px solid var(--brand-orange);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: var(--tertiary);
+      --focus: var(--primary);
+
+      /* Dashboard Type Scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1vw, 2.15rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.95rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .mono { font-family: var(--font-label); }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      letter-spacing: 0;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+
+    /* Buttons (Carbon square corners) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+    .btn-brand {
+      background: var(--brand-orange);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .btn-brand:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--brand-orange), var(--background) 15%);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error), var(--on-surface) 20%);
+    }
+    .btn-sm {
+      min-height: 32px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 40px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: none;
+      border-bottom: var(--field-rule);
+      border-radius: 0;
+      padding: var(--space-xs) var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .layer .input, .layer .select, .layer .textarea {
+      background: var(--background);
+    }
+    .select { padding-right: var(--space-xl); }
+    .textarea { min-height: 76px; padding-top: var(--space-sm); resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      box-shadow: inset 0 -2px 0 var(--primary);
+      outline: none;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .tag-success { background: var(--tertiary-container); color: var(--on-surface); }
+    .tag-error { background: var(--error-container); color: var(--on-surface); }
+    .tag-warning { background: var(--warning-container); color: var(--on-surface); }
+    .tag-neutral { background: var(--surface-container-high); color: var(--on-surface); }
+    .tag-brand { background: var(--brand-orange); color: var(--on-surface); font-weight: 600; }
+
+    /* Notifications */
+    .notice {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .notice-error { border-left-color: var(--error); background: var(--error-container); }
+    .notice-success { border-left-color: var(--tertiary); background: var(--tertiary-container); }
+    .notice-warning { border-left-color: var(--warning); background: var(--warning-container); }
+
+    /* Login Gate */
+    .login-shell {
+      min-height: 100vh;
+      background: var(--surface-container-low);
+      border-top: var(--brand-stripe);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .login-topbar {
+      background: var(--background);
+      border-bottom: var(--rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-cube {
+      width: 34px;
+      height: 34px;
+      background: var(--brand-orange);
+      color: var(--on-surface);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .login-grid {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .login-card {
+      background: var(--background);
+      border-top: 3px solid var(--brand-orange-deep);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-1);
+    }
+    .login-aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .demo-account-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .demo-account-btn:hover {
+      background: var(--primary-container);
+    }
+
+    /* Language Switcher */
+    .lang-group {
+      display: inline-flex;
+      border: var(--rule);
+      background: var(--background);
+    }
+    .lang-btn {
+      min-height: 36px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn + .lang-btn { border-left: var(--rule); }
+    .lang-btn.active {
+      background: var(--brand-orange);
+      color: var(--on-surface);
+    }
+
+    /* Main App Header & Nav */
+    .corp-header {
+      background: var(--background);
+      border-top: var(--brand-stripe);
+      border-bottom: var(--rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .corp-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-bar {
+      background: var(--surface-container);
+      border-bottom: var(--rule);
+      padding: 0 var(--space-lg);
+    }
+    .nav-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 48px;
+      padding: 0 var(--space-lg);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: 3px solid var(--brand-orange-deep);
+      background: var(--background);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1440px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .kpi-tile.kpi-primary { border-bottom: 3px solid var(--brand-orange-deep); }
+    .kpi-tile.kpi-error { border-bottom: 3px solid var(--error); }
+    .kpi-tile.kpi-success { border-bottom: 3px solid var(--tertiary); }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-tile.kpi-error .kpi-value { color: var(--error); }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: var(--rule);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    .data-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+    .data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: middle;
+    }
+    .data-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .data-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    .data-table tbody tr.is-selected {
+      background: var(--primary-container);
+      outline: 1px solid var(--brand-orange-deep);
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      white-space: nowrap;
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      min-width: 76px;
+      height: 8px;
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--brand-orange-deep);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .prog-fill.is-done { background: var(--tertiary); }
+    .prog-fill.is-late { background: var(--error); }
+
+    /* Editor Panels */
+    .editor-panel {
+      background: var(--surface-container);
+      border-left: 3px solid var(--brand-orange-deep);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .dual-range-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Fleet Split Layout */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    #dispatch-map {
+      width: 100%;
+      height: 480px;
+      min-height: 460px;
+      background-color: var(--map-ocean);
+      background-image:
+        linear-gradient(rgb(141 141 141 / 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(141 141 141 / 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border: var(--rule);
+      z-index: 1;
+    }
+    .leaflet-container { background: transparent; font-family: var(--font-body); }
+    .map-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+
+    /* Analytics Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-box {
+      position: relative;
+      height: 320px;
+      min-height: 300px;
+      width: 100%;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Code Pre Block for Apps Script */
+    .code-box {
+      background: var(--surface-tv);
+      color: var(--on-tv);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      padding: var(--space-md);
+      overflow-x: auto;
+      max-height: 380px;
+      border-left: 3px solid var(--brand-orange);
+      margin: 0;
+    }
+
+    /* Big Screen TV Mode Overlay */
+    .tv-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--surface-tv);
+      color: var(--on-tv);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-lg);
+      gap: var(--space-lg);
+      overflow-y: auto;
+    }
+    .tv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      border-bottom: 3px solid var(--brand-orange);
+      padding-bottom: var(--space-md);
+    }
+    .tv-clock {
+      font-family: var(--font-label);
+      font-size: clamp(1.75rem, 2.5vw, 2.75rem);
+      font-weight: 600;
+      color: var(--brand-orange);
+    }
+    .tv-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .tv-kpi-card {
+      background: var(--surface-tv-card);
+      border-bottom: 4px solid var(--brand-orange);
+      padding: var(--space-lg);
+    }
+    .tv-kpi-val {
+      font-family: var(--font-label);
+      font-size: clamp(2.25rem, 3.4vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+    .tv-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      flex: 1;
+    }
+    .tv-panel {
+      background: var(--surface-tv-card);
+      border: 1px solid var(--surface-tv-border);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+    }
+    .tv-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      color: var(--on-tv-muted);
+      border-bottom: 2px solid var(--surface-tv-border);
+      padding: var(--space-sm);
+    }
+    .tv-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--surface-tv-border);
+    }
+
+    /* Toast */
+    .toast-bar {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 9000;
+      background: var(--on-surface);
+      color: var(--background);
+      border-left: 4px solid var(--brand-orange);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--shadow-2);
+      font-size: 0.875rem;
+      max-width: 420px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .kpi-grid, .tv-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fleet-grid, .charts-grid, .two-col-grid, .tv-split { grid-template-columns: 1fr; }
+      .login-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .kpi-grid, .tv-kpi-grid { grid-template-columns: 1fr; }
+      .filter-bar { grid-template-columns: 1fr; }
+      .corp-header, .nav-bar { padding-left: var(--space-md); padding-right: var(--space-md); }
+      .nav-tab { padding: 0 var(--space-md); font-size: 0.875rem; }
+      #dispatch-map { height: 360px; min-height: 360px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN GATE ==================== -->
+  <section id="login-gate" class="login-shell" aria-label="Đăng nhập hệ thống Natcom">
+    <header class="login-topbar">
+      <div class="brand-mark">
+        <div class="brand-cube" aria-hidden="true">N</div>
+        <div>
+          <div class="label" id="login-brand-kicker">TẬP ĐOÀN NATCOM · HÀI HÒA & KỶ LUẬT VẬN HÀNH</div>
+          <h1 class="headline" style="font-size: 1.25rem;" id="login-brand-title"><strong>NATCOM</strong> Logistics & Weekly Operations</h1>
+        </div>
+      </div>
+      <div class="lang-group" role="group" aria-label="Ngôn ngữ">
+        <button type="button" id="login-lang-vi" class="lang-btn active" onclick="setLanguage('vi')">VI</button>
+        <button type="button" id="login-lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        <button type="button" id="login-lang-ht" class="lang-btn" onclick="setLanguage('ht')">HT</button>
+      </div>
+    </header>
+
+    <main class="login-grid">
+      <div class="login-card">
+        <div class="label" id="login-card-kicker">XÁC THỰC BẮT BUỘC · RBAC</div>
+        <h2 class="headline" style="font-size: var(--display-size); margin-top: var(--space-xs); margin-bottom: var(--space-sm);" id="login-heading">
+          Đăng nhập <strong>Điều hành Tổng kho</strong>
+        </h2>
+        <p style="color: var(--on-surface-variant); margin-top: 0; margin-bottom: var(--space-lg);" id="login-subtitle">
+          Mọi phiên đăng nhập (thành công hoặc thất bại) đều được ghi nhận vào Nhật ký Kiểm tra (Login Audit Log) do Admin giám sát.
+        </p>
+
+        <div id="login-error" class="notice notice-error hidden" style="margin-bottom: var(--space-md);" role="alert"></div>
+
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="field-group">
+            <label for="login-username" class="field-label" id="lbl-login-user">Tên đăng nhập</label>
+            <input id="login-username" type="text" class="input" autocomplete="username" required>
+          </div>
+          <div class="field-group">
+            <label for="login-password" class="field-label" id="lbl-login-pass">Mật khẩu</label>
+            <input id="login-password" type="password" class="input" autocomplete="current-password" required>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="submit" class="btn btn-primary" id="btn-login-submit">
+              <i data-lucide="log-in" style="width:18px;height:18px;"></i>
+              <span id="txt-login-submit">Đăng nhập hệ thống</span>
+            </button>
+            <button type="button" id="demo-accounts-toggle" class="btn btn-secondary" onclick="toggleDemoAccounts()">
+              <i data-lucide="users" style="width:18px;height:18px;"></i>
+              <span id="txt-demo-toggle">Tài khoản thử nghiệm theo vai trò</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="demo-accounts-panel" class="layer hidden" style="margin-top: var(--space-lg);">
+          <div class="label" style="margin-bottom: var(--space-sm);" id="txt-demo-hint">Chọn nhanh tài khoản (Mật khẩu mặc định: Natcom2027@)</div>
+          <div style="display: grid; gap: var(--space-xs);" id="demo-accounts-list"></div>
+        </div>
+      </div>
+
+      <aside class="login-aside">
+        <div class="layer" style="border-left: 3px solid var(--brand-orange-deep);">
+          <div class="label" id="login-aside-kicker">PHẠM VI KIỂM SOÁT HỆ THỐNG</div>
+          <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.0625rem;" id="login-aside-title">Phân quyền 4 cấp & Chu kỳ KPI Tuần</h3>
+          <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: var(--space-xs); color: var(--on-surface-variant);" id="login-aside-list">
+            <li><strong>Admin:</strong> Quản trị tài khoản, khóa/mở khóa, phân quyền Phó phòng, Trưởng kho, 5 Nhân viên, kiểm tra Login Audit Log và cấu hình Google Sheets.</li>
+            <li><strong>Phó phòng:</strong> Giao việc theo tuần, cập nhật lộ trình xe (xuất phát, vị trí hiện tại, giờ dự kiến/thực tế quay về) và xử lý điểm nghẽn vận chuyển.</li>
+            <li><strong>Trưởng kho:</strong> Điều phối xuất/nhập tại Tổng kho, cập nhật tiến độ công việc và ghi nhận nguyên nhân tồn việc tại kho.</li>
+            <li><strong>5 Nhân viên (NV1–NV5):</strong> Theo dõi đầu việc được giao trong tuần, cập nhật % tiến độ, ghi chú và nguyên nhân phát sinh.</li>
+          </ul>
+        </div>
+        <div class="layer">
+          <div class="label" id="login-kpi-kicker">CHỈ SỐ CỐT LÕI ÁP DỤNG</div>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="login-kpi-desc">
+            Áp dụng khung quản trị KPI theo tuần (Task Completion Rate, On-time Rate, Fleet Inbound/Outbound, Overdue Count) kết hợp phân tích nguyên nhân gốc rễ và tuyến vận chuyển lâu trên toàn mạng lưới Natcom Haiti.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer style="padding: var(--space-md) var(--space-lg); border-top: var(--rule); background: var(--background); font-size: 0.8125rem; color: var(--on-surface-variant);">
+      <span id="login-footer-text">Natcom Logistics Command · Chu kỳ vận hành Tuần 51/2026 · Dữ liệu lưu cục bộ qua Sandbox API & sẵn sàng đồng bộ Google Sheets.</span>
+    </footer>
+  </section>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div id="app-shell" class="hidden">
+    <header class="corp-header">
+      <div class="corp-header-inner">
+        <div class="brand-mark">
+          <div class="brand-cube" aria-hidden="true">N</div>
+          <div>
+            <div class="label" id="hdr-kicker">TẬP ĐOÀN NATCOM · ĐIỀU HÀNH TỔNG KHO & GIAO VIỆC TUẦN</div>
+            <h1 class="headline" style="font-size: 1.3rem;" id="hdr-title"><strong>NATCOM</strong> Central Warehouse & Fleet Command</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span class="tag tag-brand" id="header-week-badge">W51 · 2026</span>
+          <span class="tag tag-neutral" id="header-sync-badge">Sheets: Cục bộ</span>
+
+          <div class="lang-group" role="group" aria-label="Language">
+            <button type="button" id="lang-vi" class="lang-btn active" onclick="setLanguage('vi')">VI</button>
+            <button type="button" id="lang-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+            <button type="button" id="lang-ht" class="lang-btn" onclick="setLanguage('ht')">HT</button>
+          </div>
+
+          <button type="button" class="btn btn-brand btn-sm" onclick="openTvMode()" id="btn-tv-mode">
+            <i data-lucide="tv" style="width:16px;height:16px;"></i>
+            <span id="txt-tv-mode">Màn hình TV</span>
+          </button>
+
+          <div style="display: inline-flex; align-items: center; gap: var(--space-xs); padding: 0 var(--space-sm); border-left: var(--rule);">
+            <div>
+              <div style="font-weight: 600; font-size: 0.875rem; line-height: 1.2;" id="header-user-name">Admin</div>
+              <div class="label" style="font-size: 0.68rem;" id="header-user-role">ADMIN</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="logoutUser()" id="btn-logout">
+              <i data-lucide="log-out" style="width:16px;height:16px;"></i>
+              <span id="txt-logout">Thoát</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Điều hướng chính">
+      <div class="nav-bar-inner">
+        <button type="button" id="nav-tasks" class="nav-tab is-active" onclick="switchView('tasks')">
+          <i data-lucide="clipboard-check" style="width:17px;height:17px;"></i>
+          <span id="txt-nav-tasks">Giao việc Tuần & KPI</span>
+        </button>
+        <button type="button" id="nav-fleet" class="nav-tab" onclick="switchView('fleet')">
+          <i data-lucide="truck" style="width:17px;height:17px;"></i>
+          <span id="txt-nav-fleet">Bản đồ Điều vận Xe</span>
+        </button>
+        <button type="button" id="nav-analytics" class="nav-tab" onclick="switchView('analytics')">
+          <i data-lucide="bar-chart-3" style="width:17px;height:17px;"></i>
+          <span id="txt-nav-analytics">Phân tích Tồn việc & Vận chuyển</span>
+        </button>
+        <button type="button" id="nav-admin" class="nav-tab" onclick="switchView('admin')">
+          <i data-lucide="shield-check" style="width:17px;height:17px;"></i>
+          <span id="txt-nav-admin">Phân quyền & Audit Log</span>
+        </button>
+        <button type="button" id="nav-sync" class="nav-tab" onclick="switchView('sync')">
+          <i data-lucide="sheet" style="width:17px;height:17px;"></i>
+          <span id="txt-nav-sync">Google Sheets Sync</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="page-grid">
+
+      <!-- ==================== VIEW 1: WEEKLY TASKS & KPI ==================== -->
+      <section id="view-tasks" aria-labelledby="tasks-section-heading">
+        <div class="filter-bar">
+          <div class="field-group">
+            <label for="filter-week" class="field-label" id="lbl-filter-week">Tuần làm việc</label>
+            <select id="filter-week" class="select" onchange="renderTasksView()">
+              <option value="ALL">Tất cả tuần (W49–W52)</option>
+              <option value="W49">Tuần 49 (30/11–06/12)</option>
+              <option value="W50">Tuần 50 (07/12–13/12)</option>
+              <option value="W51" selected>Tuần 51 (14/12–20/12)</option>
+              <option value="W52">Tuần 52 (21/12–27/12)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-role" class="field-label" id="lbl-filter-role">Vai trò / Nhân sự</label>
+            <select id="filter-role" class="select" onchange="renderTasksView()">
+              <option value="ALL">Tất cả vai trò</option>
+              <option value="phophong">Phó phòng</option>
+              <option value="truongkho">Trưởng kho</option>
+              <option value="nv1">Nhân viên 1 (NV01)</option>
+              <option value="nv2">Nhân viên 2 (NV02)</option>
+              <option value="nv3">Nhân viên 3 (NV03)</option>
+              <option value="nv4">Nhân viên 4 (NV04)</option>
+              <option value="nv5">Nhân viên 5 (NV05)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-status" class="field-label" id="lbl-filter-status">Trạng thái</label>
+            <select id="filter-status" class="select" onchange="renderTasksView()">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="completed">Hoàn thành</option>
+              <option value="in_progress">Đang thực hiện</option>
+              <option value="pending">Chờ xử lý</option>
+              <option value="overdue">Quá hạn / Tồn đọng</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="filter-search" class="field-label" id="lbl-filter-search">Tìm kiếm công việc</label>
+            <input id="filter-search" type="search" class="input" oninput="renderTasksView()" placeholder="Mã, nội dung, ghi chú…">
+          </div>
+          <button type="button" id="btn-new-task" class="btn btn-primary" onclick="openNewTaskEditor()">
+            <i data-lucide="plus" style="width:17px;height:17px;"></i>
+            <span id="txt-new-task">Giao việc mới</span>
+          </button>
+        </div>
+
+        <!-- 4 Core KPIs -->
+        <div class="kpi-grid" style="margin-top: var(--space-lg); margin-bottom: var(--space-lg);">
+          <article class="kpi-tile kpi-primary">
+            <div class="label" id="lbl-kpi-1">TỶ LỆ HOÀN THÀNH</div>
+            <div class="kpi-value" id="kpi-completion-val">0%</div>
+            <div class="kpi-sub" id="kpi-completion-sub">0 / 0 đầu việc · Mục tiêu ≥ 85%</div>
+          </article>
+          <article class="kpi-tile kpi-success">
+            <div class="label" id="lbl-kpi-2">TỶ LỆ ĐÚNG HẠN</div>
+            <div class="kpi-value" id="kpi-ontime-val">0%</div>
+            <div class="kpi-sub" id="kpi-ontime-sub">0 / 0 hoàn thành đúng hạn</div>
+          </article>
+          <article class="kpi-tile">
+            <div class="label" id="lbl-kpi-3">SỐ XE NHẬP / XUẤT</div>
+            <div class="kpi-value" id="kpi-fleet-val">0</div>
+            <div class="kpi-sub" id="kpi-fleet-sub">0 Nhập · 0 Xuất</div>
+          </article>
+          <article class="kpi-tile kpi-error">
+            <div class="label" id="lbl-kpi-4">VIỆC QUÁ HẠN</div>
+            <div class="kpi-value" id="kpi-overdue-val">0</div>
+            <div class="kpi-sub" id="kpi-overdue-sub">Cần xử lý ngay</div>
+          </article>
+        </div>
+
+        <!-- Inline Task Editor (hidden until Add/Edit) -->
+        <div id="task-editor-panel" class="editor-panel hidden">
+          <div class="section-head">
+            <h3 class="headline" style="font-size: var(--subhead-size);" id="task-editor-title"><strong>Cập nhật</strong> Công việc Tuần</h3>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="closeTaskEditor()">
+              <i data-lucide="x" style="width:16px;height:16px;"></i>
+              <span id="txt-close-task-editor">Đóng</span>
+            </button>
+          </div>
+          <div id="task-editor-msg" class="notice hidden" style="margin-bottom: var(--space-md);"></div>
+          <input type="hidden" id="task-edit-id">
+          <div class="editor-grid">
+            <div class="field-group" style="grid-column: span 2;">
+              <label for="task-edit-title" class="field-label" id="lbl-te-title">Nội dung công việc</label>
+              <input id="task-edit-title" type="text" class="input">
+            </div>
+            <div class="field-group">
+              <label for="task-edit-assignee" class="field-label" id="lbl-te-assignee">Phân công (Vai trò)</label>
+              <select id="task-edit-assignee" class="select"></select>
+            </div>
+            <div class="field-group">
+              <label for="task-edit-week" class="field-label" id="lbl-te-week">Tuần</label>
+              <select id="task-edit-week" class="select">
+                <option value="W49">W49</option>
+                <option value="W50">W50</option>
+                <option value="W51">W51</option>
+                <option value="W52">W52</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="task-edit-priority" class="field-label" id="lbl-te-priority">Mức độ ưu tiên</label>
+              <select id="task-edit-priority" class="select">
+                <option value="critical">Khẩn cấp (Critical)</option>
+                <option value="high">Cao (High)</option>
+                <option value="medium">Trung bình (Medium)</option>
+                <option value="low">Thấp (Low)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="task-edit-deadline" class="field-label" id="lbl-te-deadline">Hạn chót</label>
+              <input id="task-edit-deadline" type="date" class="input">
+            </div>
+            <div class="field-group">
+              <label for="task-edit-status" class="field-label" id="lbl-te-status">Trạng thái</label>
+              <select id="task-edit-status" class="select">
+                <option value="pending">Chờ xử lý</option>
+                <option value="in_progress">Đang thực hiện</option>
+                <option value="completed">Hoàn thành</option>
+                <option value="overdue">Quá hạn / Tồn đọng</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="task-edit-progress-slider" class="field-label" id="lbl-te-progress">Tiến độ (%)</label>
+              <div class="dual-range-row">
+                <input id="task-edit-progress-slider" type="range" min="0" max="100" step="5" class="range-input" oninput="syncTaskProgressFromSlider(this.value)">
+                <input id="task-edit-progress-num" type="number" min="0" max="100" class="input mono" oninput="syncTaskProgressFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="task-edit-cause" class="field-label" id="lbl-te-cause">Nguyên nhân tồn việc</label>
+              <select id="task-edit-cause" class="select">
+                <option value="none">Không có (Đúng tiến độ)</option>
+                <option value="stock_shortage">Thiếu hàng</option>
+                <option value="pending_docs">Chờ chứng từ</option>
+                <option value="staff_overload">Quá tải nhân sự</option>
+                <option value="dispatch_delay">Chậm điều phối</option>
+                <option value="warehouse_incident">Sự cố kho</option>
+              </select>
+            </div>
+            <div class="field-group" style="grid-column: span 2;">
+              <label for="task-edit-notes" class="field-label" id="lbl-te-notes">Ghi chú vận hành</label>
+              <input id="task-edit-notes" type="text" class="input">
+            </div>
+            <div style="display: flex; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="saveTaskEditor()">
+                <i data-lucide="save" style="width:16px;height:16px;"></i>
+                <span id="txt-save-task">Lưu công việc</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 class="headline" id="tasks-section-heading" style="font-size: var(--headline-size);">
+              Danh sách <strong>Công việc theo Tuần</strong>
+            </h2>
+            <span class="label" id="tasks-section-sub">THEO DÕI TIẾN ĐỘ, HẠN CHÓT VÀ NGUYÊN NHÂN TỒN ĐỌNG</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportTasksCsv()">
+            <i data-lucide="download" style="width:15px;height:15px;"></i>
+            <span id="txt-export-tasks">Xuất CSV</span>
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th id="th-t-title">Mã & Công việc</th>
+                <th id="th-t-role">Phụ trách</th>
+                <th id="th-t-week">Tuần</th>
+                <th id="th-t-prio">Ưu tiên</th>
+                <th id="th-t-deadline">Hạn chót</th>
+                <th id="th-t-status">Trạng thái</th>
+                <th id="th-t-prog">Tiến độ</th>
+                <th id="th-t-cause">Nguyên nhân tồn</th>
+                <th id="th-t-notes">Ghi chú</th>
+                <th id="th-t-action">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-tbody"></tbody>
+          </table>
+        </div>
+        <div id="tasks-empty" class="notice hidden" style="margin-top: var(--space-md);"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: FLEET DISPATCH & MAP ==================== -->
+      <section id="view-fleet" class="hidden" aria-labelledby="fleet-section-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="headline" id="fleet-section-heading" style="font-size: var(--headline-size);">
+              Bản đồ <strong>Điều vận Xe Tổng kho ↔ Chi nhánh</strong>
+            </h2>
+            <span class="label" id="fleet-section-sub">PORT-AU-PRINCE CENTRAL HUB · CẬP NHẬT LỘ TRÌNH DO PHÓ PHÒNG QUẢN LÝ</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+            <div class="field-group">
+              <label for="fleet-filter-type" class="field-label" id="lbl-fleet-filter">Lọc tuyến xe</label>
+              <select id="fleet-filter-type" class="select" onchange="renderFleetView()">
+                <option value="ALL">Tất cả (Nhập & Xuất)</option>
+                <option value="outbound">Xuất hàng (Tổng kho → CN)</option>
+                <option value="inbound">Nhập hàng (CN/Cảng → Tổng kho)</option>
+                <option value="delayed">Đang chậm tuyến</option>
+              </select>
+            </div>
+            <button type="button" id="fleet-btn-new" class="btn btn-primary" onclick="openNewFleetTrip()">
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+              <span id="txt-new-trip">Điều xe mới</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fleet-grid">
+          <div>
+            <div id="dispatch-map"></div>
+            <div class="map-legend-row" id="fleet-map-legend">
+              <span><span class="legend-dot" style="background: var(--brand-orange);"></span><span id="leg-hub">Tổng kho Natcom (Tabarre)</span></span>
+              <span><span class="legend-dot" style="background: var(--map-route-outbound);"></span><span id="leg-out">Tuyến Xuất hàng</span></span>
+              <span><span class="legend-dot" style="background: var(--map-route-inbound);"></span><span id="leg-in">Tuyến Nhập hàng</span></span>
+              <span><span class="legend-dot" style="background: var(--map-route-delayed);"></span><span id="leg-delay">Tuyến chậm / Ùn tắc</span></span>
+            </div>
+          </div>
+
+          <aside id="fleet-editor-panel" class="layer" style="border-left: 3px solid var(--brand-orange-deep);">
+            <div class="label" id="lbl-fe-kicker">BẢNG CẬP NHẬT LỘ TRÌNH · PHÓ PHÒNG</div>
+            <h3 style="margin: var(--space-xs) 0 var(--space-md); font-size: 1.0625rem;" id="lbl-fe-title">Cập nhật vị trí & Giờ quay về</h3>
+            <div id="fleet-editor-msg" class="notice hidden" style="margin-bottom: var(--space-md);"></div>
+
+            <input type="hidden" id="fleet-edit-id">
+            <div class="editor-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="field-group">
+                <label for="fleet-edit-plate" class="field-label" id="lbl-fe-plate">Biển số / Mã xe</label>
+                <input id="fleet-edit-plate" type="text" class="input mono">
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-type" class="field-label" id="lbl-fe-type">Loại chuyến</label>
+                <select id="fleet-edit-type" class="select">
+                  <option value="outbound">Xuất hàng (Outbound)</option>
+                  <option value="inbound">Nhập hàng (Inbound)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-branch" class="field-label" id="lbl-fe-branch">Chi nhánh</label>
+                <select id="fleet-edit-branch" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-driver" class="field-label" id="lbl-fe-driver">Tài xế</label>
+                <input id="fleet-edit-driver" type="text" class="input">
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-departure" class="field-label" id="lbl-fe-dep">Giờ xuất phát</label>
+                <input id="fleet-edit-departure" type="text" class="input mono" placeholder="06:30">
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-status" class="field-label" id="lbl-fe-status">Trạng thái chuyến</label>
+                <select id="fleet-edit-status" class="select">
+                  <option value="en_route">Đang di chuyển</option>
+                  <option value="at_branch">Đang giao/nhận tại CN</option>
+                  <option value="returning">Đang quay về kho</option>
+                  <option value="returned">Đã về tổng kho</option>
+                  <option value="delayed">Chậm tuyến</option>
+                </select>
+              </div>
+              <div class="field-group" style="grid-column: span 2;">
+                <label for="fleet-edit-location" class="field-label" id="lbl-fe-loc">Vị trí hiện tại</label>
+                <input id="fleet-edit-location" type="text" class="input">
+              </div>
+              <div class="field-group" style="grid-column: span 2;">
+                <label for="fleet-edit-progress-slider" class="field-label" id="lbl-fe-prog">Tiến độ lộ trình (%)</label>
+                <div class="dual-range-row">
+                  <input id="fleet-edit-progress-slider" type="range" min="0" max="100" step="5" class="range-input" oninput="syncFleetProgressFromSlider(this.value)">
+                  <input id="fleet-edit-progress-num" type="number" min="0" max="100" class="input mono" oninput="syncFleetProgressFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-eta" class="field-label" id="lbl-fe-eta">Dự kiến quay về (ETA)</label>
+                <input id="fleet-edit-eta" type="text" class="input mono" placeholder="16:30">
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-ata" class="field-label" id="lbl-fe-ata">Thực tế quay về (ATA)</label>
+                <input id="fleet-edit-ata" type="text" class="input mono" placeholder="--:--">
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-planned-hrs" class="field-label" id="lbl-fe-phrs">TG dự kiến (giờ)</label>
+                <input id="fleet-edit-planned-hrs" type="number" step="0.5" min="1" class="input mono">
+              </div>
+              <div class="field-group">
+                <label for="fleet-edit-actual-hrs" class="field-label" id="lbl-fe-ahrs">TG thực tế (giờ)</label>
+                <input id="fleet-edit-actual-hrs" type="number" step="0.5" min="0" class="input mono">
+              </div>
+              <div class="field-group" style="grid-column: span 2;">
+                <label for="fleet-edit-notes" class="field-label" id="lbl-fe-notes">Ghi chú điều vận / Lý do chậm</label>
+                <input id="fleet-edit-notes" type="text" class="input">
+              </div>
+            </div>
+            <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm);">
+              <button type="button" id="fleet-btn-save" class="btn btn-primary" onclick="saveFleetTrip()">
+                <i data-lucide="navigation" style="width:16px;height:16px;"></i>
+                <span id="txt-save-fleet">Cập nhật lộ trình</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="table-wrap" style="margin-top: var(--space-lg);">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th id="th-f-plate">Mã xe</th>
+                <th id="th-f-type">Loại</th>
+                <th id="th-f-route">Tuyến Tổng kho ↔ CN</th>
+                <th id="th-f-driver">Tài xế</th>
+                <th id="th-f-dep">Xuất phát</th>
+                <th id="th-f-loc">Vị trí hiện tại</th>
+                <th id="th-f-eta">DK quay về</th>
+                <th id="th-f-ata">TT quay về</th>
+                <th id="th-f-dur">TG vận chuyển</th>
+                <th id="th-f-status">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: ANALYTICS & EVALUATION ==================== -->
+      <section id="view-analytics" class="hidden" aria-labelledby="analytics-section-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="headline" id="analytics-section-heading" style="font-size: var(--headline-size);">
+              Phân tích <strong>Nguyên nhân Tồn việc, Tuyến Vận chuyển lâu & Đánh giá</strong>
+            </h2>
+            <span class="label" id="analytics-week-label">TỔNG HỢP DỮ LIỆU THỰC TẾ TOÀN HỆ THỐNG NATCOM</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <article class="layer">
+            <h3 style="margin: 0 0 var(--space-xs); font-size: 1rem;" id="chart-1-title">Nguyên nhân Tồn việc & Trễ hạn</h3>
+            <div class="label" style="margin-bottom: var(--space-sm);" id="chart-1-unit">SỐ ĐẦU VIỆC THEO NHÓM NGUYÊN NHÂN</div>
+            <div class="chart-box">
+              <canvas id="chart-causes"></canvas>
+            </div>
+          </article>
+
+          <article class="layer">
+            <h3 style="margin: 0 0 var(--space-xs); font-size: 1rem;" id="chart-2-title">Thời gian Vận chuyển Thực tế vs Dự kiến</h3>
+            <div class="label" style="margin-bottom: var(--space-sm);" id="chart-2-unit">ĐƠN VỊ: GIỜ (PHÁT HIỆN TUYẾN CHẬM)</div>
+            <div class="chart-box">
+              <canvas id="chart-transit"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: var(--space-lg);">
+          <div>
+            <div class="section-head">
+              <h3 class="headline" style="font-size: var(--subhead-size);" id="tbl-causes-title">Tổng hợp <strong>Nguyên nhân Tồn việc</strong></h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th id="th-c-name">Nguyên nhân</th>
+                    <th class="num-col" id="th-c-cnt">Số việc</th>
+                    <th class="num-col" id="th-c-pct">Tỷ trọng</th>
+                    <th id="th-c-action">Khuyến nghị xử lý</th>
+                  </tr>
+                </thead>
+                <tbody id="causes-summary-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3 class="headline" style="font-size: var(--subhead-size);" id="tbl-transit-title">Phân tích <strong>Tuyến Vận chuyển lâu</strong></h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th id="th-tr-branch">Chi nhánh / Tuyến</th>
+                    <th class="num-col" id="th-tr-plan">DK (giờ)</th>
+                    <th class="num-col" id="th-tr-act">TT (giờ)</th>
+                    <th class="num-col" id="th-tr-diff">Chênh lệch</th>
+                    <th id="th-tr-flag">Cảnh báo</th>
+                  </tr>
+                </thead>
+                <tbody id="long-transit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: var(--space-lg);">
+          <div>
+            <div class="section-head">
+              <h3 class="headline" style="font-size: var(--subhead-size);" id="tbl-staff-eval-title">Đánh giá Hiệu suất <strong>Theo Nhân sự</strong></h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th id="th-se-name">Nhân sự & Vai trò</th>
+                    <th class="num-col" id="th-se-total">Được giao</th>
+                    <th class="num-col" id="th-se-comp">Hoàn thành</th>
+                    <th class="num-col" id="th-se-ontime">Đúng hạn</th>
+                    <th class="num-col" id="th-se-over">Quá hạn</th>
+                    <th id="th-se-rate">Xếp loại</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-eval-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3 class="headline" style="font-size: var(--subhead-size);" id="tbl-branch-eval-title">Đánh giá Hiệu suất <strong>Theo Chi nhánh</strong></h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th id="th-be-branch">Chi nhánh</th>
+                    <th class="num-col" id="th-be-trips">Chuyến xe</th>
+                    <th class="num-col" id="th-be-sla">Đúng giờ (%)</th>
+                    <th class="num-col" id="th-be-avg">TB thực tế</th>
+                    <th id="th-be-status">Đánh giá</th>
+                  </tr>
+                </thead>
+                <tbody id="branch-eval-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer" style="margin-top: var(--space-lg);">
+          <div class="label" id="analytics-source-kicker">CƠ SỞ PHƯƠNG PHÁP ĐÁNH GIÁ</div>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.875rem; color: var(--on-surface-variant);" id="analytics-source-note">
+            Khung đánh giá tuân thủ nguyên tắc 3–5 chỉ số cốt lõi theo chu kỳ tuần (Weekly Cadence) từ Quire.io, Teamwork.com, EMPCloud và Spider Strategies: Tỷ lệ hoàn thành = (Việc xong / Tổng việc giao); Tỷ lệ đúng hạn = (Việc xong đúng hạn / Tổng việc đã xong), gắn trách nhiệm từng Owner và ngưỡng cảnh báo tuyến vận chuyển vượt chuẩn.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: ADMIN RBAC & LOGIN AUDIT LOG ==================== -->
+      <section id="view-admin" class="hidden" aria-labelledby="admin-section-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="headline" id="admin-section-heading" style="font-size: var(--headline-size);">
+              Quản trị <strong>Tài khoản, Phân quyền & Nhật ký Đăng nhập</strong>
+            </h2>
+            <span class="label" id="admin-section-sub">CHỈ ADMIN TOÀN QUYỀN THÊM / KHÓA TÀI KHOẢN VÀ KIỂM TRA AUDIT LOG</span>
+          </div>
+        </div>
+
+        <div id="admin-restricted-notice" class="notice notice-error hidden" style="margin-bottom: var(--space-lg);"></div>
+
+        <div id="admin-content-wrap">
+          <div class="editor-panel">
+            <h3 style="margin: 0 0 var(--space-md); font-size: 1rem;" id="lbl-add-user-title">Thêm tài khoản mới (Chỉ Admin)</h3>
+            <div id="user-create-msg" class="notice hidden" style="margin-bottom: var(--space-md);"></div>
+            <form id="user-create-form" onsubmit="handleCreateUser(event)" class="editor-grid">
+              <div class="field-group">
+                <label for="new-user-username" class="field-label" id="lbl-nu-user">Tên đăng nhập</label>
+                <input id="new-user-username" type="text" class="input mono" required>
+              </div>
+              <div class="field-group">
+                <label for="new-user-fullname" class="field-label" id="lbl-nu-name">Họ và tên</label>
+                <input id="new-user-fullname" type="text" class="input" required>
+              </div>
+              <div class="field-group">
+                <label for="new-user-role" class="field-label" id="lbl-nu-role">Phân quyền vai trò</label>
+                <select id="new-user-role" class="select">
+                  <option value="phophong">Phó phòng</option>
+                  <option value="truongkho">Trưởng kho</option>
+                  <option value="nv1">Nhân viên 1 (NV01)</option>
+                  <option value="nv2">Nhân viên 2 (NV02)</option>
+                  <option value="nv3">Nhân viên 3 (NV03)</option>
+                  <option value="nv4">Nhân viên 4 (NV04)</option>
+                  <option value="nv5">Nhân viên 5 (NV05)</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="new-user-area" class="field-label" id="lbl-nu-area">Bộ phận / Khu vực</label>
+                <input id="new-user-area" type="text" class="input" required>
+              </div>
+              <div class="field-group">
+                <label for="new-user-password" class="field-label" id="lbl-nu-pass">Mật khẩu khởi tạo</label>
+                <input id="new-user-password" type="text" class="input mono" required>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="user-plus" style="width:16px;height:16px;"></i>
+                <span id="txt-add-user-btn">Tạo tài khoản</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="section-head" style="margin-top: var(--space-lg);">
+            <h3 class="headline" style="font-size: var(--subhead-size);" id="lbl-users-table-title">Danh sách <strong>Tài khoản & Phân quyền</strong></h3>
+          </div>
+          <div class="table-wrap" style="margin-bottom: var(--space-xl);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th id="th-u-user">Username</th>
+                  <th id="th-u-name">Họ tên</th>
+                  <th id="th-u-role">Vai trò</th>
+                  <th id="th-u-area">Bộ phận</th>
+                  <th id="th-u-status">Trạng thái</th>
+                  <th id="th-u-last">Đăng nhập gần nhất</th>
+                  <th id="th-u-action">Kiểm soát Admin</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h3 class="headline" style="font-size: var(--subhead-size);" id="lbl-audit-table-title">Nhật ký <strong>Đăng nhập Hệ thống (Login Audit Log)</strong></h3>
+              <span class="label" id="lbl-audit-sub">GHI NHẬN THỜI GIAN, VAI TRÒ VÀ TRẠNG THÁI THÀNH CÔNG / THẤT BẠI</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportAuditCsv()">
+              <i data-lucide="download" style="width:15px;height:15px;"></i>
+              <span id="txt-export-audit">Xuất CSV Audit</span>
+            </button>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label for="audit-filter-user" class="field-label" id="lbl-af-user">Lọc theo người dùng</label>
+              <select id="audit-filter-user" class="select" onchange="renderAuditTable()"></select>
+            </div>
+            <div class="field-group">
+              <label for="audit-filter-status" class="field-label" id="lbl-af-status">Trạng thái đăng nhập</label>
+              <select id="audit-filter-status" class="select" onchange="renderAuditTable()">
+                <option value="ALL">Tất cả</option>
+                <option value="success">Thành công</option>
+                <option value="failed">Thất bại</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="audit-filter-date" class="field-label" id="lbl-af-date">Lọc theo ngày</label>
+              <input id="audit-filter-date" type="date" class="input" onchange="renderAuditTable()">
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="clearAuditFilters()">
+              <span id="txt-af-clear">Xóa lọc</span>
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th id="th-a-time">Thời gian</th>
+                  <th id="th-a-user">Tên đăng nhập</th>
+                  <th id="th-a-name">Họ tên</th>
+                  <th id="th-a-role">Vai trò</th>
+                  <th id="th-a-status">Trạng thái</th>
+                  <th id="th-a-detail">Chi tiết sự kiện</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: GOOGLE SHEETS & APPS SCRIPT SYNC ==================== -->
+      <section id="view-sync" class="hidden" aria-labelledby="sync-section-heading">
+        <div class="section-head">
+          <div>
+            <h2 class="headline" id="sync-section-heading" style="font-size: var(--headline-size);">
+              Kết nối <strong>Google Sheets qua Google Apps Script</strong>
+            </h2>
+            <span class="label" id="sync-section-sub">KIẾN TRÚC GITHUB PAGES + APPS SCRIPT WEB APP · CHỐNG LỖI CORS & REDIRECT</span>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="layer">
+            <h3 style="margin: 0 0 var(--space-sm); font-size: 1rem;" id="lbl-gas-config-title">Cấu hình Web App URL (/exec)</h3>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: 0;" id="lbl-gas-config-desc">
+              Dán đường dẫn Web App đã triển khai từ Google Apps Script. Khi gửi POST từ web tĩnh (GitHub Pages), hệ thống tự động dùng header text/plain;charset=utf-8 và redirect: follow để tránh preflight OPTIONS gây lỗi CORS.
+            </p>
+            <div id="gas-status-msg" class="notice hidden" style="margin-bottom: var(--space-md);"></div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div class="field-group">
+                <label for="gas-url-input" class="field-label" id="lbl-gas-url">URL Google Apps Script Web App</label>
+                <input id="gas-url-input" type="text" class="input mono" placeholder="script.google.com/macros/s/.../exec">
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm);">
+                <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                  <input type="checkbox" id="gas-sync-tasks" checked>
+                  <span id="lbl-sync-sheet-1">Sheet: Tasks (Giao việc)</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                  <input type="checkbox" id="gas-sync-fleet" checked>
+                  <span id="lbl-sync-sheet-2">Sheet: Fleet (Điều vận xe)</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                  <input type="checkbox" id="gas-sync-users" checked>
+                  <span id="lbl-sync-sheet-3">Sheet: Users (Phân quyền)</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--space-xs); cursor: pointer;">
+                  <input type="checkbox" id="gas-sync-audit" checked>
+                  <span id="lbl-sync-sheet-4">Sheet: AuditLogs (Đăng nhập)</span>
+                </label>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-primary" onclick="saveGasConfig()">
+                  <i data-lucide="save" style="width:16px;height:16px;"></i>
+                  <span id="txt-gas-save">Lưu cấu hình</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="syncPushToSheets()">
+                  <i data-lucide="upload-cloud" style="width:16px;height:16px;"></i>
+                  <span id="txt-gas-push">Đẩy lên Google Sheets</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="syncPullFromSheets()">
+                  <i data-lucide="download-cloud" style="width:16px;height:16px;"></i>
+                  <span id="txt-gas-pull">Tải từ Sheets</span>
+                </button>
+                <button type="button" class="btn btn-ghost" onclick="exportAllJsonBackup()">
+                  <i data-lucide="file-json" style="width:16px;height:16px;"></i>
+                  <span id="txt-gas-backup">Xuất JSON Backup</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="layer">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <h3 style="margin: 0; font-size: 1rem;" id="lbl-gas-code-title">Mã mẫu Google Apps Script (Code.gs)</h3>
+              <button type="button" class="btn btn-brand btn-sm" onclick="copyGasCode()">
+                <i data-lucide="copy" style="width:15px;height:15px;"></i>
+                <span id="txt-copy-gs">Sao chép Code.gs</span>
+              </button>
+            </div>
+            <div id="gas-copy-msg" class="notice notice-success hidden" style="margin-bottom: var(--space-sm);"></div>
+            <pre id="gas-code-pre" class="code-box"></pre>
+            <div style="margin-top: var(--space-sm); font-size: 0.8125rem; color: var(--on-surface-variant);" id="lbl-gas-deploy-note">
+              Triển khai: Deploy → New deployment → Web app → Execute as: Me → Who has access: Anyone. Khi sửa code .gs phải tạo New version.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== BIG SCREEN TV MODE OVERLAY ==================== -->
+  <section id="tv-mode-overlay" class="tv-overlay hidden" aria-label="Chế độ Màn hình lớn TV Tổng kho">
+    <div class="tv-header">
+      <div class="brand-mark">
+        <div class="brand-cube" style="width: 48px; height: 48px; font-size: 1.5rem;" aria-hidden="true">N</div>
+        <div>
+          <div class="label" style="color: var(--brand-orange); font-size: 0.875rem;" id="tv-kicker">NATCOM CENTRAL WAREHOUSE · LIVE OPERATIONS DISPLAY</div>
+          <h2 class="headline" style="font-size: clamp(1.5rem, 2.2vw, 2.25rem); color: var(--on-tv);" id="tv-title">
+            <strong>BẢNG ĐIỀU HÀNH</strong> TỔNG KHO & LỘ TRÌNH XE
+          </h2>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap;">
+        <div style="text-align: right;">
+          <div class="tv-clock" id="tv-clock">00:00:00</div>
+          <div class="mono" style="font-size: 0.9rem; color: var(--on-tv-muted);" id="tv-date">2026-12-19 · W51</div>
+        </div>
+        <label style="display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--on-tv-muted); font-size: 0.875rem; cursor: pointer;">
+          <input type="checkbox" id="tv-auto-rotate" checked>
+          <span id="txt-tv-rotate">Tự làm mới 10s</span>
+        </label>
+        <button type="button" class="btn btn-brand" onclick="closeTvMode()">
+          <i data-lucide="minimize-2" style="width:18px;height:18px;"></i>
+          <span id="txt-tv-exit">Thoát TV (Esc)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tv-kpi-grid" id="tv-kpi-row"></div>
+
+    <div class="tv-split">
+      <div class="tv-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--brand-orange); padding-bottom: var(--space-sm);">
+          <h3 style="margin: 0; font-size: 1.25rem;" id="tv-tasks-title">CÔNG VIỆC TỔNG KHO HÔM NAY / TUẦN</h3>
+          <span class="tag tag-brand" id="tv-tasks-badge">LIVE</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="tv-table">
+            <thead>
+              <tr>
+                <th id="tv-th-task">Đầu việc</th>
+                <th id="tv-th-owner">Phụ trách</th>
+                <th id="tv-th-prog">Tiến độ</th>
+                <th id="tv-th-status">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="tv-tasks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tv-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--brand-orange); padding-bottom: var(--space-sm);">
+          <h3 style="margin: 0; font-size: 1.25rem;" id="tv-fleet-title">XE NHẬP / XUẤT ĐANG LƯU THÔNG</h3>
+          <span class="tag tag-brand" id="tv-fleet-badge">GPS</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="tv-table">
+            <thead>
+              <tr>
+                <th id="tv-th-veh">Mã xe</th>
+                <th id="tv-th-route">Tuyến</th>
+                <th id="tv-th-loc">Vị trí / ETA</th>
+                <th id="tv-th-fstat">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="tv-fleet-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="global-toast" class="toast-bar hidden" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // ==================== CSS TOKEN HELPER ====================
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#161616';
+    }
+
+    // ==================== GEOGRAPHY & BRANCHES (HAITI NATCOM NETWORK) ====================
+    var HUB_COORDS = [18.575, -72.275]; // Port-au-Prince / Tabarre Central Warehouse
+    var BRANCHES = [
+      { id: 'CAP', name: `Cap-Haïtien`, lat: 19.759, lng: -72.201, stdHours: 6.5 },
+      { id: 'GON', name: `Gonaïves`, lat: 19.446, lng: -72.688, stdHours: 4.5 },
+      { id: 'STM', name: `Saint-Marc`, lat: 19.108, lng: -72.694, stdHours: 3.0 },
+      { id: 'CAY', name: `Les Cayes`, lat: 18.195, lng: -73.749, stdHours: 5.5 },
+      { id: 'JAC', name: `Jacmel`, lat: 18.234, lng: -72.535, stdHours: 3.5 },
+      { id: 'JER', name: `Jérémie`, lat: 18.650, lng: -74.116, stdHours: 7.0 },
+      { id: 'HIN', name: `Hinche`, lat: 19.144, lng: -72.012, stdHours: 4.5 },
+      { id: 'PDP', name: `Port-de-Paix`, lat: 19.939, lng: -72.833, stdHours: 7.5 }
+    ];
+
+    // Fallback simplified Haiti polygon in case offline/network fetch fails
+    var HAITI_FALLBACK_POLY = [
+      [19.94, -72.85], [19.78, -72.18], [19.65, -71.75], [19.15, -71.65],
+      [18.50, -71.70], [18.03, -71.75], [18.21, -72.55], [18.15, -73.75],
+      [18.42, -74.45], [18.68, -74.15], [18.48, -73.10], [18.57, -72.30],
+      [19.10, -72.72], [19.45, -72.70], [19.94, -72.85]
+    ];
+
+    // ==================== DEFAULT DATA SEEDS ====================
+    function getDefaultUsers() {
+      return [
+        { username: `admin`, fullName: `Quản trị viên Hệ thống`, role: `admin`, area: `Trung tâm Điều hành Natcom`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-19 07:45` },
+        { username: `phophong`, fullName: `Nguyễn Minh Hoàng`, role: `phophong`, area: `Phó phòng Điều vận & Logistics`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-19 07:52` },
+        { username: `truongkho`, fullName: `Jean-Luc Pierre`, role: `truongkho`, area: `Trưởng Tổng kho Tabarre`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-19 08:05` },
+        { username: `nv01`, fullName: `Trần Văn Hùng`, role: `nv1`, area: `NV1 · Xuất kho Thiết bị Mạng`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-19 08:12` },
+        { username: `nv02`, fullName: `Wideline Joseph`, role: `nv2`, area: `NV2 · Nhập kho & Hải quan`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-19 08:18` },
+        { username: `nv03`, fullName: `Lê Thị Thu Hà`, role: `nv3`, area: `NV3 · Chứng từ & Vận đơn`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-18 17:40` },
+        { username: `nv04`, fullName: `Marc-Antoine Louis`, role: `nv4`, area: `NV4 · Kiểm kê & Đóng gói`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-19 08:25` },
+        { username: `nv05`, fullName: `Phạm Quốc Bảo`, role: `nv5`, area: `NV5 · Bốc xếp & An toàn kho`, password: `Natcom2027@`, active: true, lastLogin: `2026-12-18 16:55` }
+      ];
+    }
+
+    function getDefaultTasks() {
+      return [
+        { id: `TSK-5101`, title: `Xuất 120 bộ ONU Fiber & cáp quang đi Cap-Haïtien`, assigneeRole: `truongkho`, assigneeName: `Jean-Luc Pierre`, week: `W51`, priority: `critical`, deadline: `2026-12-18`, status: `completed`, onTime: true, progress: 100, cause: `none`, notes: `Đã bàn giao đủ niêm phong xe NT-01`, branch: `CAP` },
+        { id: `TSK-5102`, title: `Điều phối tuyến xe tăng cường trạm phát sóng Les Cayes`, assigneeRole: `phophong`, assigneeName: `Nguyễn Minh Hoàng`, week: `W51`, priority: `critical`, deadline: `2026-12-19`, status: `in_progress`, onTime: true, progress: 75, cause: `dispatch_delay`, notes: `Chờ xác nhận chốt lịch phà/cầu tạm tại Miragoâne`, branch: `CAY` },
+        { id: `TSK-5103`, title: `Đóng gói 85 thùng SIM & thẻ cào cho chi nhánh Gonaïves`, assigneeRole: `nv1`, assigneeName: `Trần Văn Hùng`, week: `W51`, priority: `high`, deadline: `2026-12-19`, status: `completed`, onTime: true, progress: 100, cause: `none`, notes: `Hoàn tất kiểm đếm theo serial`, branch: `GON` },
+        { id: `TSK-5104`, title: `Thông quan lô ắc quy BTS nhập từ cảng Port-au-Prince`, assigneeRole: `nv2`, assigneeName: `Wideline Joseph`, week: `W51`, priority: `critical`, deadline: `2026-12-17`, status: `overdue`, onTime: false, progress: 60, cause: `pending_docs`, notes: `Đang thiếu CO/CQ bản gốc từ đối tác vận tải biển`, branch: `PAP` },
+        { id: `TSK-5105`, title: `Đối soát chứng từ xuất kho vật tư tuyến Jérémie`, assigneeRole: `nv3`, assigneeName: `Lê Thị Thu Hà`, week: `W51`, priority: `high`, deadline: `2026-12-18`, status: `overdue`, onTime: false, progress: 45, cause: `pending_docs`, notes: `Chi nhánh chưa ký xác nhận biên bản giao nhận cũ`, branch: `JER` },
+        { id: `TSK-5106`, title: `Kiểm kê định kỳ tồn kho cáp OPGW khu B Tổng kho`, assigneeRole: `nv4`, assigneeName: `Marc-Antoine Louis`, week: `W51`, priority: `medium`, deadline: `2026-12-20`, status: `in_progress`, onTime: true, progress: 80, cause: `staff_overload`, notes: `Thiếu 1 nhân sự hỗ trợ quét mã vạch ca chiều`, branch: `PAP` },
+        { id: `TSK-5107`, title: `Bảo trì xe nâng số 02 & sắp xếp lại dãy pallet khu C`, assigneeRole: `nv5`, assigneeName: `Phạm Quốc Bảo`, week: `W51`, priority: `high`, deadline: `2026-12-17`, status: `overdue`, onTime: false, progress: 50, cause: `warehouse_incident`, notes: `Hỏng phớt thủy lực xe nâng số 02, đang chờ thay thế`, branch: `PAP` },
+        { id: `TSK-5108`, title: `Cấp phát vật tư sửa chữa khẩn cấp tuyến Hinche`, assigneeRole: `nv1`, assigneeName: `Trần Văn Hùng`, week: `W51`, priority: `high`, deadline: `2026-12-19`, status: `in_progress`, onTime: true, progress: 65, cause: `stock_shortage`, notes: `Thiếu 15 cuộn dây tiếp địa, đang điều chuyển từ kho phụ`, branch: `HIN` },
+        { id: `TSK-5109`, title: `Rà soát kế hoạch xe tuần W52 và phân bổ ca trực lễ`, assigneeRole: `phophong`, assigneeName: `Nguyễn Minh Hoàng`, week: `W51`, priority: `medium`, deadline: `2026-12-20`, status: `completed`, onTime: true, progress: 100, cause: `none`, notes: `Đã duyệt lịch điều vận cho 8 chi nhánh`, branch: `PAP` },
+        { id: `TSK-5110`, title: `Kiểm tra an toàn PCCC & niêm phong cửa kho đêm`, assigneeRole: `truongkho`, assigneeName: `Jean-Luc Pierre`, week: `W51`, priority: `medium`, deadline: `2026-12-19`, status: `completed`, onTime: true, progress: 100, cause: `none`, notes: `Đạt chuẩn kiểm tra an toàn kho tuần 51`, branch: `PAP` },
+        { id: `TSK-5111`, title: `Chuẩn bị lô thiết bị phát Wi-Fi doanh nghiệp đi Saint-Marc`, assigneeRole: `nv4`, assigneeName: `Marc-Antoine Louis`, week: `W51`, priority: `medium`, deadline: `2026-12-20`, status: `pending`, onTime: true, progress: 20, cause: `stock_shortage`, notes: `Chờ nhập đủ bộ nguồn 48V mới đóng thùng`, branch: `STM` },
+        { id: `TSK-5112`, title: `Thu hồi thiết bị bảo hành từ chi nhánh Port-de-Paix`, assigneeRole: `nv2`, assigneeName: `Wideline Joseph`, week: `W51`, priority: `low`, deadline: `2026-12-20`, status: `in_progress`, onTime: true, progress: 55, cause: `dispatch_delay`, notes: `Xe nhập hàng đang di chuyển qua tuyến Gonaïves`, branch: `PDP` },
+        { id: `TSK-5001`, title: `Xuất lô 200 cột anten & phụ kiện đi Les Cayes`, assigneeRole: `truongkho`, assigneeName: `Jean-Luc Pierre`, week: `W50`, priority: `high`, deadline: `2026-12-11`, status: `completed`, onTime: true, progress: 100, cause: `none`, notes: `Hoàn tất đúng hạn W50`, branch: `CAY` },
+        { id: `TSK-5002`, title: `Hoàn thiện hồ sơ bàn giao thiết bị BTS Jacmel`, assigneeRole: `nv3`, assigneeName: `Lê Thị Thu Hà`, week: `W50`, priority: `medium`, deadline: `2026-12-12`, status: `completed`, onTime: false, progress: 100, cause: `pending_docs`, notes: `Hoàn thành trễ 1 ngày do thiếu chữ ký kỹ thuật`, branch: `JAC` },
+        { id: `TSK-5003`, title: `Phân loại hàng tồn kho chậm luân chuyển Q4`, assigneeRole: `nv5`, assigneeName: `Phạm Quốc Bảo`, week: `W50`, priority: `medium`, deadline: `2026-12-13`, status: `completed`, onTime: true, progress: 100, cause: `none`, notes: `Đã lập danh mục thanh lý/luân chuyển`, branch: `PAP` },
+        { id: `TSK-5201`, title: `Kế hoạch xuất hàng dự phòng Tết Dương lịch Cap-Haïtien`, assigneeRole: `phophong`, assigneeName: `Nguyễn Minh Hoàng`, week: `W52`, priority: `high`, deadline: `2026-12-24`, status: `pending`, onTime: true, progress: 15, cause: `none`, notes: `Đang tổng hợp dự báo nhu cầu từ các chi nhánh`, branch: `CAP` }
+      ];
+    }
+
+    function getDefaultFleet() {
+      return [
+        { id: `VEH-01`, plate: `NT-01 · 8T`, type: `outbound`, branchId: `CAP`, branchName: `Cap-Haïtien`, driver: `Jean-Marc T.`, departure: `05:30`, location: `Đèo Puilboreau (km 185)`, progress: 72, eta: `19:30`, ata: `--:--`, plannedHrs: 6.5, actualHrs: 8.8, status: `delayed`, notes: `Đường đèo sương mù dày & ùn tắc xe tải nặng` },
+        { id: `VEH-02`, plate: `NT-02 · 5T`, type: `outbound`, branchId: `GON`, branchName: `Gonaïves`, driver: `Pierre-Louis D.`, departure: `07:00`, location: `Tại kho CN Gonaïves`, progress: 100, eta: `16:00`, ata: `--:--`, plannedHrs: 4.5, actualHrs: 4.8, status: `at_branch`, notes: `Đang bốc dỡ 85 thùng SIM & thiết bị GPON` },
+        { id: `VEH-03`, plate: `NT-03 · 3.5T`, type: `outbound`, branchId: `STM`, branchName: `Saint-Marc`, driver: `Michel A.`, departure: `08:15`, location: `Arcahaie (QL1)`, progress: 55, eta: `14:30`, ata: `--:--`, plannedHrs: 3.0, actualHrs: 3.1, status: `en_route`, notes: `Lộ trình thông thoáng, dự kiến đến đúng giờ` },
+        { id: `VEH-04`, plate: `NT-04 · 10T`, type: `outbound`, branchId: `JER`, branchName: `Jérémie`, driver: `Frantz B.`, departure: `04:45`, location: `Cầu Roseaux (cách CN 28km)`, progress: 82, eta: `21:00`, ata: `--:--`, plannedHrs: 7.0, actualHrs: 10.2, status: `delayed`, notes: `Mặt đường sạt lở nhẹ sau mưa, vận tốc trung bình thấp` },
+        { id: `VEH-05`, plate: `NT-05 · 5T`, type: `inbound`, branchId: `CAY`, branchName: `Les Cayes`, driver: `Emmanuel C.`, departure: `06:15`, location: `Miragoâne (chiều về Tổng kho)`, progress: 48, eta: `16:45`, ata: `--:--`, plannedHrs: 5.5, actualHrs: 6.4, status: `returning`, notes: `Thu hồi 18 tủ rack & thiết bị lỗi về tổng kho` },
+        { id: `VEH-06`, plate: `NT-06 · 3.5T`, type: `inbound`, branchId: `JAC`, branchName: `Jacmel`, driver: `Samuel R.`, departure: `06:00`, location: `Tổng kho Tabarre (Cổng B)`, progress: 100, eta: `13:00`, ata: `12:50`, plannedHrs: 3.5, actualHrs: 3.3, status: `returned`, notes: `Đã nhập kho an toàn, vượt tiến độ 10 phút` },
+        { id: `VEH-07`, plate: `NT-07 · 5T`, type: `outbound`, branchId: `HIN`, branchName: `Hinche`, driver: `Davidson M.`, departure: `07:30`, location: `Mirebalais`, progress: 60, eta: `17:00`, ata: `--:--`, plannedHrs: 4.5, actualHrs: 4.9, status: `en_route`, notes: `Chở vật tư ứng cứu sự cố tuyến miền Trung` },
+        { id: `VEH-08`, plate: `NT-08 · 8T`, type: `inbound`, branchId: `PDP`, branchName: `Port-de-Paix`, driver: `Junior K.`, departure: `05:00`, location: `Gros-Morne (đang quay về)`, progress: 64, eta: `20:30`, ata: `--:--`, plannedHrs: 7.5, actualHrs: 9.6, status: `delayed`, notes: `Đường đất lầy đoạn Gros-Morne làm tăng thời gian chạy` }
+      ];
+    }
+
+    function getDefaultAuditLogs() {
+      return [
+        { id: `LOG-01`, timestamp: `2026-12-19 07:45:12`, username: `admin`, fullName: `Quản trị viên Hệ thống`, role: `admin`, status: `success`, detail: `Đăng nhập khởi tạo ca sáng` },
+        { id: `LOG-02`, timestamp: `2026-12-19 07:52:04`, username: `phophong`, fullName: `Nguyễn Minh Hoàng`, role: `phophong`, status: `success`, detail: `Truy cập bảng điều vận xe` },
+        { id: `LOG-03`, timestamp: `2026-12-19 07:59:41`, username: `nv03`, fullName: `Lê Thị Thu Hà`, role: `nv3`, status: `failed`, detail: `Sai mật khẩu (lần 1)` },
+        { id: `LOG-04`, timestamp: `2026-12-19 08:05:19`, username: `truongkho`, fullName: `Jean-Luc Pierre`, role: `truongkho`, status: `success`, detail: `Xác nhận ca trực Tổng kho Tabarre` },
+        { id: `LOG-05`, timestamp: `2026-12-19 08:12:33`, username: `nv01`, fullName: `Trần Văn Hùng`, role: `nv1`, status: `success`, detail: `Cập nhật tiến độ xuất kho SIM` },
+        { id: `LOG-06`, timestamp: `2026-12-19 08:18:07`, username: `nv02`, fullName: `Wideline Joseph`, role: `nv2`, status: `success`, detail: `Kiểm tra hồ sơ hải quan` }
+      ];
+    }
+
+    // ==================== 3-LANGUAGE DICTIONARY (VI / EN / HT) ====================
+    var I18N = {
+      vi: {
+        login_kicker: `TẬP ĐOÀN NATCOM · HÀI HÒA & KỶ LUẬT VẬN HÀNH`,
+        login_heading: `Đăng nhập <strong>Điều hành Tổng kho</strong>`,
+        login_subtitle: `Mọi phiên đăng nhập (thành công hoặc thất bại) đều được ghi nhận vào Nhật ký Kiểm tra (Login Audit Log) do Admin giám sát.`,
+        lbl_login_user: `Tên đăng nhập`,
+        lbl_login_pass: `Mật khẩu`,
+        txt_login_submit: `Đăng nhập hệ thống`,
+        txt_demo_toggle: `Tài khoản thử nghiệm theo vai trò`,
+        txt_demo_hint: `Chọn nhanh tài khoản (Mật khẩu mặc định: Natcom2027@)`,
+        login_aside_kicker: `PHẠM VI KIỂM SOÁT HỆ THỐNG`,
+        login_aside_title: `Phân quyền 4 cấp & Chu kỳ KPI Tuần`,
+        login_kpi_kicker: `CHỈ SỐ CỐT LÕI ÁP DỤNG`,
+        login_kpi_desc: `Áp dụng khung quản trị KPI theo tuần (Task Completion Rate, On-time Rate, Fleet Inbound/Outbound, Overdue Count) kết hợp phân tích nguyên nhân gốc rễ và tuyến vận chuyển lâu trên toàn mạng lưới Natcom Haiti.`,
+        login_footer: `Natcom Logistics Command · Chu kỳ vận hành Tuần 51/2026 · Dữ liệu lưu cục bộ qua Sandbox API & sẵn sàng đồng bộ Google Sheets.`,
+        hdr_kicker: `TẬP ĐOÀN NATCOM · ĐIỀU HÀNH TỔNG KHO & GIAO VIỆC TUẦN`,
+        txt_tv_mode: `Màn hình TV`,
+        txt_logout: `Thoát`,
+        nav_tasks: `Giao việc Tuần & KPI`,
+        nav_fleet: `Bản đồ Điều vận Xe`,
+        nav_analytics: `Phân tích Tồn việc & Vận chuyển`,
+        nav_admin: `Phân quyền & Audit Log`,
+        nav_sync: `Google Sheets Sync`,
+        lbl_filter_week: `Tuần làm việc`,
+        lbl_filter_role: `Vai trò / Nhân sự`,
+        lbl_filter_status: `Trạng thái`,
+        lbl_filter_search: `Tìm kiếm công việc`,
+        txt_new_task: `Giao việc mới`,
+        lbl_kpi_1: `TỶ LỆ HOÀN THÀNH`,
+        lbl_kpi_2: `TỶ LỆ ĐÚNG HẠN`,
+        lbl_kpi_3: `SỐ XE NHẬP / XUẤT`,
+        lbl_kpi_4: `VIỆC QUÁ HẠN`,
+        tasks_heading: `Danh sách <strong>Công việc theo Tuần</strong>`,
+        tasks_sub: `THEO DÕI TIẾN ĐỘ, HẠN CHÓT VÀ NGUYÊN NHÂN TỒN ĐỌNG`,
+        txt_export_tasks: `Xuất CSV`,
+        fleet_heading: `Bản đồ <strong>Điều vận Xe Tổng kho ↔ Chi nhánh</strong>`,
+        fleet_sub: `PORT-AU-PRINCE CENTRAL HUB · CẬP NHẬT LỘ TRÌNH DO PHÓ PHÒNG QUẢN LÝ`,
+        lbl_fleet_filter: `Lọc tuyến xe`,
+        txt_new_trip: `Điều xe mới`,
+        txt_save_fleet: `Cập nhật lộ trình`,
+        analytics_heading: `Phân tích <strong>Nguyên nhân Tồn việc, Tuyến Vận chuyển lâu & Đánh giá</strong>`,
+        chart_1_title: `Nguyên nhân Tồn việc & Trễ hạn`,
+        chart_1_unit: `SỐ ĐẦU VIỆC THEO NHÓM NGUYÊN NHÂN`,
+        chart_2_title: `Thời gian Vận chuyển Thực tế vs Dự kiến`,
+        chart_2_unit: `ĐƠN VỊ: GIỜ (PHÁT HIỆN TUYẾN CHẬM)`,
+        tbl_causes_title: `Tổng hợp <strong>Nguyên nhân Tồn việc</strong>`,
+        tbl_transit_title: `Phân tích <strong>Tuyến Vận chuyển lâu</strong>`,
+        tbl_staff_title: `Đánh giá Hiệu suất <strong>Theo Nhân sự</strong>`,
+        tbl_branch_title: `Đánh giá Hiệu suất <strong>Theo Chi nhánh</strong>`,
+        admin_heading: `Quản trị <strong>Tài khoản, Phân quyền & Nhật ký Đăng nhập</strong>`,
+        admin_sub: `CHỈ ADMIN TOÀN QUYỀN THÊM / KHÓA TÀI KHOẢN VÀ KIỂM TRA AUDIT LOG`,
+        sync_heading: `Kết nối <strong>Google Sheets qua Google Apps Script</strong>`,
+        sync_sub: `KIẾN TRÚC GITHUB PAGES + APPS SCRIPT WEB APP · CHỐNG LỖI CORS & REDIRECT`,
+        roles: {
+          admin: `Admin`,
+          phophong: `Phó phòng`,
+          truongkho: `Trưởng kho`,
+          nv1: `Nhân viên 1`,
+          nv2: `Nhân viên 2`,
+          nv3: `Nhân viên 3`,
+          nv4: `Nhân viên 4`,
+          nv5: `Nhân viên 5`
+        },
+        status: {
+          completed: `Hoàn thành`,
+          in_progress: `Đang thực hiện`,
+          pending: `Chờ xử lý`,
+          overdue: `Quá hạn`
+        },
+        priority: {
+          critical: `Khẩn cấp`,
+          high: `Cao`,
+          medium: `Trung bình`,
+          low: `Thấp`
+        },
+        causes: {
+          none: `Không có`,
+          stock_shortage: `Thiếu hàng`,
+          pending_docs: `Chờ chứng từ`,
+          staff_overload: `Quá tải nhân sự`,
+          dispatch_delay: `Chậm điều phối`,
+          warehouse_incident: `Sự cố kho`
+        },
+        fleetStatus: {
+          en_route: `Đang chạy`,
+          at_branch: `Tại chi nhánh`,
+          returning: `Đang quay về`,
+          returned: `Đã về kho`,
+          delayed: `Chậm tuyến`
+        },
+        tripType: {
+          outbound: `Xuất hàng`,
+          inbound: `Nhập hàng`
+        },
+        loginErrBad: `Sai tên đăng nhập hoặc mật khẩu. Sự kiện đã được ghi vào Audit Log.`,
+        loginErrLocked: `Tài khoản đang bị Admin khóa. Liên hệ Admin để mở lại.`,
+        adminOnlyErr: `Truy cập bị giới hạn: Chỉ tài khoản Admin mới có quyền quản lý tài khoản và xem Nhật ký Đăng nhập.`
+      },
+      en: {
+        login_kicker: `NATCOM GROUP · OPERATIONAL EXCELLENCE & GOVERNANCE`,
+        login_heading: `Sign In to <strong>Warehouse Command</strong>`,
+        login_subtitle: `Every authentication attempt (success or failure) is recorded in the Login Audit Log controlled by Admin.`,
+        lbl_login_user: `Username`,
+        lbl_login_pass: `Password`,
+        txt_login_submit: `Sign In`,
+        txt_demo_toggle: `Demo Role Accounts`,
+        txt_demo_hint: `Quick-fill role account (Default password: Natcom2027@)`,
+        login_aside_kicker: `SYSTEM ACCESS CONTROL`,
+        login_aside_title: `4-Tier RBAC & Weekly KPI Cadence`,
+        login_kpi_kicker: `CORE METRIC FRAMEWORK`,
+        login_kpi_desc: `Built on weekly KPI governance (Task Completion Rate, On-time Rate, Inbound/Outbound Fleet, Overdue Count) with root-cause backlog tracking and long-transit route detection across Natcom Haiti.`,
+        login_footer: `Natcom Logistics Command · Week 51/2026 Cycle · Local Sandbox Persistence & Google Sheets Apps Script Ready.`,
+        hdr_kicker: `NATCOM GROUP · CENTRAL WAREHOUSE & WEEKLY OPERATIONS`,
+        txt_tv_mode: `TV Display`,
+        txt_logout: `Logout`,
+        nav_tasks: `Weekly Tasks & KPIs`,
+        nav_fleet: `Fleet Dispatch Map`,
+        nav_analytics: `Backlog & Transit Analytics`,
+        nav_admin: `RBAC & Login Audit`,
+        nav_sync: `Google Sheets Sync`,
+        lbl_filter_week: `Work Week`,
+        lbl_filter_role: `Role / Assignee`,
+        lbl_filter_status: `Status`,
+        lbl_filter_search: `Search tasks`,
+        txt_new_task: `Assign New Task`,
+        lbl_kpi_1: `COMPLETION RATE`,
+        lbl_kpi_2: `ON-TIME RATE`,
+        lbl_kpi_3: `FLEET IN / OUT`,
+        lbl_kpi_4: `OVERDUE TASKS`,
+        tasks_heading: `Weekly <strong>Task Assignments</strong>`,
+        tasks_sub: `TRACK PROGRESS, DEADLINES AND BACKLOG ROOT CAUSES`,
+        txt_export_tasks: `Export CSV`,
+        fleet_heading: `Fleet <strong>Dispatch Map (Hub ↔ Branches)</strong>`,
+        fleet_sub: `PORT-AU-PRINCE CENTRAL HUB · ROUTE UPDATES MANAGED BY DEPUTY MANAGER`,
+        lbl_fleet_filter: `Filter Routes`,
+        txt_new_trip: `New Dispatch`,
+        txt_save_fleet: `Update Route`,
+        analytics_heading: `Backlog <strong>Root Causes, Long Transit & Evaluation</strong>`,
+        chart_1_title: `Task Backlog & Delay Root Causes`,
+        chart_1_unit: `TASK COUNT BY ROOT CAUSE`,
+        chart_2_title: `Actual vs Planned Transit Duration`,
+        chart_2_unit: `HOURS (LONG-TRANSIT DETECTION)`,
+        tbl_causes_title: `Backlog <strong>Root Cause Breakdown</strong>`,
+        tbl_transit_title: `Long-Transit <strong>Route Detection</strong>`,
+        tbl_staff_title: `Staff <strong>Performance Scorecard</strong>`,
+        tbl_branch_title: `Branch <strong>Logistics SLA</strong>`,
+        admin_heading: `Account <strong>RBAC & Login Audit Log</strong>`,
+        admin_sub: `ADMIN-ONLY USER PROVISIONING, LOCKING AND AUDIT INSPECTION`,
+        sync_heading: `Google <strong>Sheets & Apps Script Sync</strong>`,
+        sync_sub: `STATIC WEB + APPS SCRIPT WEB APP · CORS & REDIRECT SAFE`,
+        roles: {
+          admin: `Admin`,
+          phophong: `Deputy Manager`,
+          truongkho: `Warehouse Chief`,
+          nv1: `Staff 1`,
+          nv2: `Staff 2`,
+          nv3: `Staff 3`,
+          nv4: `Staff 4`,
+          nv5: `Staff 5`
+        },
+        status: {
+          completed: `Completed`,
+          in_progress: `In Progress`,
+          pending: `Pending`,
+          overdue: `Overdue`
+        },
+        priority: {
+          critical: `Critical`,
+          high: `High`,
+          medium: `Medium`,
+          low: `Low`
+        },
+        causes: {
+          none: `None`,
+          stock_shortage: `Stock shortage`,
+          pending_docs: `Pending documents`,
+          staff_overload: `Staff overload`,
+          dispatch_delay: `Dispatch delay`,
+          warehouse_incident: `Warehouse incident`
+        },
+        fleetStatus: {
+          en_route: `En route`,
+          at_branch: `At branch`,
+          returning: `Returning`,
+          returned: `Returned`,
+          delayed: `Delayed`
+        },
+        tripType: {
+          outbound: `Outbound`,
+          inbound: `Inbound`
+        },
+        loginErrBad: `Invalid username or password. This attempt has been logged.`,
+        loginErrLocked: `Account is locked by Admin. Contact Administrator.`,
+        adminOnlyErr: `Restricted Area: Only Admin accounts can manage user permissions and view the Login Audit Log.`
+      },
+      ht: {
+        login_kicker: `GWOUP NATCOM · DISIPLIN AK JESTYON OPERASYON`,
+        login_heading: `Konekte nan <strong>Sant Depo Natcom</strong>`,
+        login_subtitle: `Chak tantativ koneksyon (reyisi oswa echwe) anrejistre nan Jounal Odit ke Admin siveye.`,
+        lbl_login_user: `Non itilizatè`,
+        lbl_login_pass: `Modpas`,
+        txt_login_submit: `Konekte nan sistèm nan`,
+        txt_demo_toggle: `Kont egzanp pa wòl`,
+        txt_demo_hint: `Chwazi yon kont rapid (Modpas pa defo: Natcom2027@)`,
+        login_aside_kicker: `KONTWÒL AKSÈ SISTÈM`,
+        login_aside_title: `Otorizasyon 4 nivo ak KPI chak semèn`,
+        login_kpi_kicker: `ENDIKATÈ PRENSIPAL YO`,
+        login_kpi_desc: `Sistèm sa a mezire To Reyisit Travay, To Alè, Veyikil Antre/Sòti, ak Travay An Reta epi li analize kòz blokaj ak wout ki pran twòp tan nan tout rezo Natcom Ayiti.`,
+        login_footer: `Natcom Logistics Command · Semèn 51/2026 · Done yo sove lokalman epi prè pou Google Sheets.`,
+        hdr_kicker: `GWOUP NATCOM · DEPO SANTRAL AK TRAVAY CHAK SEMÈN`,
+        txt_tv_mode: `Ekran TV`,
+        txt_logout: `Dekonekte`,
+        nav_tasks: `Travay Semèn & KPI`,
+        nav_fleet: `Kat Jere Veyikil`,
+        nav_analytics: `Analiz Reta & Transpò`,
+        nav_admin: `Admin & Jounal Koneksyon`,
+        nav_sync: `Google Sheets Sync`,
+        lbl_filter_week: `Semèn travay`,
+        lbl_filter_role: `Wòl / Anplwaye`,
+        lbl_filter_status: `Estati`,
+        lbl_filter_search: `Chèche travay`,
+        txt_new_task: `Bay nouvo travay`,
+        lbl_kpi_1: `TO REYISIT TRAVAY`,
+        lbl_kpi_2: `TO ALÈ`,
+        lbl_kpi_3: `VEYIKIL ANTRE / SÒTI`,
+        lbl_kpi_4: `TRAVAY AN RETA`,
+        tasks_heading: `Lis <strong>Travay chak Semèn</strong>`,
+        tasks_sub: `SIVEYE PWOGWÈ, DAT LIMIT AK KÒZ TRAVAY KI RETE`,
+        txt_export_tasks: `Ekspòte CSV`,
+        fleet_heading: `Kat <strong>Kowòdinasyon Veyikil (Depo ↔ Siksàl)</strong>`,
+        fleet_sub: `SANT DEPO PORT-AU-PRINCE · MIZAJOU WOUT PA DIREKTÈ ADJWEN`,
+        lbl_fleet_filter: `Filtre wout`,
+        txt_new_trip: `Nouvo vwayaj`,
+        txt_save_fleet: `Mete wout ajou`,
+        analytics_heading: `Analiz <strong>Kòz Reta, Transpò Long ak Evalyasyon</strong>`,
+        chart_1_title: `Kòz Travay ki Rete & An Reta`,
+        chart_1_unit: `KANTITE TRAVAY PA KÒZ`,
+        chart_2_title: `Tan Transpò Reyèl vs Prevwa`,
+        chart_2_unit: `ÈDTAN (DETEKTE WOUT KI PRAN TAN)`,
+        tbl_causes_title: `Rezime <strong>Kòz Travay ki Rete</strong>`,
+        tbl_transit_title: `Deteksyon <strong>Wout Transpò Long</strong>`,
+        tbl_staff_title: `Evalyasyon <strong>Pèfòmans Ekip la</strong>`,
+        tbl_branch_title: `Evalyasyon <strong>Pèfòmans pa Siksàl</strong>`,
+        admin_heading: `Jesyon <strong>Kont, Wòl ak Jounal Koneksyon</strong>`,
+        admin_sub: `SÈLMAN ADMIN KA AJOUTE / BLOKE KONT AK WÈ JOUNAL ODIT LA`,
+        sync_heading: `Koneksyon <strong>Google Sheets ak Apps Script</strong>`,
+        sync_sub: `WEB STATIK + APPS SCRIPT WEB APP · PWOTEJE KONT ERÈ CORS`,
+        roles: {
+          admin: `Admin`,
+          phophong: `Adjwen Chèf`,
+          truongkho: `Chèf Depo`,
+          nv1: `Anplwaye 1`,
+          nv2: `Anplwaye 2`,
+          nv3: `Anplwaye 3`,
+          nv4: `Anplwaye 4`,
+          nv5: `Anplwaye 5`
+        },
+        status: {
+          completed: `Fini`,
+          in_progress: `An kou`,
+          pending: `Ap tann`,
+          overdue: `An reta`
+        },
+        priority: {
+          critical: `Ijan`,
+          high: `Wo`,
+          medium: `Mwayen`,
+          low: `Ba`
+        },
+        causes: {
+          none: `Okenn`,
+          stock_shortage: `Mank machandiz`,
+          pending_docs: `Ap tann dokiman`,
+          staff_overload: `Twòp travay pou ekip`,
+          dispatch_delay: `Reta nan kowòdinasyon`,
+          warehouse_incident: `Ensidan nan depo`
+        },
+        fleetStatus: {
+          en_route: `Sou wout`,
+          at_branch: `Nan siksàl`,
+          returning: `Ap tounen`,
+          returned: `Retounen depo`,
+          delayed: `An reta`
+        },
+        tripType: {
+          outbound: `Sòti machandiz`,
+          inbound: `Antre machandiz`
+        },
+        loginErrBad: `Non itilizatè oswa modpas la pa kòrèk. Tantativ sa a anrejistre.`,
+        loginErrLocked: `Admin bloke kont sa a. Kontakte Admin pou debkoke l.`,
+        adminOnlyErr: `Aksè limite: Sèlman Admin gen dwa jere kont itilizatè ak gade Jounal Koneksyon.`
+      }
+    };
+
+    // ==================== APPLICATION STATE ====================
+    var appState = {
+      lang: `vi`,
+      currentView: `tasks`,
+      currentUser: null,
+      users: getDefaultUsers(),
+      tasks: getDefaultTasks(),
+      fleet: getDefaultFleet(),
+      auditLogs: getDefaultAuditLogs(),
+      gasConfig: {
+        url: ``,
+        syncTasks: true,
+        syncFleet: true,
+        syncUsers: true,
+        syncAudit: true,
+        lastSync: ``
+      }
+    };
+
+    var selectedFleetId = `VEH-01`;
+    var leafletMap = null;
+    var mapRouteLayer = null;
+    var mapBaseLoaded = false;
+    var causesChart = null;
+    var transitChart = null;
+    var tvIntervalId = null;
+
+    // ==================== STATE PERSISTENCE (NOTEBOOK SHIM API) ====================
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            lang: appState.lang,
+            users: appState.users,
+            tasks: appState.tasks,
+            fleet: appState.fleet,
+            auditLogs: appState.auditLogs,
+            gasConfig: appState.gasConfig
+          });
+        }
+      } catch (e) {
+        // Fail safely in standalone mode
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.lang) appState.lang = saved.lang;
+            if (Array.isArray(saved.users) && saved.users.length) appState.users = saved.users;
+            if (Array.isArray(saved.tasks) && saved.tasks.length) appState.tasks = saved.tasks;
+            if (Array.isArray(saved.fleet) && saved.fleet.length) appState.fleet = saved.fleet;
+            if (Array.isArray(saved.auditLogs) && saved.auditLogs.length) appState.auditLogs = saved.auditLogs;
+            if (saved.gasConfig) appState.gasConfig = saved.gasConfig;
+          }
+        }
+      } catch (e) {
+        // Use defaults
+      }
+    }
+
+    // ==================== HELPERS ====================
+    function t() {
+      return I18N[appState.lang] || I18N.vi;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function nowTimestamp() {
+      var d = new Date();
+      var pad = function(n) { return String(n).padStart(2, '0'); };
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('global-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function() {
+        el.classList.add('hidden');
+      }, 3600);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function roleLabel(role) {
+      return (t().roles && t().roles[role]) || role;
+    }
+
+    function canManageAllTasks() {
+      if (!appState.currentUser) return false;
+      var r = appState.currentUser.role;
+      return r === 'admin' || r === 'phophong' || r === 'truongkho';
+    }
+
+    function canEditTask(task) {
+      if (!appState.currentUser) return false;
+      if (canManageAllTasks()) return true;
+      return task.assigneeRole === appState.currentUser.role;
+    }
+
+    function canManageFleet() {
+      if (!appState.currentUser) return false;
+      var r = appState.currentUser.role;
+      return r === 'admin' || r === 'phophong';
+    }
+
+    function isAdmin() {
+      return appState.currentUser && appState.currentUser.role === 'admin';
+    }
+
+    // ==================== LANGUAGE SWITCHING ====================
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      appState.lang = lang;
+      document.documentElement.lang = lang;
+
+      ['vi', 'en', 'ht'].forEach(function(code) {
+        var b1 = document.getElementById('lang-' + code);
+        var b2 = document.getElementById('login-lang-' + code);
+        if (b1) b1.classList.toggle('active', code === lang);
+        if (b2) b2.classList.toggle('active', code === lang);
+      });
+
+      applyTranslations();
+      renderDemoAccounts();
+      if (appState.currentUser) {
+        renderAllViews();
+      }
+      persistState();
+    }
+
+    function applyTranslations() {
+      var d = t();
+      var setTxt = function(id, val, isHtml) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (isHtml) el.innerHTML = val;
+        else el.textContent = val;
+      };
+
+      setTxt('login-brand-kicker', d.login_kicker);
+      setTxt('login-heading', d.login_heading, true);
+      setTxt('login-subtitle', d.login_subtitle);
+      setTxt('lbl-login-user', d.lbl_login_user);
+      setTxt('lbl-login-pass', d.lbl_login_pass);
+      setTxt('txt-login-submit', d.txt_login_submit);
+      setTxt('txt-demo-toggle', d.txt_demo_toggle);
+      setTxt('txt-demo-hint', d.txt_demo_hint);
+      setTxt('login-aside-kicker', d.login_aside_kicker);
+      setTxt('login-aside-title', d.login_aside_title);
+      setTxt('login-kpi-kicker', d.login_kpi_kicker);
+      setTxt('login-kpi-desc', d.login_kpi_desc);
+      setTxt('login-footer-text', d.login_footer);
+
+      setTxt('hdr-kicker', d.hdr_kicker);
+      setTxt('txt-tv-mode', d.txt_tv_mode);
+      setTxt('txt-logout', d.txt_logout);
+      setTxt('txt-nav-tasks', d.nav_tasks);
+      setTxt('txt-nav-fleet', d.nav_fleet);
+      setTxt('txt-nav-analytics', d.nav_analytics);
+      setTxt('txt-nav-admin', d.nav_admin);
+      setTxt('txt-nav-sync', d.nav_sync);
+
+      setTxt('lbl-filter-week', d.lbl_filter_week);
+      setTxt('lbl-filter-role', d.lbl_filter_role);
+      setTxt('lbl-filter-status', d.lbl_filter_status);
+      setTxt('lbl-filter-search', d.lbl_filter_search);
+      setTxt('txt-new-task', d.txt_new_task);
+      setTxt('lbl-kpi-1', d.lbl_kpi_1);
+      setTxt('lbl-kpi-2', d.lbl_kpi_2);
+      setTxt('lbl-kpi-3', d.lbl_kpi_3);
+      setTxt('lbl-kpi-4', d.lbl_kpi_4);
+      setTxt('tasks-section-heading', d.tasks_heading, true);
+      setTxt('tasks-section-sub', d.tasks_sub);
+      setTxt('txt-export-tasks', d.txt_export_tasks);
+
+      setTxt('fleet-section-heading', d.fleet_heading, true);
+      setTxt('fleet-section-sub', d.fleet_sub);
+      setTxt('lbl-fleet-filter', d.lbl_fleet_filter);
+      setTxt('txt-new-trip', d.txt_new_trip);
+      setTxt('txt-save-fleet', d.txt_save_fleet);
+
+      setTxt('analytics-section-heading', d.analytics_heading, true);
+      setTxt('chart-1-title', d.chart_1_title);
+      setTxt('chart-1-unit', d.chart_1_unit);
+      setTxt('chart-2-title', d.chart_2_title);
+      setTxt('chart-2-unit', d.chart_2_unit);
+      setTxt('tbl-causes-title', d.tbl_causes_title, true);
+      setTxt('tbl-transit-title', d.tbl_transit_title, true);
+      setTxt('tbl-staff-eval-title', d.tbl_staff_title, true);
+      setTxt('tbl-branch-eval-title', d.tbl_branch_title, true);
+
+      setTxt('admin-section-heading', d.admin_heading, true);
+      setTxt('admin-section-sub', d.admin_sub);
+      setTxt('sync-section-heading', d.sync_heading, true);
+      setTxt('sync-section-sub', d.sync_sub);
+
+      if (appState.currentUser) {
+        setTxt('header-user-role', roleLabel(appState.currentUser.role).toUpperCase());
+      }
+      populateSelectLabels();
+    }
+
+    function populateSelectLabels() {
+      var d = t();
+      var roleSel = document.getElementById('filter-role');
+      if (roleSel) {
+        var cur = roleSel.value;
+        roleSel.innerHTML =
+          `<option value="ALL">${escapeHtml(appState.lang === 'en' ? 'All Roles' : appState.lang === 'ht' ? 'Tout Wòl' : 'Tất cả vai trò')}</option>` +
+          ['phophong', 'truongkho', 'nv1', 'nv2', 'nv3', 'nv4', 'nv5'].map(function(r) {
+            return `<option value="${r}">${escapeHtml(d.roles[r])}</option>`;
+          }).join('');
+        roleSel.value = cur || 'ALL';
+      }
+
+      var teRole = document.getElementById('task-edit-assignee');
+      if (teRole) {
+        var curTe = teRole.value;
+        teRole.innerHTML = ['phophong', 'truongkho', 'nv1', 'nv2', 'nv3', 'nv4', 'nv5'].map(function(r) {
+          var u = appState.users.find(function(x) { return x.role === r; });
+          var label = d.roles[r] + (u ? ` — ${u.fullName}` : ``);
+          return `<option value="${r}">${escapeHtml(label)}</option>`;
+        }).join('');
+        if (curTe) teRole.value = curTe;
+      }
+
+      var brSel = document.getElementById('fleet-edit-branch');
+      if (brSel) {
+        var curBr = brSel.value;
+        brSel.innerHTML = BRANCHES.map(function(b) {
+          return `<option value="${b.id}">${escapeHtml(b.name)} (${b.stdHours}h)</option>`;
+        }).join('');
+        if (curBr) brSel.value = curBr;
+      }
+    }
+
+    // ==================== AUTHENTICATION & AUDIT LOG ====================
+    function toggleDemoAccounts() {
+      var panel = document.getElementById('demo-accounts-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+    }
+
+    function renderDemoAccounts() {
+      var list = document.getElementById('demo-accounts-list');
+      if (!list) return;
+      list.innerHTML = appState.users.map(function(u) {
+        var lockBadge = u.active ? `` : `<span class="tag tag-error">LOCKED</span>`;
+        return `<button type="button" class="demo-account-btn" onclick="quickFillLogin('${escapeHtml(u.username)}')">
+          <span><strong>${escapeHtml(u.username)}</strong> · ${escapeHtml(u.fullName)}</span>
+          <span style="display:inline-flex;gap:6px;align-items:center;">
+            <span class="tag">${escapeHtml(roleLabel(u.role))}</span>
+            ${lockBadge}
+          </span>
+        </button>`;
+      }).join('');
+    }
+
+    function quickFillLogin(username) {
+      var uEl = document.getElementById('login-username');
+      var pEl = document.getElementById('login-password');
+      var user = appState.users.find(function(x) { return x.username === username; });
+      if (uEl) uEl.value = username;
+      if (pEl) pEl.value = user ? user.password : `Natcom2027@`;
+      if (uEl) uEl.focus();
+    }
+
+    function recordAuditLog(username, fullName, role, status, detail) {
+      appState.auditLogs.unshift({
+        id: `LOG-` + Date.now(),
+        timestamp: nowTimestamp(),
+        username: username,
+        fullName: fullName || `—`,
+        role: role || `unknown`,
+        status: status,
+        detail: detail
+      });
+      if (appState.auditLogs.length > 200) {
+        appState.auditLogs = appState.auditLogs.slice(0, 200);
+      }
+    }
+
+    function handleLoginSubmit(evt) {
+      evt.preventDefault();
+      var uInput = document.getElementById('login-username');
+      var pInput = document.getElementById('login-password');
+      var errEl = document.getElementById('login-error');
+      if (!uInput || !pInput || !errEl) return;
+
+      var uname = uInput.value.trim();
+      var pass = pInput.value;
+      var user = appState.users.find(function(u) { return u.username.toLowerCase() === uname.toLowerCase(); });
+
+      if (!user) {
+        recordAuditLog(uname || `(trống)`, `Không xác định`, `unknown`, `failed`, `Tài khoản không tồn tại`);
+        persistState();
+        errEl.textContent = t().loginErrBad;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!user.active) {
+        recordAuditLog(user.username, user.fullName, user.role, `failed`, `Tài khoản đã bị Admin khóa`);
+        persistState();
+        errEl.textContent = t().loginErrLocked;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (user.password !== pass) {
+        recordAuditLog(user.username, user.fullName, user.role, `failed`, `Sai mật khẩu`);
+        persistState();
+        errEl.textContent = t().loginErrBad;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // Success
+      errEl.classList.add('hidden');
+      user.lastLogin = nowTimestamp().slice(0, 16);
+      appState.currentUser = user;
+      recordAuditLog(user.username, user.fullName, user.role, `success`, `Đăng nhập thành công (${appState.lang.toUpperCase()})`);
+      persistState();
+
+      var gate = document.getElementById('login-gate');
+      var shell = document.getElementById('app-shell');
+      if (gate) gate.classList.add('hidden');
+      if (shell) shell.classList.remove('hidden');
+
+      var hName = document.getElementById('header-user-name');
+      var hRole = document.getElementById('header-user-role');
+      if (hName) hName.textContent = `${user.fullName} (${user.username})`;
+      if (hRole) hRole.textContent = roleLabel(user.role).toUpperCase();
+
+      switchView('tasks');
+      renderAllViews();
+      refreshIcons();
+    }
+
+    function logoutUser() {
+      if (appState.currentUser) {
+        recordAuditLog(appState.currentUser.username, appState.currentUser.fullName, appState.currentUser.role, `success`, `Đăng xuất phiên làm việc`);
+        persistState();
+      }
+      appState.currentUser = null;
+      closeTvMode();
+      var gate = document.getElementById('login-gate');
+      var shell = document.getElementById('app-shell');
+      if (shell) shell.classList.add('hidden');
+      if (gate) gate.classList.remove('hidden');
+      var pEl = document.getElementById('login-password');
+      if (pEl) pEl.value = ``;
+      renderDemoAccounts();
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchView(viewName) {
+      appState.currentView = viewName;
+      var views = ['tasks', 'fleet', 'analytics', 'admin', 'sync'];
+      views.forEach(function(v) {
+        var sec = document.getElementById('view-' + v);
+        var tab = document.getElementById('nav-' + v);
+        if (sec) sec.classList.toggle('hidden', v !== viewName);
+        if (tab) tab.classList.toggle('is-active', v === viewName);
+      });
+
+      if (viewName === 'fleet') {
+        setTimeout(function() {
+          initOrRefreshMap();
+        }, 60);
+      } else if (viewName === 'analytics') {
+        renderAnalyticsView();
+      } else if (viewName === 'admin') {
+        renderAdminView();
+      } else if (viewName === 'sync') {
+        renderSyncView();
+      }
+      refreshIcons();
+    }
+
+    function renderAllViews() {
+      applyTranslations();
+      renderTasksView();
+      renderFleetView();
+      renderAnalyticsView();
+      renderAdminView();
+      renderSyncView();
+      updateHeaderSyncBadge();
+    }
+
+    // ==================== VIEW 1: WEEKLY TASKS & KPI ====================
+    function getFilteredTasks() {
+      var wkEl = document.getElementById('filter-week');
+      var roleEl = document.getElementById('filter-role');
+      var stEl = document.getElementById('filter-status');
+      var qEl = document.getElementById('filter-search');
+
+      var wk = wkEl ? wkEl.value : 'W51';
+      var role = roleEl ? roleEl.value : 'ALL';
+      var st = stEl ? stEl.value : 'ALL';
+      var q = (qEl ? qEl.value : '').trim().toLowerCase();
+
+      return appState.tasks.filter(function(item) {
+        if (wk !== 'ALL' && item.week !== wk) return false;
+        if (role !== 'ALL' && item.assigneeRole !== role) return false;
+        if (st !== 'ALL' && item.status !== st) return false;
+        if (q) {
+          var hay = `${item.id} ${item.title} ${item.assigneeName} ${item.notes} ${item.branch}`.toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+    }
+
+    function computeKpis(taskList) {
+      var total = taskList.length;
+      var completed = taskList.filter(function(x) { return x.status === 'completed'; });
+      var onTimeDone = completed.filter(function(x) { return x.onTime !== false; });
+      var overdue = taskList.filter(function(x) { return x.status === 'overdue'; });
+
+      var compRate = total ? Math.round((completed.length / total) * 1000) / 10 : 0;
+      var onTimeRate = completed.length ? Math.round((onTimeDone.length / completed.length) * 1000) / 10 : 0;
+
+      var inbound = appState.fleet.filter(function(f) { return f.type === 'inbound'; }).length;
+      var outbound = appState.fleet.filter(function(f) { return f.type === 'outbound'; }).length;
+      var delayedTrips = appState.fleet.filter(function(f) { return f.status === 'delayed'; }).length;
+
+      return {
+        total: total,
+        completedCount: completed.length,
+        onTimeDoneCount: onTimeDone.length,
+        overdueCount: overdue.length,
+        compRate: compRate,
+        onTimeRate: onTimeRate,
+        fleetTotal: appState.fleet.length,
+        inbound: inbound,
+        outbound: outbound,
+        delayedTrips: delayedTrips
+      };
+    }
+
+    function renderTasksView() {
+      var list = getFilteredTasks();
+      var kpis = computeKpis(list);
+      var d = t();
+
+      var setText = function(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('kpi-completion-val', kpis.compRate + `%`);
+      setText('kpi-completion-sub', `${kpis.completedCount} / ${kpis.total} · Target ≥ 85%`);
+      setText('kpi-ontime-val', kpis.onTimeRate + `%`);
+      setText('kpi-ontime-sub', `${kpis.onTimeDoneCount} / ${kpis.completedCount} ${d.status.completed}`);
+      setText('kpi-fleet-val', String(kpis.fleetTotal));
+      setText('kpi-fleet-sub', `${kpis.inbound} ${d.tripType.inbound} · ${kpis.outbound} ${d.tripType.outbound} (${kpis.delayedTrips} ${d.fleetStatus.delayed})`);
+      setText('kpi-overdue-val', String(kpis.overdueCount));
+      setText('kpi-overdue-sub', kpis.overdueCount > 0 ? `SLA Alert` : `0 SLA Breach`);
+
+      var newBtn = document.getElementById('btn-new-task');
+      if (newBtn) newBtn.disabled = !canManageAllTasks();
+
+      var tbody = document.getElementById('tasks-tbody');
+      var emptyEl = document.getElementById('tasks-empty');
+      if (!tbody || !emptyEl) return;
+
+      if (!list.length) {
+        tbody.innerHTML = ``;
+        emptyEl.textContent = appState.lang === 'en'
+          ? `No tasks match the selected filters. Adjust week/role filters or create a new task.`
+          : appState.lang === 'ht'
+          ? `Pa gen travay ki koresponn ak filt la. Chanje semèn oswa wòl la.`
+          : `Không có công việc nào khớp bộ lọc hiện tại. Hãy đổi bộ lọc Tuần / Vai trò hoặc tạo việc mới.`;
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      tbody.innerHTML = list.map(function(task) {
+        var stClass = task.status === 'completed' ? `tag-success`
+          : task.status === 'overdue' ? `tag-error`
+          : task.status === 'in_progress' ? `tag-warning` : `tag-neutral`;
+
+        var prClass = task.priority === 'critical' ? `tag-error`
+          : task.priority === 'high' ? `tag-brand` : `tag-neutral`;
+
+        var fillCls = task.status === 'completed' ? `is-done` : task.status === 'overdue' ? `is-late` : ``;
+        var causeLabel = d.causes[task.cause] || task.cause;
+        var causeTag = task.cause && task.cause !== 'none'
+          ? `<span class="tag tag-warning">${escapeHtml(causeLabel)}</span>`
+          : `<span style="color:var(--on-surface-variant);">${escapeHtml(causeLabel)}</span>`;
+
+        var editable = canEditTask(task);
+        var btnHtml = editable
+          ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openEditTask('${escapeHtml(task.id)}')">${appState.lang === 'en' ? 'Update' : appState.lang === 'ht' ? 'Mizajou' : 'Cập nhật'}</button>`
+          : `<span class="label">READ</span>`;
+
+        return `<tr>
+          <td>
+            <div class="mono" style="font-size:0.75rem;color:var(--on-surface-variant);">${escapeHtml(task.id)} · ${escapeHtml(task.branch || 'PAP')}</div>
+            <div style="font-weight:500;">${escapeHtml(task.title)}</div>
+          </td>
+          <td>
+            <div style="font-weight:500;">${escapeHtml(task.assigneeName)}</div>
+            <div class="label" style="font-size:0.68rem;">${escapeHtml(roleLabel(task.assigneeRole))}</div>
+          </td>
+          <td class="mono">${escapeHtml(task.week)}</td>
+          <td><span class="tag ${prClass}">${escapeHtml(d.priority[task.priority] || task.priority)}</span></td>
+          <td class="mono">${escapeHtml(task.deadline)}</td>
+          <td><span class="tag ${stClass}">${escapeHtml(d.status[task.status] || task.status)}</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="prog-track"><div class="prog-fill ${fillCls}" style="width:${Number(task.progress)}%;"></div></div>
+              <span class="mono" style="font-size:0.78rem;min-width:34px;text-align:right;">${Number(task.progress)}%</span>
+            </div>
+          </td>
+          <td>${causeTag}</td>
+          <td style="max-width:220px;color:var(--on-surface-variant);font-size:0.8125rem;">${escapeHtml(task.notes)}</td>
+          <td>${btnHtml}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function openNewTaskEditor() {
+      if (!canManageAllTasks()) {
+        showToast(appState.lang === 'en' ? `Only Admin, Deputy Manager or Warehouse Chief can assign new tasks.` : `Chỉ Admin, Phó phòng hoặc Trưởng kho mới có quyền giao việc mới.`);
+        return;
+      }
+      var panel = document.getElementById('task-editor-panel');
+      if (!panel) return;
+      panel.classList.remove('hidden');
+      document.getElementById('task-edit-id').value = ``;
+      document.getElementById('task-edit-title').value = ``;
+      document.getElementById('task-edit-title').disabled = false;
+      document.getElementById('task-edit-assignee').disabled = false;
+      document.getElementById('task-edit-week').value = document.getElementById('filter-week').value === 'ALL' ? 'W51' : document.getElementById('filter-week').value;
+      document.getElementById('task-edit-priority').value = `high`;
+      document.getElementById('task-edit-deadline').value = `2026-12-20`;
+      document.getElementById('task-edit-status').value = `pending`;
+      document.getElementById('task-edit-progress-slider').value = 0;
+      document.getElementById('task-edit-progress-num').value = 0;
+      document.getElementById('task-edit-cause').value = `none`;
+      document.getElementById('task-edit-notes').value = ``;
+      document.getElementById('task-editor-msg').classList.add('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function openEditTask(taskId) {
+      var task = appState.tasks.find(function(x) { return x.id === taskId; });
+      if (!task || !canEditTask(task)) return;
+      var panel = document.getElementById('task-editor-panel');
+      if (!panel) return;
+      panel.classList.remove('hidden');
+
+      var fullPerm = canManageAllTasks();
+      document.getElementById('task-edit-id').value = task.id;
+      document.getElementById('task-edit-title').value = task.title;
+      document.getElementById('task-edit-title').disabled = !fullPerm;
+      document.getElementById('task-edit-assignee').value = task.assigneeRole;
+      document.getElementById('task-edit-assignee').disabled = !fullPerm;
+      document.getElementById('task-edit-week').value = task.week;
+      document.getElementById('task-edit-priority').value = task.priority;
+      document.getElementById('task-edit-deadline').value = task.deadline;
+      document.getElementById('task-edit-status').value = task.status;
+      document.getElementById('task-edit-progress-slider').value = task.progress;
+      document.getElementById('task-edit-progress-num').value = task.progress;
+      document.getElementById('task-edit-cause').value = task.cause || 'none';
+      document.getElementById('task-edit-notes').value = task.notes || '';
+      document.getElementById('task-editor-msg').classList.add('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeTaskEditor() {
+      var panel = document.getElementById('task-editor-panel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function syncTaskProgressFromSlider(val) {
+      var num = document.getElementById('task-edit-progress-num');
+      if (num) num.value = val;
+    }
+
+    function syncTaskProgressFromNumber(val) {
+      var n = Math.max(0, Math.min(100, Number(val) || 0));
+      var slider = document.getElementById('task-edit-progress-slider');
+      if (slider) slider.value = n;
+    }
+
+    function saveTaskEditor() {
+      var msgEl = document.getElementById('task-editor-msg');
+      var idVal = document.getElementById('task-edit-id').value.trim();
+      var title = document.getElementById('task-edit-title').value.trim();
+      var role = document.getElementById('task-edit-assignee').value;
+      var week = document.getElementById('task-edit-week').value;
+      var prio = document.getElementById('task-edit-priority').value;
+      var deadline = document.getElementById('task-edit-deadline').value;
+      var status = document.getElementById('task-edit-status').value;
+      var prog = Math.max(0, Math.min(100, Number(document.getElementById('task-edit-progress-num').value) || 0));
+      var cause = document.getElementById('task-edit-cause').value;
+      var notes = document.getElementById('task-edit-notes').value.trim();
+
+      if (!title || !deadline) {
+        if (msgEl) {
+          msgEl.className = `notice notice-error`;
+          msgEl.textContent = `Vui lòng nhập đầy đủ nội dung công việc và hạn chót.`;
+          msgEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (status === 'completed') prog = 100;
+      var userObj = appState.users.find(function(u) { return u.role === role; });
+      var assigneeName = userObj ? userObj.fullName : roleLabel(role);
+
+      if (idVal) {
+        var idx = appState.tasks.findIndex(function(x) { return x.id === idVal; });
+        if (idx !== -1) {
+          var prev = appState.tasks[idx];
+          appState.tasks[idx] = Object.assign({}, prev, {
+            title: title,
+            assigneeRole: role,
+            assigneeName: assigneeName,
+            week: week,
+            priority: prio,
+            deadline: deadline,
+            status: status,
+            onTime: status === 'overdue' ? false : (prev.status === 'overdue' && status === 'completed' ? false : prev.onTime),
+            progress: prog,
+            cause: cause,
+            notes: notes
+          });
+        }
+      } else {
+        var newId = `TSK-` + Math.floor(5200 + Math.random() * 700);
+        appState.tasks.unshift({
+          id: newId,
+          title: title,
+          assigneeRole: role,
+          assigneeName: assigneeName,
+          week: week,
+          priority: prio,
+          deadline: deadline,
+          status: status,
+          onTime: status !== 'overdue',
+          progress: prog,
+          cause: cause,
+          notes: notes,
+          branch: `PAP`
+        });
+      }
+
+      persistState();
+      closeTaskEditor();
+      renderTasksView();
+      showToast(`Đã lưu cập nhật công việc.`);
+    }
+
+    function exportTasksCsv() {
+      var rows = getFilteredTasks();
+      var headers = [`ID`, `Title`, `Role`, `Assignee`, `Week`, `Priority`, `Deadline`, `Status`, `Progress`, `Cause`, `Notes`];
+      var csvLines = [headers.join(',')].concat(rows.map(function(r) {
+        return [r.id, r.title, r.assigneeRole, r.assigneeName, r.week, r.priority, r.deadline, r.status, r.progress, r.cause, r.notes]
+          .map(function(cell) { return `"` + String(cell || '').replace(/"/g, '""') + `"`; }).join(',');
+      }));
+      var csvContent = csvLines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'natcom_weekly_tasks.csv'
+        });
+      }
+      showToast(`Đã xuất file CSV danh sách công việc.`);
+    }
+
+    // ==================== VIEW 2: FLEET DISPATCH & MAP ====================
+    function initOrRefreshMap() {
+      var container = document.getElementById('dispatch-map');
+      if (!container || typeof L === 'undefined') return;
+
+      if (!leafletMap) {
+        leafletMap = L.map('dispatch-map', {
+          center: [18.95, -72.85],
+          zoom: 6,
+          scrollWheelZoom: false
+        });
+        leafletMap.attributionControl.addAttribution('Boundaries: Natural Earth (public domain)');
+
+        var baseGroup = L.layerGroup().addTo(leafletMap);
+        mapRouteLayer = L.layerGroup().addTo(leafletMap);
+
+        fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+          .then(function(r) { return r.json(); })
+          .then(function(topo) {
+            if (typeof topojson !== 'undefined' && topo && topo.objects && topo.objects.countries) {
+              var geo = topojson.feature(topo, topo.objects.countries);
+              L.geoJSON(geo, {
+                style: function(f) {
+                  var isHaiti = f && f.properties && f.properties.name === 'Haiti';
+                  return {
+                    fillColor: isHaiti ? cssToken('--background') : cssToken('--map-land'),
+                    fillOpacity: 1,
+                    color: isHaiti ? cssToken('--on-surface-variant') : cssToken('--map-border'),
+                    weight: isHaiti ? 1.4 : 0.8
+                  };
+                }
+              }).addTo(baseGroup);
+              mapBaseLoaded = true;
+            }
+          })
+          .catch(function() {
+            L.polygon(HAITI_FALLBACK_POLY, {
+              fillColor: cssToken('--background'),
+              fillOpacity: 1,
+              color: cssToken('--on-surface-variant'),
+              weight: 1.4
+            }).addTo(baseGroup);
+          });
+      }
+
+      leafletMap.invalidateSize();
+      renderFleetMapMarkers();
+    }
+
+    function getFilteredFleet() {
+      var fEl = document.getElementById('fleet-filter-type');
+      var fVal = fEl ? fEl.value : 'ALL';
+      return appState.fleet.filter(function(v) {
+        if (fVal === 'outbound') return v.type === 'outbound';
+        if (fVal === 'inbound') return v.type === 'inbound';
+        if (fVal === 'delayed') return v.status === 'delayed';
+        return true;
+      });
+    }
+
+    function renderFleetMapMarkers() {
+      if (!leafletMap || !mapRouteLayer) return;
+      mapRouteLayer.clearLayers();
+
+      // Central Warehouse Hub
+      L.circleMarker(HUB_COORDS, {
+        radius: 10,
+        color: cssToken('--on-surface'),
+        fillColor: cssToken('--brand-orange'),
+        fillOpacity: 1,
+        weight: 2.5
+      }).bindPopup(`<strong>Tổng kho Trung tâm Natcom</strong><br>Tabarre, Port-au-Prince`).addTo(mapRouteLayer);
+
+      // Branch nodes
+      BRANCHES.forEach(function(b) {
+        L.circleMarker([b.lat, b.lng], {
+          radius: 5,
+          color: cssToken('--on-surface'),
+          fillColor: cssToken('--surface-container-high'),
+          fillOpacity: 1,
+          weight: 1.5
+        }).bindTooltip(b.name).addTo(mapRouteLayer);
+      });
+
+      var trips = getFilteredFleet();
+      trips.forEach(function(trip) {
+        var br = BRANCHES.find(function(b) { return b.id === trip.branchId; });
+        if (!br) return;
+
+        var start = trip.type === 'outbound' ? HUB_COORDS : [br.lat, br.lng];
+        var end = trip.type === 'outbound' ? [br.lat, br.lng] : HUB_COORDS;
+
+        var routeColor = trip.status === 'delayed'
+          ? cssToken('--map-route-delayed')
+          : trip.type === 'outbound' ? cssToken('--map-route-outbound') : cssToken('--map-route-inbound');
+
+        L.polyline([start, end], {
+          color: routeColor,
+          weight: trip.id === selectedFleetId ? 4 : 2.5,
+          dashArray: trip.status === 'returned' ? null : '6 4',
+          opacity: 0.9
+        }).addTo(mapRouteLayer);
+
+        var ratio = Math.max(0, Math.min(1, (Number(trip.progress) || 0) / 100));
+        var curLat = start[0] + (end[0] - start[0]) * ratio;
+        var curLng = start[1] + (end[1] - start[1]) * ratio;
+
+        var marker = L.circleMarker([curLat, curLng], {
+          radius: trip.id === selectedFleetId ? 8 : 6.5,
+          color: cssToken('--background'),
+          fillColor: routeColor,
+          fillOpacity: 1,
+          weight: 2
+        });
+
+        marker.bindPopup(
+          `<strong>${escapeHtml(trip.plate)}</strong> (${escapeHtml(t().tripType[trip.type])})<br>` +
+          `${escapeHtml(trip.branchName)} · ${escapeHtml(trip.location)}<br>` +
+          `XP: ${escapeHtml(trip.departure)} · ETA: ${escapeHtml(trip.eta)} · TT: ${escapeHtml(trip.actualHrs)}h`
+        );
+        marker.on('click', function() {
+          selectFleetTrip(trip.id);
+        });
+        marker.addTo(mapRouteLayer);
+      });
+    }
+
+    function renderFleetView() {
+      var trips = getFilteredFleet();
+      var d = t();
+      var tbody = document.getElementById('fleet-tbody');
+      if (tbody) {
+        tbody.innerHTML = trips.map(function(v) {
+          var isSel = v.id === selectedFleetId;
+          var stClass = v.status === 'returned' ? `tag-success`
+            : v.status === 'delayed' ? `tag-error`
+            : v.status === 'at_branch' ? `tag-brand` : `tag-warning`;
+          var typeTag = v.type === 'outbound'
+            ? `<span class="tag">${escapeHtml(d.tripType.outbound)}</span>`
+            : `<span class="tag tag-neutral">${escapeHtml(d.tripType.inbound)}</span>`;
+          var durDiff = (Number(v.actualHrs) - Number(v.plannedHrs)).toFixed(1);
+          var durColor = Number(durDiff) > 1.0 ? `color:var(--error);font-weight:600;` : ``;
+
+          return `<tr class="${isSel ? 'is-selected' : ''}" style="cursor:pointer;" onclick="selectFleetTrip('${escapeHtml(v.id)}')">
+            <td class="mono" style="font-weight:600;">${escapeHtml(v.plate)}</td>
+            <td>${typeTag}</td>
+            <td>${v.type === 'outbound' ? 'Tổng kho → ' + escapeHtml(v.branchName) : escapeHtml(v.branchName) + ' → Tổng kho'}</td>
+            <td>${escapeHtml(v.driver)}</td>
+            <td class="mono">${escapeHtml(v.departure)}</td>
+            <td>
+              <div>${escapeHtml(v.location)}</div>
+              <div class="label" style="font-size:0.68rem;">${Number(v.progress)}%</div>
+            </td>
+            <td class="mono">${escapeHtml(v.eta)}</td>
+            <td class="mono">${escapeHtml(v.ata)}</td>
+            <td class="mono" style="${durColor}">${Number(v.actualHrs)}h / ${Number(v.plannedHrs)}h</td>
+            <td><span class="tag ${stClass}">${escapeHtml(d.fleetStatus[v.status] || v.status)}</span></td>
+          </tr>`;
+        }).join('');
+      }
+
+      loadFleetEditor(selectedFleetId);
+      renderFleetMapMarkers();
+    }
+
+    function selectFleetTrip(id) {
+      selectedFleetId = id;
+      renderFleetView();
+    }
+
+    function loadFleetEditor(id) {
+      var trip = appState.fleet.find(function(x) { return x.id === id; }) || appState.fleet[0];
+      if (!trip) return;
+      selectedFleetId = trip.id;
+
+      var editable = canManageFleet();
+      var saveBtn = document.getElementById('fleet-btn-save');
+      var newBtn = document.getElementById('fleet-btn-new');
+      var msgEl = document.getElementById('fleet-editor-msg');
+      if (saveBtn) saveBtn.disabled = !editable;
+      if (newBtn) newBtn.disabled = !editable;
+
+      if (msgEl) {
+        if (!editable) {
+          msgEl.className = `notice notice-warning`;
+          msgEl.textContent = appState.lang === 'en'
+            ? `Read-only view: Only Deputy Manager or Admin can update dispatch locations and return times.`
+            : appState.lang === 'ht'
+            ? `Lekti sèlman: Sèlman Adjwen Chèf oswa Admin ka mete wout ak lè retou ajou.`
+            : `Chế độ chỉ xem: Chỉ Phó phòng hoặc Admin mới có quyền cập nhật vị trí xe và giờ quay về.`;
+          msgEl.classList.remove('hidden');
+        } else {
+          msgEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('fleet-edit-id').value = trip.id;
+      document.getElementById('fleet-edit-plate').value = trip.plate;
+      document.getElementById('fleet-edit-type').value = trip.type;
+      document.getElementById('fleet-edit-branch').value = trip.branchId;
+      document.getElementById('fleet-edit-driver').value = trip.driver;
+      document.getElementById('fleet-edit-departure').value = trip.departure;
+      document.getElementById('fleet-edit-location').value = trip.location;
+      document.getElementById('fleet-edit-progress-slider').value = trip.progress;
+      document.getElementById('fleet-edit-progress-num').value = trip.progress;
+      document.getElementById('fleet-edit-eta').value = trip.eta;
+      document.getElementById('fleet-edit-ata').value = trip.ata;
+      document.getElementById('fleet-edit-planned-hrs').value = trip.plannedHrs;
+      document.getElementById('fleet-edit-actual-hrs').value = trip.actualHrs;
+      document.getElementById('fleet-edit-status').value = trip.status;
+      document.getElementById('fleet-edit-notes').value = trip.notes;
+    }
+
+    function openNewFleetTrip() {
+      if (!canManageFleet()) return;
+      selectedFleetId = ``;
+      document.getElementById('fleet-edit-id').value = ``;
+      document.getElementById('fleet-edit-plate').value = `NT-09 · 5T`;
+      document.getElementById('fleet-edit-type').value = `outbound`;
+      document.getElementById('fleet-edit-branch').value = `CAP`;
+      document.getElementById('fleet-edit-driver').value = `Jean-Baptiste R.`;
+      document.getElementById('fleet-edit-departure').value = `09:00`;
+      document.getElementById('fleet-edit-location').value = `Tổng kho Tabarre (Đang bốc hàng)`;
+      document.getElementById('fleet-edit-progress-slider').value = 5;
+      document.getElementById('fleet-edit-progress-num').value = 5;
+      document.getElementById('fleet-edit-eta').value = `18:30`;
+      document.getElementById('fleet-edit-ata').value = `--:--`;
+      document.getElementById('fleet-edit-planned-hrs').value = 6.5;
+      document.getElementById('fleet-edit-actual-hrs').value = 6.5;
+      document.getElementById('fleet-edit-status').value = `en_route`;
+      document.getElementById('fleet-edit-notes').value = `Lệnh xuất kho bổ sung`;
+      document.getElementById('fleet-edit-plate').focus();
+    }
+
+    function syncFleetProgressFromSlider(val) {
+      var num = document.getElementById('fleet-edit-progress-num');
+      if (num) num.value = val;
+    }
+
+    function syncFleetProgressFromNumber(val) {
+      var n = Math.max(0, Math.min(100, Number(val) || 0));
+      var slider = document.getElementById('fleet-edit-progress-slider');
+      if (slider) slider.value = n;
+    }
+
+    function saveFleetTrip() {
+      if (!canManageFleet()) return;
+      var idVal = document.getElementById('fleet-edit-id').value.trim();
+      var brId = document.getElementById('fleet-edit-branch').value;
+      var brObj = BRANCHES.find(function(b) { return b.id === brId; }) || BRANCHES[0];
+
+      var obj = {
+        id: idVal || `VEH-` + Math.floor(10 + Math.random() * 89),
+        plate: document.getElementById('fleet-edit-plate').value.trim() || `NT-XX`,
+        type: document.getElementById('fleet-edit-type').value,
+        branchId: brObj.id,
+        branchName: brObj.name,
+        driver: document.getElementById('fleet-edit-driver').value.trim() || `Tài xế Natcom`,
+        departure: document.getElementById('fleet-edit-departure').value.trim() || `08:00`,
+        location: document.getElementById('fleet-edit-location').value.trim() || `Trên tuyến`,
+        progress: Math.max(0, Math.min(100, Number(document.getElementById('fleet-edit-progress-num').value) || 0)),
+        eta: document.getElementById('fleet-edit-eta').value.trim() || `--:--`,
+        ata: document.getElementById('fleet-edit-ata').value.trim() || `--:--`,
+        plannedHrs: Number(document.getElementById('fleet-edit-planned-hrs').value) || brObj.stdHours,
+        actualHrs: Number(document.getElementById('fleet-edit-actual-hrs').value) || brObj.stdHours,
+        status: document.getElementById('fleet-edit-status').value,
+        notes: document.getElementById('fleet-edit-notes').value.trim()
+      };
+
+      if (idVal) {
+        var idx = appState.fleet.findIndex(function(x) { return x.id === idVal; });
+        if (idx !== -1) appState.fleet[idx] = obj;
+      } else {
+        appState.fleet.unshift(obj);
+      }
+      selectedFleetId = obj.id;
+      persistState();
+      renderFleetView();
+      showToast(`Đã cập nhật lộ trình xe ${obj.plate}.`);
+    }
+
+    // ==================== VIEW 3: ANALYTICS & PERFORMANCE ====================
+    function renderAnalyticsView() {
+      var d = t();
+      var causeKeys = ['stock_shortage', 'pending_docs', 'staff_overload', 'dispatch_delay', 'warehouse_incident'];
+      var causeRecs = {
+        stock_shortage: `Thiết lập tồn kho an toàn & cảnh báo đặt bổ sung sớm 7 ngày`,
+        pending_docs: `Số hóa phiếu giao nhận & đối soát chứng từ trước khi xe xuất phát`,
+        staff_overload: `Điều phối chéo nhân sự ca chiều từ khu vực ít tải`,
+        dispatch_delay: `Chốt lệnh điều xe trước 17:00 hôm trước & tối ưu ghép chuyến`,
+        warehouse_incident: `Bảo dưỡng dự phòng xe nâng & kiểm tra thiết bị đầu ca`
+      };
+
+      var causeCounts = {};
+      causeKeys.forEach(function(k) { causeCounts[k] = 0; });
+      appState.tasks.forEach(function(tsk) {
+        if (tsk.cause && causeCounts[tsk.cause] !== undefined) {
+          causeCounts[tsk.cause] += 1;
+        }
+      });
+
+      var totalCauses = Object.values(causeCounts).reduce(function(a, b) { return a + b; }, 0);
+
+      // Causes Summary Table
+      var cTbody = document.getElementById('causes-summary-tbody');
+      if (cTbody) {
+        var sortedCauses = causeKeys.slice().sort(function(a, b) { return causeCounts[b] - causeCounts[a]; });
+        cTbody.innerHTML = sortedCauses.map(function(k) {
+          var cnt = causeCounts[k];
+          var share = totalCauses ? Math.round((cnt / totalCauses) * 100) : 0;
+          return `<tr>
+            <td style="font-weight:600;">${escapeHtml(d.causes[k])}</td>
+            <td class="num-col">${cnt}</td>
+            <td class="num-col">${share}%</td>
+            <td style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(causeRecs[k])}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Transit Bottleneck Table
+      var trTbody = document.getElementById('long-transit-tbody');
+      var branchLabels = [];
+      var plannedSeries = [];
+      var actualSeries = [];
+
+      if (trTbody) {
+        var sortedFleet = appState.fleet.slice().sort(function(a, b) {
+          return (b.actualHrs - b.plannedHrs) - (a.actualHrs - a.plannedHrs);
+        });
+        trTbody.innerHTML = sortedFleet.map(function(v) {
+          var diff = v.actualHrs - v.plannedHrs;
+          var pct = v.plannedHrs ? Math.round((diff / v.plannedHrs) * 100) : 0;
+          var flag = diff >= 2.0
+            ? `<span class="tag tag-error">${appState.lang === 'en' ? 'Critical Slow' : appState.lang === 'ht' ? 'Reta Grav' : 'Chậm kéo dài'}</span>`
+            : diff > 0.5
+            ? `<span class="tag tag-warning">${appState.lang === 'en' ? 'Watch' : appState.lang === 'ht' ? 'Siveye' : 'Cảnh báo'}</span>`
+            : `<span class="tag tag-success">${appState.lang === 'en' ? 'Optimal' : appState.lang === 'ht' ? 'Nòmal' : 'Đạt chuẩn'}</span>`;
+          return `<tr>
+            <td><strong>${escapeHtml(v.branchName)}</strong> <span class="mono" style="font-size:0.75rem;color:var(--on-surface-variant);">(${escapeHtml(v.plate)})</span></td>
+            <td class="num-col">${Number(v.plannedHrs).toFixed(1)}</td>
+            <td class="num-col">${Number(v.actualHrs).toFixed(1)}</td>
+            <td class="num-col" style="${diff > 0.5 ? 'color:var(--error);font-weight:600;' : 'color:var(--tertiary);'}">${diff >= 0 ? '+' : ''}${diff.toFixed(1)}h (${pct >= 0 ? '+' : ''}${pct}%)</td>
+            <td>${flag}</td>
+          </tr>`;
+        }).join('');
+
+        appState.fleet.forEach(function(v) {
+          branchLabels.push(v.branchName);
+          plannedSeries.push(Number(v.plannedHrs));
+          actualSeries.push(Number(v.actualHrs));
+        });
+      }
+
+      // Staff Evaluation Table
+      var seTbody = document.getElementById('staff-eval-tbody');
+      if (seTbody) {
+        var staffRoles = ['phophong', 'truongkho', 'nv1', 'nv2', 'nv3', 'nv4', 'nv5'];
+        seTbody.innerHTML = staffRoles.map(function(r) {
+          var u = appState.users.find(function(x) { return x.role === r; });
+          var items = appState.tasks.filter(function(x) { return x.assigneeRole === r; });
+          var comp = items.filter(function(x) { return x.status === 'completed'; });
+          var onTime = comp.filter(function(x) { return x.onTime !== false; });
+          var over = items.filter(function(x) { return x.status === 'overdue'; });
+          var compPct = items.length ? Math.round((comp.length / items.length) * 100) : 0;
+          var onTimePct = comp.length ? Math.round((onTime.length / comp.length) * 100) : (over.length ? 0 : 100);
+          var grade = compPct >= 80 && over.length === 0
+            ? `<span class="tag tag-success">${appState.lang === 'en' ? 'Strong' : appState.lang === 'ht' ? 'Ekselan' : 'Xuất sắc'}</span>`
+            : over.length > 0
+            ? `<span class="tag tag-error">${appState.lang === 'en' ? 'Action Needed' : appState.lang === 'ht' ? 'Bezwen Èd' : 'Cần hỗ trợ'}</span>`
+            : `<span class="tag tag-warning">${appState.lang === 'en' ? 'On Track' : appState.lang === 'ht' ? 'Akseptab' : 'Đạt'}</span>`;
+
+          return `<tr>
+            <td><strong>${escapeHtml(u ? u.fullName : roleLabel(r))}</strong><div class="label" style="font-size:0.68rem;">${escapeHtml(roleLabel(r))}</div></td>
+            <td class="num-col">${items.length}</td>
+            <td class="num-col">${comp.length} (${compPct}%)</td>
+            <td class="num-col">${onTimePct}%</td>
+            <td class="num-col" style="${over.length ? 'color:var(--error);font-weight:600;' : ''}">${over.length}</td>
+            <td>${grade}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Branch SLA Table
+      var beTbody = document.getElementById('branch-eval-tbody');
+      if (beTbody) {
+        beTbody.innerHTML = BRANCHES.map(function(b) {
+          var trips = appState.fleet.filter(function(v) { return v.branchId === b.id; });
+          var onTimeTrips = trips.filter(function(v) { return (v.actualHrs - v.plannedHrs) <= 0.8; });
+          var sla = trips.length ? Math.round((onTimeTrips.length / trips.length) * 100) : 100;
+          var avgAct = trips.length
+            ? (trips.reduce(function(s, v) { return s + Number(v.actualHrs); }, 0) / trips.length).toFixed(1)
+            : b.stdHours.toFixed(1);
+          var badge = sla >= 80
+            ? `<span class="tag tag-success">SLA OK</span>`
+            : `<span class="tag tag-error">Bottleneck</span>`;
+
+          return `<tr>
+            <td><strong>${escapeHtml(b.name)}</strong></td>
+            <td class="num-col">${trips.length}</td>
+            <td class="num-col">${sla}%</td>
+            <td class="num-col">${avgAct}h</td>
+            <td>${badge}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Render Charts with Chart.js
+      if (typeof Chart !== 'undefined') {
+        var ctx1 = document.getElementById('chart-causes');
+        if (ctx1) {
+          if (causesChart) causesChart.destroy();
+          causesChart = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+              labels: causeKeys.map(function(k) { return d.causes[k]; }),
+              datasets: [{
+                label: d.chart_1_title,
+                data: causeKeys.map(function(k) { return causeCounts[k]; }),
+                backgroundColor: [
+                  cssToken('--data-1'),
+                  cssToken('--data-5'),
+                  cssToken('--data-2'),
+                  cssToken('--data-3'),
+                  cssToken('--data-4')
+                ],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: cssToken('--outline-variant') } },
+                y: { grid: { display: false } }
+              }
+            }
+          });
+        }
+
+        var ctx2 = document.getElementById('chart-transit');
+        if (ctx2) {
+          if (transitChart) transitChart.destroy();
+          transitChart = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+              labels: branchLabels,
+              datasets: [
+                {
+                  label: appState.lang === 'en' ? 'Planned (h)' : appState.lang === 'ht' ? 'Prevwa (è)' : 'Dự kiến (giờ)',
+                  data: plannedSeries,
+                  backgroundColor: cssToken('--data-context')
+                },
+                {
+                  label: appState.lang === 'en' ? 'Actual (h)' : appState.lang === 'ht' ? 'Reyèl (è)' : 'Thực tế (giờ)',
+                  data: actualSeries,
+                  backgroundColor: cssToken('--data-1')
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'top', align: 'start' } },
+              scales: {
+                y: { beginAtZero: true, grid: { color: cssToken('--outline-variant') } },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    // ==================== VIEW 4: ADMIN RBAC & LOGIN AUDIT LOG ====================
+    function renderAdminView() {
+      var notice = document.getElementById('admin-restricted-notice');
+      var wrap = document.getElementById('admin-content-wrap');
+      if (!notice || !wrap) return;
+
+      if (!isAdmin()) {
+        notice.textContent = t().adminOnlyErr;
+        notice.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      notice.classList.add('hidden');
+      wrap.classList.remove('hidden');
+
+      var uTbody = document.getElementById('users-tbody');
+      if (uTbody) {
+        uTbody.innerHTML = appState.users.map(function(u) {
+          var isMainAdmin = u.username === 'admin';
+          var statusTag = u.active
+            ? `<span class="tag tag-success">${appState.lang === 'en' ? 'Active' : appState.lang === 'ht' ? 'Aktif' : 'Hoạt động'}</span>`
+            : `<span class="tag tag-error">${appState.lang === 'en' ? 'Locked' : appState.lang === 'ht' ? 'Bloke' : 'Đã khóa'}</span>`;
+
+          var roleSelect = isMainAdmin
+            ? `<span class="tag tag-brand">Admin</span>`
+            : `<select class="select" style="min-height:32px;padding:2px 24px 2px 8px;" onchange="adminChangeUserRole('${escapeHtml(u.username)}', this.value)">
+                ${['phophong', 'truongkho', 'nv1', 'nv2', 'nv3', 'nv4', 'nv5', 'admin'].map(function(r) {
+                  return `<option value="${r}" ${u.role === r ? 'selected' : ''}>${escapeHtml(roleLabel(r))}</option>`;
+                }).join('')}
+              </select>`;
+
+          var lockBtn = isMainAdmin
+            ? `<span class="label">ROOT</span>`
+            : `<button type="button" class="btn ${u.active ? 'btn-danger' : 'btn-secondary'} btn-sm" onclick="adminToggleUserLock('${escapeHtml(u.username)}')">
+                ${u.active ? (appState.lang === 'en' ? 'Lock' : appState.lang === 'ht' ? 'Bloke' : 'Khóa') : (appState.lang === 'en' ? 'Unlock' : appState.lang === 'ht' ? 'Debloke' : 'Mở khóa')}
+              </button>`;
+
+          return `<tr>
+            <td class="mono" style="font-weight:600;">${escapeHtml(u.username)}</td>
+            <td>${escapeHtml(u.fullName)}</td>
+            <td>${roleSelect}</td>
+            <td style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(u.area)}</td>
+            <td>${statusTag}</td>
+            <td class="mono" style="font-size:0.8125rem;">${escapeHtml(u.lastLogin || '—')}</td>
+            <td>${lockBtn}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      var afUser = document.getElementById('audit-filter-user');
+      if (afUser) {
+        var curUser = afUser.value;
+        var uniqueNames = Array.from(new Set(appState.auditLogs.map(function(l) { return l.username; })));
+        afUser.innerHTML = `<option value="ALL">${appState.lang === 'en' ? 'All Users' : appState.lang === 'ht' ? 'Tout Itilizatè' : 'Tất cả người dùng'}</option>` +
+          uniqueNames.map(function(un) { return `<option value="${escapeHtml(un)}">${escapeHtml(un)}</option>`; }).join('');
+        if (curUser && uniqueNames.indexOf(curUser) !== -1) afUser.value = curUser;
+      }
+
+      renderAuditTable();
+    }
+
+    function handleCreateUser(evt) {
+      evt.preventDefault();
+      if (!isAdmin()) return;
+      var msgEl = document.getElementById('user-create-msg');
+      var uname = document.getElementById('new-user-username').value.trim();
+      var fname = document.getElementById('new-user-fullname').value.trim();
+      var role = document.getElementById('new-user-role').value;
+      var area = document.getElementById('new-user-area').value.trim();
+      var pass = document.getElementById('new-user-password').value;
+
+      if (appState.users.some(function(u) { return u.username.toLowerCase() === uname.toLowerCase(); })) {
+        if (msgEl) {
+          msgEl.className = `notice notice-error`;
+          msgEl.textContent = `Tên đăng nhập "${uname}" đã tồn tại.`;
+          msgEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      appState.users.push({
+        username: uname,
+        fullName: fname,
+        role: role,
+        area: area,
+        password: pass,
+        active: true,
+        lastLogin: `Chưa đăng nhập`
+      });
+      persistState();
+      document.getElementById('user-create-form').reset();
+      if (msgEl) {
+        msgEl.className = `notice notice-success`;
+        msgEl.textContent = `Đã tạo tài khoản ${uname} (${roleLabel(role)}).`;
+        msgEl.classList.remove('hidden');
+      }
+      renderAdminView();
+      populateSelectLabels();
+    }
+
+    function adminChangeUserRole(username, newRole) {
+      if (!isAdmin()) return;
+      var u = appState.users.find(function(x) { return x.username === username; });
+      if (!u || u.username === 'admin') return;
+      u.role = newRole;
+      persistState();
+      populateSelectLabels();
+      showToast(`Đã đổi vai trò ${username} → ${roleLabel(newRole)}.`);
+    }
+
+    function adminToggleUserLock(username) {
+      if (!isAdmin()) return;
+      var u = appState.users.find(function(x) { return x.username === username; });
+      if (!u || u.username === 'admin') return;
+      u.active = !u.active;
+      persistState();
+      renderAdminView();
+      showToast(u.active ? `Đã mở khóa tài khoản ${username}.` : `Đã khóa tài khoản ${username}.`);
+    }
+
+    function renderAuditTable() {
+      if (!isAdmin()) return;
+      var uVal = document.getElementById('audit-filter-user').value;
+      var sVal = document.getElementById('audit-filter-status').value;
+      var dVal = document.getElementById('audit-filter-date').value;
+
+      var rows = appState.auditLogs.filter(function(l) {
+        if (uVal !== 'ALL' && l.username !== uVal) return false;
+        if (sVal !== 'ALL' && l.status !== sVal) return false;
+        if (dVal && l.timestamp.indexOf(dVal) !== 0) return false;
+        return true;
+      });
+
+      var tbody = document.getElementById('audit-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = rows.map(function(l) {
+        var tag = l.status === 'success'
+          ? `<span class="tag tag-success">${appState.lang === 'en' ? 'Success' : appState.lang === 'ht' ? 'Reyisi' : 'Thành công'}</span>`
+          : `<span class="tag tag-error">${appState.lang === 'en' ? 'Failed' : appState.lang === 'ht' ? 'Echwe' : 'Thất bại'}</span>`;
+        return `<tr>
+          <td class="mono">${escapeHtml(l.timestamp)}</td>
+          <td class="mono" style="font-weight:600;">${escapeHtml(l.username)}</td>
+          <td>${escapeHtml(l.fullName)}</td>
+          <td><span class="tag tag-neutral">${escapeHtml(roleLabel(l.role))}</span></td>
+          <td>${tag}</td>
+          <td style="font-size:0.8125rem;color:var(--on-surface-variant);">${escapeHtml(l.detail)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function clearAuditFilters() {
+      document.getElementById('audit-filter-user').value = 'ALL';
+      document.getElementById('audit-filter-status').value = 'ALL';
+      document.getElementById('audit-filter-date').value = '';
+      renderAuditTable();
+    }
+
+    function exportAuditCsv() {
+      if (!isAdmin()) return;
+      var headers = [`Timestamp`, `Username`, `FullName`, `Role`, `Status`, `Detail`];
+      var lines = [headers.join(',')].concat(appState.auditLogs.map(function(l) {
+        return [l.timestamp, l.username, l.fullName, l.role, l.status, l.detail]
+          .map(function(c) { return `"` + String(c || '').replace(/"/g, '""') + `"`; }).join(',');
+      }));
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join('\n'),
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'natcom_login_audit_log.csv'
+        });
+      }
+      showToast(`Đã xuất CSV Nhật ký Đăng nhập.`);
+    }
+
+    // ==================== VIEW 5: GOOGLE SHEETS & APPS SCRIPT SYNC ====================
+    var GAS_TEMPLATE_CODE = `// Natcom Warehouse & Weekly Ops - Google Apps Script Backend (Code.gs)
+// Deploy: Web app -> Execute as: Me -> Who has access: Anyone
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'readAll';
+  if (action === 'readAll') {
+    var payload = {
+      status: 'success',
+      tasks: readSheetObjects_(ss, 'Tasks'),
+      fleet: readSheetObjects_(ss, 'Fleet'),
+      users: readSheetObjects_(ss, 'Users'),
+      auditLogs: readSheetObjects_(ss, 'AuditLogs')
+    };
+    return jsonResponse_(payload);
+  }
+  return jsonResponse_({ status: 'error', message: 'Unsupported action' });
+}
+
+function doPost(e) {
+  try {
+    var body = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (body.action === 'syncAll' && body.data) {
+      if (body.data.tasks) writeSheetObjects_(ss, 'Tasks', body.data.tasks);
+      if (body.data.fleet) writeSheetObjects_(ss, 'Fleet', body.data.fleet);
+      if (body.data.users) writeSheetObjects_(ss, 'Users', body.data.users);
+      if (body.data.auditLogs) writeSheetObjects_(ss, 'AuditLogs', body.data.auditLogs);
+      return jsonResponse_({ status: 'success', syncedAt: new Date().toISOString() });
+    }
+    return jsonResponse_({ status: 'error', message: 'Unknown POST payload' });
+  } catch (err) {
+    return jsonResponse_({ status: 'error', message: err.toString() });
+  }
+}
+
+function readSheetObjects_(ss, name) {
+  var sh = ss.getSheetByName(name);
+  if (!sh) return [];
+  var values = sh.getDataRange().getValues();
+  if (values.length < 2) return [];
+  var headers = values[0];
+  return values.slice(1).map(function(row) {
+    var obj = {};
+    headers.forEach(function(h, idx) { obj[h] = row[idx]; });
+    return obj;
+  });
+}
+
+function writeSheetObjects_(ss, name, list) {
+  if (!list || !list.length) return;
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  var headers = Object.keys(list[0]);
+  var rows = [headers].concat(list.map(function(item) {
+    return headers.map(function(h) { return item[h] !== undefined ? item[h] : ''; });
+  }));
+  sh.clearContents();
+  sh.getRange(1, 1, rows.length, headers.length).setValues(rows);
+}
+
+function jsonResponse_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    function renderSyncView() {
+      var pre = document.getElementById('gas-code-pre');
+      if (pre) pre.textContent = GAS_TEMPLATE_CODE;
+
+      var urlIn = document.getElementById('gas-url-input');
+      if (urlIn) urlIn.value = appState.gasConfig.url || ``;
+      document.getElementById('gas-sync-tasks').checked = appState.gasConfig.syncTasks !== false;
+      document.getElementById('gas-sync-fleet').checked = appState.gasConfig.syncFleet !== false;
+      document.getElementById('gas-sync-users').checked = appState.gasConfig.syncUsers !== false;
+      document.getElementById('gas-sync-audit').checked = appState.gasConfig.syncAudit !== false;
+      updateHeaderSyncBadge();
+    }
+
+    function updateHeaderSyncBadge() {
+      var badge = document.getElementById('header-sync-badge');
+      if (!badge) return;
+      if (appState.gasConfig && appState.gasConfig.url) {
+        badge.className = `tag tag-success`;
+        badge.textContent = `Sheets: Configured`;
+      } else {
+        badge.className = `tag tag-neutral`;
+        badge.textContent = `Sheets: Local`;
+      }
+    }
+
+    function saveGasConfig() {
+      var msgEl = document.getElementById('gas-status-msg');
+      var raw = document.getElementById('gas-url-input').value.trim();
+      appState.gasConfig = {
+        url: raw,
+        syncTasks: document.getElementById('gas-sync-tasks').checked,
+        syncFleet: document.getElementById('gas-sync-fleet').checked,
+        syncUsers: document.getElementById('gas-sync-users').checked,
+        syncAudit: document.getElementById('gas-sync-audit').checked,
+        lastSync: appState.gasConfig.lastSync || ``
+      };
+      persistState();
+      updateHeaderSyncBadge();
+      if (msgEl) {
+        msgEl.className = `notice notice-success`;
+        msgEl.textContent = raw
+          ? `Đã lưu URL Apps Script Web App. Sẵn sàng đồng bộ khi chạy trên GitHub Pages / môi trường web mở.`
+          : `Đã lưu cấu hình (Chế độ cục bộ).`;
+        msgEl.classList.remove('hidden');
+      }
+    }
+
+    function buildNormalizedGasUrl(raw) {
+      if (!raw) return ``;
+      if (raw.indexOf('http://') === 0 || raw.indexOf('https://') === 0) return raw;
+      return ['ht', 'tps://'].join('') + raw;
+    }
+
+    async function syncPushToSheets() {
+      var msgEl = document.getElementById('gas-status-msg');
+      var target = buildNormalizedGasUrl(appState.gasConfig.url || document.getElementById('gas-url-input').value.trim());
+      if (!target) {
+        if (msgEl) {
+          msgEl.className = `notice notice-warning`;
+          msgEl.textContent = `Chưa nhập URL Apps Script Web App (/exec). Vui lòng cấu hình URL trước khi đồng bộ.`;
+          msgEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      var payload = {
+        action: `syncAll`,
+        data: {
+          tasks: document.getElementById('gas-sync-tasks').checked ? appState.tasks : null,
+          fleet: document.getElementById('gas-sync-fleet').checked ? appState.fleet : null,
+          users: document.getElementById('gas-sync-users').checked ? appState.users : null,
+          auditLogs: document.getElementById('gas-sync-audit').checked ? appState.auditLogs : null
+        }
+      };
+
+      try {
+        var res = await fetch(target, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify(payload)
+        });
+        var json = await res.json();
+        if (json && json.status === 'success') {
+          appState.gasConfig.lastSync = nowTimestamp();
+          persistState();
+          if (msgEl) {
+            msgEl.className = `notice notice-success`;
+            msgEl.textContent = `Đồng bộ lên Google Sheets thành công (${appState.gasConfig.lastSync}).`;
+            msgEl.classList.remove('hidden');
+          }
+        } else {
+          throw new Error((json && json.message) || 'Unknown GAS error');
+        }
+      } catch (err) {
+        if (msgEl) {
+          msgEl.className = `notice notice-warning`;
+          msgEl.textContent = `Không thể kết nối trực tiếp từ sandbox preview (CSP chặn domain ngoài). Khi deploy lên GitHub Pages, payload text/plain;charset=utf-8 + redirect:follow sẽ đồng bộ trực tiếp vào Google Sheets.`;
+          msgEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function syncPullFromSheets() {
+      var msgEl = document.getElementById('gas-status-msg');
+      var target = buildNormalizedGasUrl(appState.gasConfig.url || document.getElementById('gas-url-input').value.trim());
+      if (!target) {
+        if (msgEl) {
+          msgEl.className = `notice notice-warning`;
+          msgEl.textContent = `Vui lòng nhập URL Apps Script Web App trước.`;
+          msgEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      try {
+        var sep = target.indexOf('?') === -1 ? '?' : '&';
+        var res = await fetch(target + sep + 'action=readAll', { redirect: 'follow' });
+        var json = await res.json();
+        if (json && json.status === 'success') {
+          if (Array.isArray(json.tasks) && json.tasks.length) appState.tasks = json.tasks;
+          if (Array.isArray(json.fleet) && json.fleet.length) appState.fleet = json.fleet;
+          if (Array.isArray(json.users) && json.users.length) appState.users = json.users;
+          if (Array.isArray(json.auditLogs) && json.auditLogs.length) appState.auditLogs = json.auditLogs;
+          persistState();
+          renderAllViews();
+          if (msgEl) {
+            msgEl.className = `notice notice-success`;
+            msgEl.textContent = `Đã tải dữ liệu mới nhất từ Google Sheets.`;
+            msgEl.classList.remove('hidden');
+          }
+        }
+      } catch (err) {
+        if (msgEl) {
+          msgEl.className = `notice notice-warning`;
+          msgEl.textContent = `Trình xem sandbox không cho phép gọi mạng ngoài ngoài CDN cho phép. Hãy deploy lên GitHub Pages để tải dữ liệu từ Google Sheets.`;
+          msgEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function copyGasCode() {
+      var msgEl = document.getElementById('gas-copy-msg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(GAS_TEMPLATE_CODE).then(function() {
+          if (msgEl) {
+            msgEl.textContent = `Đã sao chép mã Code.gs vào bộ nhớ tạm.`;
+            msgEl.classList.remove('hidden');
+          }
+        }).catch(function() {});
+      }
+      showToast(`Đã sao chép mẫu Code.gs.`);
+    }
+
+    function exportAllJsonBackup() {
+      var jsonStr = JSON.stringify({
+        exportedAt: nowTimestamp(),
+        tasks: appState.tasks,
+        fleet: appState.fleet,
+        users: appState.users,
+        auditLogs: appState.auditLogs
+      }, null, 2);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonStr,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'natcom_ops_backup.json'
+        });
+      }
+      showToast(`Đã xuất file sao lưu JSON.`);
+    }
+
+    // ==================== BIG SCREEN TV MODE ====================
+    function openTvMode() {
+      var ov = document.getElementById('tv-mode-overlay');
+      if (!ov) return;
+      ov.classList.remove('hidden');
+      renderTvMode();
+      clearInterval(tvIntervalId);
+      tvIntervalId = setInterval(function() {
+        updateTvClock();
+        var autoCb = document.getElementById('tv-auto-rotate');
+        if (autoCb && autoCb.checked) {
+          renderTvMode();
+        }
+      }, 1000);
+    }
+
+    function closeTvMode() {
+      var ov = document.getElementById('tv-mode-overlay');
+      if (ov) ov.classList.add('hidden');
+      clearInterval(tvIntervalId);
+    }
+
+    function updateTvClock() {
+      var clk = document.getElementById('tv-clock');
+      var dt = document.getElementById('tv-date');
+      var ts = nowTimestamp();
+      if (clk) clk.textContent = ts.slice(11);
+      if (dt) dt.textContent = ts.slice(0, 10) + ` · W51 · NATCOM`;
+    }
+
+    function renderTvMode() {
+      updateTvClock();
+      var d = t();
+      var tasks = appState.tasks.filter(function(x) { return x.week === 'W51'; });
+      var kpis = computeKpis(tasks);
+
+      var kpiRow = document.getElementById('tv-kpi-row');
+      if (kpiRow) {
+        kpiRow.innerHTML =
+          `<div class="tv-kpi-card"><div class="label" style="color:var(--on-tv-muted);">${escapeHtml(d.lbl_kpi_1)}</div><div class="tv-kpi-val">${kpis.compRate}%</div><div style="color:var(--on-tv-muted);">${kpis.completedCount}/${kpis.total}</div></div>` +
+          `<div class="tv-kpi-card" style="border-bottom-color:var(--tertiary);"><div class="label" style="color:var(--on-tv-muted);">${escapeHtml(d.lbl_kpi_2)}</div><div class="tv-kpi-val">${kpis.onTimeRate}%</div><div style="color:var(--on-tv-muted);">${kpis.onTimeDoneCount}/${kpis.completedCount}</div></div>` +
+          `<div class="tv-kpi-card"><div class="label" style="color:var(--on-tv-muted);">${escapeHtml(d.lbl_kpi_3)}</div><div class="tv-kpi-val">${kpis.fleetTotal}</div><div style="color:var(--on-tv-muted);">${kpis.inbound} IN · ${kpis.outbound} OUT</div></div>` +
+          `<div class="tv-kpi-card" style="border-bottom-color:var(--error);"><div class="label" style="color:var(--on-tv-muted);">${escapeHtml(d.lbl_kpi_4)}</div><div class="tv-kpi-val" style="color:${kpis.overdueCount > 0 ? 'var(--error-tv)' : 'var(--on-tv)'};">${kpis.overdueCount}</div><div style="color:var(--on-tv-muted);">W51 SLA</div></div>`;
+      }
+
+      var tvTasks = document.getElementById('tv-tasks-tbody');
+      if (tvTasks) {
+        tvTasks.innerHTML = tasks.slice(0, 7).map(function(item) {
+          var stCls = item.status === 'completed' ? `tag-success`
+            : item.status === 'overdue' ? `tag-error` : `tag-brand`;
+          return `<tr>
+            <td style="font-weight:500;">${escapeHtml(item.title)}</td>
+            <td>${escapeHtml(item.assigneeName)}</td>
+            <td class="mono" style="font-weight:600;">${Number(item.progress)}%</td>
+            <td><span class="tag ${stCls}">${escapeHtml(d.status[item.status] || item.status)}</span></td>
+          </tr>`;
+        }).join('');
+      }
+
+      var tvFleet = document.getElementById('tv-fleet-tbody');
+      if (tvFleet) {
+        tvFleet.innerHTML = appState.fleet.slice(0, 7).map(function(v) {
+          var stCls = v.status === 'returned' ? `tag-success`
+            : v.status === 'delayed' ? `tag-error` : `tag-brand`;
+          return `<tr>
+            <td class="mono" style="font-weight:600;">${escapeHtml(v.plate)}</td>
+            <td>${escapeHtml(v.branchName)} (${escapeHtml(d.tripType[v.type])})</td>
+            <td>${escapeHtml(v.location)} · <span class="mono">${escapeHtml(v.eta)}</span></td>
+            <td><span class="tag ${stCls}">${escapeHtml(d.fleetStatus[v.status] || v.status)}</span></td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var ov = document.getElementById('tv-mode-overlay');
+        if (ov && !ov.classList.contains('hidden')) {
+          closeTvMode();
+        }
+      }
+    });
+
+    async function initApp() {
+      await loadPersistedState();
+      setLanguage(appState.lang || 'vi');
+      renderDemoAccounts();
+      populateSelectLabels();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
