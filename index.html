@@ -1012,11 +1012,6 @@
       </div>
 
       <div class="layer-white" style="max-width: 520px;">
-        <div class="mono-label" style="margin-bottom: var(--space-xs);" data-i18n="login_default_hint_title">Thông tin truy cập mặc định (Quản trị viên)</div>
-        <div style="font-family: var(--font-label); font-size: 0.875rem;">
-          <span data-i18n="login_username_label">Tài khoản</span>: <strong>admin</strong> &nbsp;|&nbsp;
-          <span data-i18n="login_password_label">Mật khẩu</span>: <strong>Natcom2027@</strong>
-        </div>
         <div style="margin-top: var(--space-sm); font-size: 0.8125rem; color: var(--on-surface-variant);" data-i18n="login_staff_hint">
           Phó phòng, Trưởng kho và Nhân viên sử dụng tài khoản do Admin cấp trong mục Phân quyền Nhân sự.
         </div>
@@ -1548,7 +1543,7 @@
 
               <div class="form-field">
                 <label class="field-label" for="staff-password" data-i18n="staff_password">Mật khẩu đăng nhập</label>
-                <input class="field-input" id="staff-password" type="text" required>
+                <input class="field-input" id="staff-password" type="password" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự (để trống nếu không đổi)">
               </div>
 
               <div class="form-field span-2">
@@ -2422,7 +2417,10 @@
     // =========================================================================
     // 3. STATE MANAGEMENT & PERSISTENCE (SANDBOX + STANDALONE FALLBACK)
     // =========================================================================
-    const STORE_KEY = `natcom_haiti_wh_v2`;
+    const STORE_KEY = `natcom_haiti_wh_v3`;
+    // DÁN LINK WEB APP (kết thúc bằng /exec) VÀO ĐÂY
+    const GAS_URL = `https://script.google.com/macros/s/AKfycbyfFgNaaUv25pgD6BAah9AFJM4IoKSnmUYaqAPz9OPMe-2Z65okHzs-Y4Voyen-nYv3/exec`;
+    let sessionToken = null;
     let appState = null;
     let currentUser = null;
     let currentTab = `overview`;
@@ -2455,145 +2453,24 @@
     }
 
     function createDefaultSeedState() {
-      const now = Date.now();
-      const dtSoon = formatIsoLocalInput(new Date(now + 15 * 60000));
-      const dtOverdue = formatIsoLocalInput(new Date(now - 45 * 60000));
-      const dtTomorrow = formatIsoLocalInput(new Date(now + 18 * 3600000));
-      const dtYesterday = formatIsoLocalInput(new Date(now - 24 * 3600000));
-
-      return {
-        initialized: true,
-        lang: `vi`,
-        staff: [
-          { id: `st_admin`, fullname: `Quản trị Tổng kho`, role: `admin`, zone: `Port-au-Prince`, username: `admin`, password: `Natcom2027@` },
-          { id: `st_dep1`, fullname: `Nguyễn Minh Tuấn`, role: `deputy`, zone: `Port-au-Prince`, username: `tuan.pho`, password: `Natcom2027` },
-          { id: `st_chk1`, fullname: `Jean-Luc Pierre`, role: `warehouse_chief`, zone: `Cap-Haïtien`, username: `jean.kho`, password: `Natcom2027` },
-          { id: `st_nv1`, fullname: `Marc-Antoine Joseph`, role: `staff`, zone: `Gonaïves / Saint-Marc`, username: `marc.nv`, password: `Natcom2027` },
-          { id: `st_nv2`, fullname: `Trần Văn Hùng`, role: `staff`, zone: `Les Cayes / Jacmel`, username: `hung.nv`, password: `Natcom2027` }
-        ],
-        tasks: [
-          {
-            id: `tsk_101`,
-            title: `Xuất lô thiết bị trạm BTS miền Bắc (Cap-Haïtien)`,
-            assigneeId: `st_chk1`,
-            priority: `high`,
-            hubId: `cap`,
-            truck: `NT-101`,
-            deadline: dtSoon,
-            progress: 75,
-            status: `in_progress`,
-            returning: false,
-            notes: `Ưu tiên bàn giao trạm phát sóng Nord trước giờ đóng kho`,
-            completedAt: null,
-            updatedAt: new Date(now).toISOString()
-          },
-          {
-            id: `tsk_102`,
-            title: `Vận chuyển vật tư cáp quang tuyến Les Cayes`,
-            assigneeId: `st_nv2`,
-            priority: `high`,
-            hubId: `cay`,
-            truck: `NT-204`,
-            deadline: dtOverdue,
-            progress: 60,
-            status: `in_progress`,
-            returning: false,
-            notes: `Chậm do ùn tắc quốc lộ RN2`,
-            completedAt: null,
-            updatedAt: new Date(now).toISOString()
-          },
-          {
-            id: `tsk_103`,
-            title: `Thu hồi thiết bị bảo hành & quay về Tổng kho`,
-            assigneeId: `st_nv1`,
-            priority: `medium`,
-            hubId: `gon`,
-            truck: `NT-308`,
-            deadline: dtTomorrow,
-            progress: 85,
-            status: `returning`,
-            returning: true,
-            notes: `Xe đã giao xong hàng tại Gonaïves, đang quay đầu về Port-au-Prince`,
-            completedAt: null,
-            updatedAt: new Date(now).toISOString()
-          },
-          {
-            id: `tsk_104`,
-            title: `Kiểm kê & bàn giao vật tư kho Saint-Marc`,
-            assigneeId: `st_dep1`,
-            priority: `medium`,
-            hubId: `stm`,
-            truck: `NT-115`,
-            deadline: dtTomorrow,
-            progress: 100,
-            status: `completed`,
-            returning: false,
-            notes: `Hoàn tất đúng quy trình`,
-            completedAt: dtYesterday,
-            updatedAt: new Date(now).toISOString()
-          }
-        ],
-        loginLogs: [],
-        sheetsConfig: {
-          gasUrl: ``,
-          sheetUrl: ``,
-          autoSync: true,
-          lastSyncAt: null,
-          lastSyncStatus: `idle`
-        }
-      };
+      return { initialized: true, lang: `vi`, staff: [], tasks: [], loginLogs: [],
+        sheetsConfig: { gasUrl: GAS_URL, sheetUrl: ``, autoSync: true, lastSyncAt: null, lastSyncStatus: `idle` } };
     }
 
     async function loadPersistentState() {
-      let loaded = null;
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          loaded = await window.notebookAppApi.getAppState();
-        } catch (_) {}
-      }
-      if (!loaded) {
-        const bStore = getBrowserStorageSafe();
-        if (bStore) {
-          try {
-            const raw = bStore.getItem(STORE_KEY);
-            if (raw) loaded = JSON.parse(raw);
-          } catch (_) {}
-        }
-      }
-
-      if (loaded && loaded.initialized === true) {
-        appState = {
-          initialized: true,
-          lang: loaded.lang || `vi`,
-          staff: Array.isArray(loaded.staff) ? loaded.staff : [],
-          tasks: Array.isArray(loaded.tasks) ? loaded.tasks : [],
-          loginLogs: Array.isArray(loaded.loginLogs) ? loaded.loginLogs : [],
-          sheetsConfig: Object.assign({ gasUrl: ``, sheetUrl: ``, autoSync: true, lastSyncAt: null, lastSyncStatus: `idle` }, loaded.sheetsConfig || {})
-        };
-        // Ensure admin exists if staff array became empty
-        if (!appState.staff.some(s => s.username === `admin`)) {
-          appState.staff.unshift({ id: `st_admin`, fullname: `Quản trị Tổng kho`, role: `admin`, zone: `Port-au-Prince`, username: `admin`, password: `Natcom2027@` });
-        }
-      } else {
-        appState = createDefaultSeedState();
-        await savePersistentState();
-      }
+      appState = createDefaultSeedState();
+      const store = getBrowserStorageSafe();
+      if (!store) return;
+      try {
+        store.removeItem(`natcom_haiti_wh_v2`); // xóa dữ liệu cũ có mật khẩu
+        appState.lang = store.getItem(STORE_KEY) || `vi`;
+      } catch (_) {}
     }
 
+    // Chỉ lưu ngôn ngữ trên máy; dữ liệu nằm ở Google Sheets
     async function savePersistentState() {
-      if (!appState) return;
-      appState.initialized = true;
-      const bStore = getBrowserStorageSafe();
-      if (bStore) {
-        try {
-          bStore.setItem(STORE_KEY, JSON.stringify(appState));
-        } catch (_) {}
-      }
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (_) {}
-      }
+      const store = getBrowserStorageSafe();
+      try { if (store && appState) store.setItem(STORE_KEY, appState.lang); } catch (_) {}
     }
 
     // =========================================================================
@@ -2857,46 +2734,46 @@
       return `${os} · ${browser}`;
     }
 
-    async function recordLoginEvent(username, role, success) {
-      if (!appState) return;
-      const entry = {
-        id: `log_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        timestamp: new Date().toISOString(),
-        username,
-        role: role || `-`,
-        device: detectDeviceSummary(),
-        success
-      };
-      appState.loginLogs.unshift(entry);
-      if (appState.loginLogs.length > 200) appState.loginLogs.length = 200;
-      await savePersistentState();
-      syncSingleRecordToSheets(`addLog`, entry);
+    async function callApi(payload) {
+      const res = await fetch(GAS_URL, { method: `POST`, redirect: `follow`,
+        headers: { 'Content-Type': `text/plain;charset=utf-8` },
+        body: JSON.stringify(Object.assign({ token: sessionToken }, payload)) });
+      const json = await res.json();
+      if (json.status !== `success`) throw new Error(json.message);
+      return json;
+    }
+
+    function applyServerData(json) {
+      appState.staff = json.staff;
+      appState.tasks = json.tasks;
+      appState.loginLogs = json.loginLogs;
+      appState.sheetsConfig.lastSyncStatus = `ok`;
+      appState.sheetsConfig.lastSyncAt = new Date().toISOString();
     }
 
     async function handleLogin(e) {
       e.preventDefault();
       unlockAudioContext();
-      const userEl = document.getElementById(`login-username`);
-      const passEl = document.getElementById(`login-password`);
       const fb = document.getElementById(`login-feedback`);
-      if (!userEl || !passEl || !fb) return;
-
-      const uname = userEl.value.trim();
-      const pwd = passEl.value;
-      const matched = appState.staff.find(s => s.username.toLowerCase() === uname.toLowerCase() && s.password === pwd);
-
-      if (!matched) {
-        fb.textContent = t(`login_error_invalid`);
-        fb.className = `inline-feedback is-error`;
-        fb.classList.remove(`hidden`);
-        await recordLoginEvent(uname || `unknown`, `-`, false);
-        return;
+      const show = msg => { fb.textContent = msg; fb.className = `inline-feedback is-error`; };
+      if (!GAS_URL) return show(`Chưa cấu hình GAS_URL trong index.html`);
+      const btn = e.submitter;
+      if (btn) btn.disabled = true;
+      try {
+        const json = await callApi({ action: `login`,
+          username: document.getElementById(`login-username`).value.trim(),
+          password: document.getElementById(`login-password`).value,
+          device: detectDeviceSummary() });
+        sessionToken = json.token;
+        applyServerData(json);
+        currentUser = json.user;
+        fb.classList.add(`hidden`);
+        enterAuthenticatedApp();
+      } catch (err) {
+        show(err.message === `LOGIN` ? t(`login_error_invalid`) : err.message);
+      } finally {
+        if (btn) btn.disabled = false;
       }
-
-      fb.classList.add(`hidden`);
-      currentUser = matched;
-      await recordLoginEvent(matched.username, matched.role, true);
-      enterAuthenticatedApp();
     }
 
     function enterAuthenticatedApp() {
@@ -2925,14 +2802,13 @@
       renderAllViews();
       checkDeadlines(true);
 
-      if (appState.sheetsConfig.gasUrl && appState.sheetsConfig.autoSync) {
-        syncFromGoogleSheets(false);
-      }
       if (window.lucide) lucide.createIcons();
     }
 
     function handleLogout() {
       currentUser = null;
+      sessionToken = null;
+      appState.tasks = []; appState.staff = []; appState.loginLogs = [];
       closeTvMode();
       const loginSec = document.getElementById(`login-screen`);
       const appShell = document.getElementById(`app-shell`);
@@ -3827,6 +3703,7 @@
         return;
       }
       appState.loginLogs = [];
+      syncSingleRecordToSheets(`clearLogs`);
       await savePersistentState();
       renderLoginLogs();
       btnEl.dataset.armed = `false`;
@@ -3864,7 +3741,7 @@
       const zone = document.getElementById(`staff-zone`).value.trim();
       const username = document.getElementById(`staff-username`).value.trim();
       const password = document.getElementById(`staff-password`).value;
-      if (!fullname || !username || !password) return;
+      if (!fullname || !username || (!editId && !password)) return;
 
       const existing = editId ? appState.staff.find(x => x.id === editId) : null;
       const record = {
@@ -3900,7 +3777,7 @@
       document.getElementById(`staff-role`).value = s.role;
       document.getElementById(`staff-zone`).value = s.zone || ``;
       document.getElementById(`staff-username`).value = s.username;
-      document.getElementById(`staff-password`).value = s.password;
+      document.getElementById(`staff-password`).value = ``;
       document.getElementById(`staff-form-heading`).textContent = t(`staff_form_edit`);
       document.getElementById(`btn-cancel-edit-staff`).classList.remove(`hidden`);
     }
@@ -3961,37 +3838,7 @@
       const codeBox = document.getElementById(`gas-sample-code`);
       if (codeBox) {
         codeBox.textContent =
-`function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var tasks = readSheetObjects_(ss, 'Tasks');
-  var staff = readSheetObjects_(ss, 'Staff');
-  return jsonOut_({ status: 'success', tasks: tasks, staff: staff });
-}
-
-function doPost(e) {
-  var payload = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (payload.action === 'syncAll') {
-    replaceSheet_(ss, 'Tasks', payload.tasks || []);
-    replaceSheet_(ss, 'Staff', payload.staff || []);
-  } else if (payload.action === 'upsertTask') {
-    upsertRow_(ss, 'Tasks', payload.data);
-  } else if (payload.action === 'deleteTask') {
-    deleteRow_(ss, 'Tasks', payload.data.id);
-  } else if (payload.action === 'upsertStaff') {
-    upsertRow_(ss, 'Staff', payload.data);
-  } else if (payload.action === 'deleteStaff') {
-    deleteRow_(ss, 'Staff', payload.data.id);
-  } else if (payload.action === 'addLog') {
-    appendRowObj_(ss, 'Logs', payload.data);
-  }
-  return jsonOut_({ status: 'success' });
-}
-
-function jsonOut_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}`;
+`Dùng file Code.gs đi kèm dự án.`;
       }
       updateSyncBadgeUI();
     }
@@ -4035,89 +3882,37 @@ function jsonOut_(obj) {
       }
     }
 
-    async function postToAppsScript(payload) {
-      const gasUrl = appState && appState.sheetsConfig && appState.sheetsConfig.gasUrl;
-      if (!gasUrl) return null;
-      appState.sheetsConfig.lastSyncStatus = `syncing`;
-      updateSyncBadgeUI();
-      const res = await fetch(gasUrl, {
-        method: `POST`,
-        headers: { 'Content-Type': `text/plain;charset=utf-8` },
-        redirect: `follow`,
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      appState.sheetsConfig.lastSyncStatus = `ok`;
-      appState.sheetsConfig.lastSyncAt = new Date().toISOString();
-      updateSyncBadgeUI();
-      await savePersistentState();
-      return data;
-    }
-
     async function syncSingleRecordToSheets(action, data) {
-      if (!appState || !appState.sheetsConfig.gasUrl || !appState.sheetsConfig.autoSync) return;
       try {
-        await postToAppsScript({
-          action,
-          sheetUrl: appState.sheetsConfig.sheetUrl || ``,
-          data
-        });
-      } catch (_) {
-        appState.sheetsConfig.lastSyncStatus = `error`;
+        await callApi(action === `syncAll` ? { action, tasks: appState.tasks } : { action, data });
+        appState.sheetsConfig.lastSyncStatus = `ok`;
+        appState.sheetsConfig.lastSyncAt = new Date().toISOString();
         updateSyncBadgeUI();
+      } catch (err) {
+        showToast(err.message === `AUTH` ? `Phiên đã hết hạn, hãy đăng nhập lại` : err.message, `error`);
+        if (err.message === `AUTH`) handleLogout();
+        else syncFromGoogleSheets(false); // lấy lại dữ liệu đúng từ máy chủ
       }
     }
 
     async function syncFromGoogleSheets(notifyUser) {
-      const gasUrl = appState && appState.sheetsConfig && appState.sheetsConfig.gasUrl;
-      if (!gasUrl) {
-        if (notifyUser) showToast(t(`sheets_status_idle`), `error`);
-        return;
-      }
+      if (!sessionToken) return;
       try {
-        appState.sheetsConfig.lastSyncStatus = `syncing`;
+        applyServerData(await callApi({ action: `getAll` }));
+        populateStaffDropdowns();
+        renderAllViews();
         updateSyncBadgeUI();
-        const sep = gasUrl.includes(`?`) ? `&` : `?`;
-        const res = await fetch(`${gasUrl}${sep}action=getAll`, { redirect: `follow` });
-        const json = await res.json();
-        if (json && json.status === `success`) {
-          if (Array.isArray(json.tasks)) appState.tasks = json.tasks;
-          if (Array.isArray(json.staff) && json.staff.length > 0) appState.staff = json.staff;
-          appState.sheetsConfig.lastSyncStatus = `ok`;
-          appState.sheetsConfig.lastSyncAt = new Date().toISOString();
-          await savePersistentState();
-          populateStaffDropdowns();
-          renderAllViews();
-          if (notifyUser) showToast(t(`toast_sheets_synced`), `positive`);
-        } else {
-          throw new Error(`Invalid response`);
-        }
-      } catch (_) {
+        if (notifyUser) showToast(t(`toast_sheets_synced`), `positive`);
+      } catch (err) {
+        if (err.message === `AUTH`) return handleLogout();
         appState.sheetsConfig.lastSyncStatus = `error`;
         updateSyncBadgeUI();
         if (notifyUser) showToast(t(`toast_sheets_error`), `error`);
       }
     }
 
-    async function pushAllToGoogleSheets(notifyUser) {
-      const gasUrl = appState && appState.sheetsConfig && appState.sheetsConfig.gasUrl;
-      if (!gasUrl) {
-        if (notifyUser) showToast(t(`sheets_status_idle`), `error`);
-        return;
-      }
-      try {
-        await postToAppsScript({
-          action: `syncAll`,
-          sheetUrl: appState.sheetsConfig.sheetUrl || ``,
-          tasks: appState.tasks,
-          staff: appState.staff
-        });
-        if (notifyUser) showToast(t(`toast_sheets_synced`), `positive`);
-      } catch (_) {
-        appState.sheetsConfig.lastSyncStatus = `error`;
-        updateSyncBadgeUI();
-        if (notifyUser) showToast(t(`toast_sheets_error`), `error`);
-      }
+    async function pushAllToGoogleSheets() {
+      await syncSingleRecordToSheets(`syncAll`);
     }
 
     function copySheetUrl() {
@@ -4339,6 +4134,7 @@ function jsonOut_(obj) {
           renderOverviewKpis();
         }
       }, 15000);
+      setInterval(() => { if (sessionToken && !document.hidden) syncFromGoogleSheets(false); }, 60000);
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
