@@ -1135,7 +1135,7 @@
           <i data-lucide="users" aria-hidden="true" style="width:16px;height:16px;"></i>
           <span data-i18n="tab_staff">Phân quyền Nhân sự</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="sheets" onclick="switchTab('sheets')">
+        <button type="button" class="nav-tab" data-tab="sheets" id="nav-tab-sheets" onclick="switchTab('sheets')">
           <i data-lucide="table-properties" aria-hidden="true" style="width:16px;height:16px;"></i>
           <span data-i18n="tab_sheets">Kết nối Google Sheets</span>
         </button>
@@ -1523,7 +1523,7 @@
 
               <div class="form-field">
                 <label class="field-label" for="staff-role" data-i18n="staff_role">Chức danh / Phân quyền</label>
-                <select class="field-select" id="staff-role" required>
+                <select class="field-select" id="staff-role" required onchange="applyRolePermDefaults()">
                   <option value="deputy" data-i18n="role_deputy">Phó phòng</option>
                   <option value="warehouse_chief" data-i18n="role_warehouse_chief">Trưởng kho</option>
                   <option value="staff" data-i18n="role_staff">Nhân viên</option>
@@ -1547,6 +1547,12 @@
               </div>
 
               <div class="form-field span-2">
+                <span class="field-label" data-i18n="staff_perms">Chức năng được phép dùng</span>
+                <label class="checkbox-row"><input type="checkbox" id="staff-can-task"><span data-i18n="perm_task">Giao việc (thêm / sửa / xóa công việc)</span></label>
+                <label class="checkbox-row"><input type="checkbox" id="staff-can-truck"><span data-i18n="perm_truck">Cập nhật xe &amp; tiến độ mọi chuyến</span></label>
+              </div>
+
+              <div class="form-field span-2">
                 <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btn_save_staff">
                   Lưu thông tin nhân sự
                 </button>
@@ -1566,6 +1572,7 @@
                     <th data-i18n="staff_role">Chức danh</th>
                     <th data-i18n="staff_username">Tài khoản</th>
                     <th data-i18n="staff_zone">Khu vực</th>
+                    <th data-i18n="staff_perms">Chức năng</th>
                     <th data-i18n="col_actions">Thao tác</th>
                   </tr>
                 </thead>
@@ -1902,6 +1909,11 @@
         staff_username: `Tên đăng nhập`,
         staff_password: `Mật khẩu đăng nhập`,
         btn_save_staff: `Lưu thông tin nhân sự`,
+        staff_perms: `Chức năng được phép dùng`,
+        perm_task: `Giao việc (thêm / sửa / xóa công việc)`,
+        perm_truck: `Cập nhật xe & tiến độ mọi chuyến`,
+        perm_task_short: `Giao việc`,
+        perm_truck_short: `Cập nhật xe`,
         staff_list_title: `Danh sách Phân quyền Nhân sự`,
         role_admin: `Quản trị (Admin)`,
         role_deputy: `Phó phòng`,
@@ -2093,6 +2105,11 @@
         staff_username: `Username`,
         staff_password: `Password`,
         btn_save_staff: `Save Staff Record`,
+        staff_perms: `Allowed functions`,
+        perm_task: `Assign tasks (add / edit / delete)`,
+        perm_truck: `Update trucks & progress on any trip`,
+        perm_task_short: `Assign tasks`,
+        perm_truck_short: `Update trucks`,
         staff_list_title: `Staff Directory & Access Roles`,
         role_admin: `Admin`,
         role_deputy: `Deputy Manager`,
@@ -2284,6 +2301,11 @@
         staff_username: `Non itilizatè`,
         staff_password: `Modpas`,
         btn_save_staff: `Anrejistre Pèsonèl`,
+        staff_perms: `Fonksyon ki pèmèt`,
+        perm_task: `Bay travay (ajoute / modifye / efase)`,
+        perm_truck: `Mete kamyon ak pwogrè ajou sou tout vwayaj`,
+        perm_task_short: `Bay travay`,
+        perm_truck_short: `Mete kamyon ajou`,
         staff_list_title: `Lis Pèsonèl ak Pèmisyon`,
         role_admin: `Administratè (Admin)`,
         role_deputy: `Vis-Chèf`,
@@ -2747,6 +2769,8 @@
       appState.staff = json.staff;
       appState.tasks = json.tasks;
       appState.loginLogs = json.loginLogs;
+      appState.sheetsConfig.sheetUrl = json.sheetUrl || ``;
+      currentUser = json.user;
       appState.sheetsConfig.lastSyncStatus = `ok`;
       appState.sheetsConfig.lastSyncAt = new Date().toISOString();
     }
@@ -2766,7 +2790,6 @@
           device: detectDeviceSummary() });
         sessionToken = json.token;
         applyServerData(json);
-        currentUser = json.user;
         fb.classList.add(`hidden`);
         enterAuthenticatedApp();
       } catch (err) {
@@ -2795,6 +2818,9 @@
       if (logsTab) logsTab.classList.toggle(`hidden`, !isAdmin);
       if (staffTab) staffTab.classList.toggle(`hidden`, !isAdmin);
       if (staffFormBox) staffFormBox.classList.toggle(`hidden`, !isAdmin);
+      document.getElementById(`nav-tab-sheets`).classList.toggle(`hidden`, !isAdmin);
+      resetStaffForm();
+      applyTaskPermission();
 
       populateStaticSelectOptions();
       populateSheetsConfigForm();
@@ -2803,6 +2829,14 @@
       checkDeadlines(true);
 
       if (window.lucide) lucide.createIcons();
+    }
+
+    // Người không có quyền giao việc chỉ xem và cập nhật tiến độ việc của mình
+    function applyTaskPermission() {
+      const ok = Boolean(currentUser && currentUser.canTask);
+      const panel = document.getElementById(`task-form-panel`);
+      panel.classList.toggle(`hidden`, !ok);
+      panel.parentElement.style.gridTemplateColumns = ok ? `` : `minmax(0, 1fr)`;
     }
 
     function handleLogout() {
@@ -2823,6 +2857,9 @@
     // =========================================================================
     function switchTab(tabId) {
       if (tabId === `logs` && (!currentUser || currentUser.role !== `admin`)) {
+        tabId = `overview`;
+      }
+      if (tabId === `sheets` && (!currentUser || currentUser.role !== `admin`)) {
         tabId = `overview`;
       }
       if (tabId === `staff` && (!currentUser || currentUser.role !== `admin`)) {
@@ -3089,7 +3126,7 @@
 
     function canModifyTaskProgress(task) {
       if (!currentUser) return false;
-      if ([`admin`, `deputy`, `warehouse_chief`].includes(currentUser.role)) return true;
+      if (currentUser.canTask || currentUser.canTruck) return true;
       return task.assigneeId === currentUser.id;
     }
 
@@ -3179,10 +3216,10 @@
               <div>${returnTag}</div>
             </td>
             <td>
-              <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+              ${currentUser && currentUser.canTask ? `<div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
                 <button type="button" class="btn btn-ghost btn-sm" onclick="editTask('${task.id}')">${escapeHtml(t(`btn_edit`))}</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteTaskWithConfirm('${task.id}', this)">${escapeHtml(t(`btn_delete`))}</button>
-              </div>
+              </div>` : `-`}
             </td>
           </tr>
         `;
@@ -3461,7 +3498,7 @@
             ${escapeHtml(t(`col_deadline`))}: <strong>${formatDateTimeShort(selected.deadline)}</strong> (${escapeHtml(formatCountdownText(selected))})<br>
             ${escapeHtml(t(`col_progress`))}: <strong>${selected.progress}%</strong> ${selected.returning ? `· <strong>↩ ${escapeHtml(t(`returning_badge`))}</strong>` : ``}
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md);">
+          <div class="${canModifyTaskProgress(selected) ? `` : `hidden`}" style="display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-top:var(--space-md);">
             <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTaskReturning('${selected.id}')">
               ↩ ${escapeHtml(t(`btn_toggle_return`))}
             </button>
@@ -3720,6 +3757,7 @@
           <td><span class="tag ${s.role === `admin` ? `tag-primary` : `tag-neutral`}">${escapeHtml(getRoleLabel(s.role))}</span></td>
           <td style="font-family:var(--font-label);">${escapeHtml(s.username)}</td>
           <td>${escapeHtml(s.zone || `-`)}</td>
+          <td>${escapeHtml([s.canTask && t(`perm_task_short`), s.canTruck && t(`perm_truck_short`)].filter(Boolean).join(`, `) || `-`)}</td>
           <td>
             ${isAdmin ? `
               <div style="display:flex;gap:var(--space-xs);">
@@ -3750,7 +3788,8 @@
         role,
         zone,
         username,
-        password
+        canTask: role === `admin` || document.getElementById(`staff-can-task`).checked,
+        canTruck: role === `admin` || document.getElementById(`staff-can-truck`).checked
       };
 
       if (existing) {
@@ -3765,7 +3804,7 @@
       populateStaffDropdowns();
       renderAllViews();
       showToast(t(`toast_staff_saved`), `positive`);
-      syncSingleRecordToSheets(`upsertStaff`, record);
+      syncSingleRecordToSheets(`upsertStaff`, Object.assign({ password }, record));
     }
 
     function editStaff(staffId) {
@@ -3778,14 +3817,26 @@
       document.getElementById(`staff-zone`).value = s.zone || ``;
       document.getElementById(`staff-username`).value = s.username;
       document.getElementById(`staff-password`).value = ``;
+      applyRolePermDefaults(s);
       document.getElementById(`staff-form-heading`).textContent = t(`staff_form_edit`);
       document.getElementById(`btn-cancel-edit-staff`).classList.remove(`hidden`);
+    }
+
+    // Tích sẵn chức năng theo vai trò, hoặc theo quyền đã lưu khi sửa một nhân sự
+    function applyRolePermDefaults(saved) {
+      const role = document.getElementById(`staff-role`).value;
+      const task = document.getElementById(`staff-can-task`);
+      const truck = document.getElementById(`staff-can-truck`);
+      task.checked = saved ? saved.canTask : role !== `staff`;
+      truck.checked = saved ? saved.canTruck : [`admin`, `deputy`].includes(role);
+      task.disabled = truck.disabled = role === `admin`;
     }
 
     function resetStaffForm() {
       const form = document.getElementById(`staff-form`);
       if (form) form.reset();
       document.getElementById(`staff-edit-id`).value = ``;
+      applyRolePermDefaults();
       document.getElementById(`staff-form-heading`).textContent = t(`staff_form_add`);
       document.getElementById(`btn-cancel-edit-staff`).classList.add(`hidden`);
     }
