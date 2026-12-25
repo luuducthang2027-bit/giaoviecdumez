@@ -52,8 +52,9 @@ function doPost(e) {
 
 function handle_(p) {
   if (p.action === 'login') return login_(p);
-  const id = p.token && CacheService.getScriptCache().get(p.token);
-  const me = id && read_('Staff').find(s => s.id === id);
+  // phiên gắn với mật khẩu: đổi mật khẩu hoặc xóa người là phiên cũ hết hiệu lực
+  const phien = p.token && CacheService.getScriptCache().get('ss_' + p.token);
+  const me = phien && read_('Staff').find(s => phien === phien_(s));
   if (!me) throw new Error('AUTH');
   const isAdmin = me.role === 'admin', canTask = canTask_(me), canTruck = canTruck_(me);
   const need = ok => { if (!ok) throw new Error('Không đủ quyền'); };
@@ -112,6 +113,7 @@ function handle_(p) {
   }
 }
 
+const phien_ = s => s.id + '|' + String(s.hash).slice(0, 16);
 function login_(p) {
   const name = String(p.username || '').trim().toLowerCase().slice(0, 50);
   const cache = CacheService.getScriptCache(), key = 'fail_' + name;
@@ -126,7 +128,7 @@ function login_(p) {
   if (!ok) { cache.put(key, String(fails + 1), 900); throw new Error('LOGIN'); }
   cache.remove(key);
   const token = Utilities.getUuid();
-  cache.put(token, u.id, 21600);
+  cache.put('ss_' + token, phien_(u), 21600);
   return Object.assign({token:token}, all_(u));
 }
 
