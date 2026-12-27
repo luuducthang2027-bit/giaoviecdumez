@@ -1,8 +1,9 @@
 const SHEET_ID = '1dm9onUOfoSFuRyjTjnpw2VEPjTStcN_4Qqnvz4Su_do';
 const COLS = {
-  Tasks: ['id','title','assigneeId','priority','hubId','truck','deadline','progress','status','returning','notes','completedAt','updatedAt','notifiedAt'],
+  Tasks: ['id','title','assigneeId','priority','hubId','truck','deadline','progress','status','returning','notes','completedAt','updatedAt','notifiedAt','submittedAt','approvedBy'],
   Staff: ['id','fullname','role','zone','username','salt','hash','canTask','canTruck','phone'],
-  Logs: ['id','timestamp','username','role','device','success']
+  Logs: ['id','timestamp','username','role','device','success'],
+  History: ['id','taskId','at','by','kind','text']
 };
 // Quyền mặc định theo vai trò, dùng khi admin chưa chọn riêng cho từng người
 const canTask_ = s => s.role === 'admin' || (s.canTask ? s.canTask === 'true' : ['deputy','warehouse_chief'].indexOf(s.role) >= 0);
@@ -63,13 +64,42 @@ function handle_(p) {
     case 'getAll': return all_(me);
     case 'upsertTask': {
       const old = read_('Tasks').find(t => t.id === d.id);
-      if (canTask) { upsert_('Tasks', d); ghiViec_(d, me); }
-      else {
+      let moi = d;
+      if (!canTask) {
         need(old && (old.assigneeId === me.id || canTruck));
-        ['progress','status','returning','completedAt','updatedAt'].forEach(k => old[k] = d[k]);
-        upsert_('Tasks', old);
-        ghiViec_(old, me);
+        if (old.status === 'completed') throw new Error('Việc đã được duyệt hoàn thành, không sửa được');
+        moi = Object.assign({}, old);
+        ['progress','status','returning','updatedAt'].forEach(k => moi[k] = d[k]);
+        // Người không có quyền giao việc chỉ báo xong, việc chờ người có quyền duyệt
+        if (Number(moi.progress) >= 100 || moi.status === 'completed' || moi.status === 'review') Object.assign(moi, {status:'review', progress:100, returning:false, completedAt:''});
       }
+      if (moi.status === 'review') moi.submittedAt = old && old.status === 'review' && old.submittedAt ? old.submittedAt : new Date().toISOString();
+      else if (moi.status === 'completed') {
+        moi.submittedAt = (old && old.submittedAt) || moi.completedAt || new Date().toISOString();
+        moi.approvedBy = old && old.status === 'completed' ? old.approvedBy : me.fullname;
+      } else { moi.submittedAt = ''; moi.approvedBy = ''; }
+      upsert_('Tasks', moi);
+      lichSu_(old, moi, me);
+      ghiViec_(moi, me);
+      return {};
+    }
+    case 'reviewTask': {
+      need(canTask);
+      const t = read_('Tasks').find(x => x.id === d.id), lyDo = String(d.note || '').trim().slice(0, 500), gio = new Date().toISOString();
+      if (!t || t.status !== 'review') throw new Error('Việc này không còn chờ duyệt');
+      if (!d.ok && !lyDo) throw new Error('Cần ghi lý do trả lại');
+      if (d.ok) Object.assign(t, {status:'completed', progress:100, completedAt:gio, approvedBy:me.fullname, updatedAt:gio});
+      else Object.assign(t, {status:'in_progress', progress:90, completedAt:'', submittedAt:'', updatedAt:gio});
+      upsert_('Tasks', t);
+      nhatKy_(t.id, me, d.ok ? 'approve' : 'return', lyDo);
+      ghiViec_(t, me);
+      return {};
+    }
+    case 'comment': {
+      const t = read_('Tasks').find(x => x.id === d.id), chu = String(d.text || '').trim().slice(0, 1000);
+      need(t && (canTask || canTruck || t.assigneeId === me.id));
+      if (!chu) throw new Error('Chưa nhập nội dung');
+      nhatKy_(t.id, me, 'comment', chu);
       return {};
     }
     case 'deleteTask': need(canTask); remove_('Tasks', d.id);
@@ -139,7 +169,10 @@ function all_(me) {
     returning:String(t.returning) === 'true', completedAt:t.completedAt || null}));
   const logs = me.role === 'admin'
     ? read_('Logs').slice(-200).reverse().map(l => Object.assign(l, {success:String(l.success) === 'true'})) : [];
-  return {user:staff.find(s => s.id === me.id), staff:staff, tasks:tasks, loginLogs:logs,
+  const xem = {};
+  tasks.forEach(t => { if (canTask_(me) || canTruck_(me) || t.assigneeId === me.id) xem[t.id] = 1; });
+  const history = read_('History').filter(h => xem[h.taskId]).slice(-1500);
+  return {user:staff.find(s => s.id === me.id), staff:staff, tasks:tasks, loginLogs:logs, history:history,
     sheetUrl: me.role === 'admin' ? 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit' : ''};
 }
 
@@ -185,14 +218,14 @@ function tuan_(han) {   // tuần ISO, bắt đầu thứ Hai như trên web
   return 'Tuần ' + Math.ceil(((d - Date.UTC(nam, 0, 1)) / 86400000 + 1) / 7) + ' - ' + nam;
 }
 function ghiViec_(t, me) {
-  const xong = t.completedAt ? new Date(t.completedAt) : null, tao = new Date(Number(String(t.id).replace(/\D/g, '')) || Date.now());
+  const xong = t.submittedAt || t.completedAt ? new Date(t.submittedAt || t.completedAt) : null, tao = new Date(Number(String(t.id).replace(/\D/g, '')) || Date.now());
   const p = read_('Staff').find(s => s.id === t.assigneeId), daXong = t.status === 'completed';
   // Hạn chót nhập theo giờ Haiti, dạng yyyy-MM-ddTHH:mm nên dùng thẳng chuỗi, không đổi múi giờ
   const hanChu = String(t.deadline || '').replace('T', ' '), moc = ngay_(xong || new Date(), "yyyy-MM-dd HH:mm");
   ghi_('Lịch sử Công việc', 'Mã việc', t.id, {
     'Tuần': tuan_(t.deadline), 'Ngày giao': ngay_(tao, 'yyyy-MM-dd'), 'Hạn chót': hanChu, 'Ngày hoàn thành': xong ? ngay_(xong, 'yyyy-MM-dd HH:mm') : '',
     'Người giao': me.fullname, 'Người phụ trách': p ? p.fullname : '', 'Hạng mục kho': t.truck ? 'Vận chuyển' : 'Công việc kho', 'Nội dung công việc': t.title,
-    'Mức ưu tiên': {high:'Cao', medium:'Trung bình', low:'Thấp'}[t.priority] || '', 'Trạng thái': daXong ? 'Hoàn thành' : t.status === 'pending' ? 'Chưa làm' : 'Đang làm',
+    'Mức ưu tiên': {high:'Cao', medium:'Trung bình', low:'Thấp'}[t.priority] || '', 'Trạng thái': daXong ? 'Hoàn thành' : t.status === 'review' ? 'Chờ duyệt' : t.status === 'pending' ? 'Chưa làm' : 'Đang làm',
     'Tiến độ (%)': (Number(t.progress) || 0) / 100, 'Đánh giá hạn': moc > hanChu ? 'Quá hạn' : daXong ? 'Đúng hạn' : 'Trong hạn', 'Ghi chú & Đánh giá': t.notes || ''});
   if (t.truck) ghi_('Điều vận Xe', 'Mã chuyến', t.id, {
     'Ngày': ngay_(tao, 'yyyy-MM-dd'), 'Loại chuyến': 'Xuất hàng', 'Biển số xe': t.truck, 'Chi nhánh / NCC': DIEM[t.hubId] || '', 'Trạng thái xe': daXong ? 'Đã về kho' : String(t.returning) === 'true' ? 'Đang quay về' : 'Đang di chuyển',
@@ -212,6 +245,37 @@ function dongBoSheet() {
   nguoi.forEach(s => ghiNguoi_(s, false));
   viec.forEach(t => ghiViec_(t, admin));
   Logger.log('Đã chép ' + nguoi.length + ' người, ' + viec.length + ' việc');
+}
+
+// ===== Lịch sử từng việc: ai làm gì, lúc nào =====
+function nhatKy_(taskId, me, kind, text) {
+  upsert_('History', {id:'h_' + Utilities.getUuid(), taskId:taskId, at:new Date().toISOString(), by:me.fullname, kind:kind, text:text || ''});
+}
+function lichSu_(cu, moi, me) {
+  if (!cu) return nhatKy_(moi.id, me, 'create', '');
+  const chuoi = v => String(v == null ? '' : v);
+  if (cu.status !== moi.status) nhatKy_(moi.id, me, moi.status === 'review' ? 'submit' : moi.status === 'completed' ? 'approve' : 'status', moi.status);
+  else if (chuoi(Number(cu.progress) || 0) !== chuoi(Number(moi.progress) || 0)) nhatKy_(moi.id, me, 'progress', (Number(cu.progress) || 0) + '% > ' + (Number(moi.progress) || 0) + '%');
+  const doi = ['title','assigneeId','deadline','priority','hubId','truck','notes'].filter(k => chuoi(cu[k]) !== chuoi(moi[k]));
+  if (doi.length) nhatKy_(moi.id, me, 'edit', doi.join(','));
+  if (moi.notifiedAt && chuoi(cu.notifiedAt) !== chuoi(moi.notifiedAt)) nhatKy_(moi.id, me, 'notify', '');
+}
+
+// Chạy một lần: cất các dòng dữ liệu mẫu (CV-..., XE-...) sang tab riêng để KPI chỉ tính việc thật
+function catDuLieuMau() {
+  const ss = SpreadsheetApp.openById(SHEET_ID), kho = ss.getSheetByName('Dữ liệu mẫu (đã cất)') || ss.insertSheet('Dữ liệu mẫu (đã cất)');
+  let n = 0;
+  [['Lịch sử Công việc', /^CV-00[1-5]$/], ['Điều vận Xe', /^XE-00[1-3]$/]].forEach(x => {
+    const sh = ss.getSheetByName(x[0]);
+    if (!sh) return;
+    sh.getDataRange().getDisplayValues().forEach((r, i) => {
+      if (!x[1].test(r[0].trim())) return;
+      kho.appendRow([x[0]].concat(r));
+      sh.getRange(i + 1, 1, 1, r.length).clearContent();
+      n++;
+    });
+  });
+  Logger.log('Đã cất ' + n + ' dòng mẫu');
 }
 
 function hash_(pw, salt) {
