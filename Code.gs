@@ -1,13 +1,16 @@
 const SHEET_ID = '1dm9onUOfoSFuRyjTjnpw2VEPjTStcN_4Qqnvz4Su_do';
 const COLS = {
-  Tasks: ['id','title','assigneeId','priority','hubId','truck','deadline','progress','status','returning','notes','completedAt','updatedAt','notifiedAt','submittedAt','approvedBy'],
-  Staff: ['id','fullname','role','zone','username','salt','hash','canTask','canTruck','phone'],
+  Tasks: ['id','title','assigneeId','priority','hubId','truck','deadline','progress','status','returning','notes','completedAt','updatedAt','notifiedAt','submittedAt','approvedBy','createdBy'],
+  Staff: ['id','fullname','role','zone','username','salt','hash','canTask','canTruck','phone','code','title'],
   Logs: ['id','timestamp','username','role','device','success'],
-  History: ['id','taskId','at','by','kind','text']
+  History: ['id','taskId','at','by','kind','text'],
+  Trips: ['id','date','route','status','place','note','updatedAt','by','plate','driver','phone','departedAt'],
+  Forms: ['id','no','date','from','to','status','data','updatedAt','by']
 };
-// Quyền mặc định theo vai trò, dùng khi admin chưa chọn riêng cho từng người
+// Ai cũng tạo việc giao cho người khác được. canTask: duyệt, sửa, xóa mọi việc (mặc định phó phòng, trưởng kho)
 const canTask_ = s => s.role === 'admin' || (s.canTask ? s.canTask === 'true' : ['deputy','warehouse_chief'].indexOf(s.role) >= 0);
-const canTruck_ = s => s.role === 'admin' || (s.canTruck ? s.canTruck === 'true' : s.role === 'deputy');
+// Chuyến xe, trình ký, chờ duyệt, nhắn tin, quản trị: chỉ admin
+const canTruck_ = s => s.role === 'admin';
 
 // Đặt lại mật khẩu admin: ghi mật khẩu vào cột B dòng "admin" của tab "Phân quyền Tài khoản",
 // chọn hàm datLaiAdmin rồi bấm Chạy. Mật khẩu không nằm trong mã nguồn.
@@ -62,16 +65,27 @@ function handle_(p) {
   const d = p.data || {};
   switch (p.action) {
     case 'getAll': return all_(me);
+    case 'logout': CacheService.getScriptCache().remove('ss_' + p.token); return {};
     case 'upsertTask': {
-      const old = read_('Tasks').find(t => t.id === d.id);
-      let moi = d;
-      if (!canTask) {
-        need(old && (old.assigneeId === me.id || canTruck));
-        if (old.status === 'completed') throw new Error('Việc đã được duyệt hoàn thành, không sửa được');
+      const old = read_('Tasks').find(t => t.id === d.id), cuaToi = !!old && old.assigneeId === me.id;
+      const quan = !old || canTask || old.createdBy === me.id;   // người giao việc sửa được việc mình giao
+      need(quan || cuaToi);
+      if (old && !canTask && cuaToi && old.status === 'completed') throw new Error('Việc đã được duyệt hoàn thành, không sửa được');
+      let moi = Object.assign({}, d);
+      if (!quan) {
         moi = Object.assign({}, old);
         ['progress','status','returning','updatedAt'].forEach(k => moi[k] = d[k]);
-        // Người không có quyền giao việc chỉ báo xong, việc chờ người có quyền duyệt
-        if (Number(moi.progress) >= 100 || moi.status === 'completed' || moi.status === 'review') Object.assign(moi, {status:'review', progress:100, returning:false, completedAt:''});
+      }
+      if (!String(moi.title || '').trim()) throw new Error('Chưa nhập nội dung');
+      // Mã do trình duyệt gửi lên phải đúng dạng, chặn chèn mã độc vào màn hình người khác
+      if (!/^[\w-]{1,60}$/.test(moi.id) || ['pending','in_progress','returning','review','completed'].indexOf(moi.status) < 0 || (moi.hubId && !DIEM[moi.hubId]) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(moi.deadline || '')) throw new Error('Yêu cầu không hợp lệ');
+      ['title','truck','notes'].forEach(k => moi[k] = String(moi[k] == null ? '' : moi[k]).slice(0, k === 'notes' ? 2000 : 300));
+      if (!read_('Staff').some(s => s.id === moi.assigneeId)) throw new Error('Chưa chọn người phụ trách');
+      moi.createdBy = old ? old.createdBy : me.id;
+      // Không ai tự duyệt việc của mình, trừ người có quyền duyệt
+      if (!canTask && (Number(moi.progress) >= 100 || moi.status === 'completed' || moi.status === 'review')) {
+        if (!old) Object.assign(moi, {status:'pending', progress:0, returning:false, completedAt:''});
+        else if (!quan || cuaToi || moi.assigneeId === me.id) Object.assign(moi, {status:'review', progress:100, returning:false, completedAt:''});
       }
       if (moi.status === 'review') moi.submittedAt = old && old.status === 'review' && old.submittedAt ? old.submittedAt : new Date().toISOString();
       else if (moi.status === 'completed') {
@@ -84,8 +98,8 @@ function handle_(p) {
       return {};
     }
     case 'reviewTask': {
-      need(canTask);
       const t = read_('Tasks').find(x => x.id === d.id), lyDo = String(d.note || '').trim().slice(0, 500), gio = new Date().toISOString();
+      need(canTask || (t && t.createdBy === me.id && t.assigneeId !== me.id));
       if (!t || t.status !== 'review') throw new Error('Việc này không còn chờ duyệt');
       if (!d.ok && !lyDo) throw new Error('Cần ghi lý do trả lại');
       if (d.ok) Object.assign(t, {status:'completed', progress:100, completedAt:gio, approvedBy:me.fullname, updatedAt:gio});
@@ -97,23 +111,59 @@ function handle_(p) {
     }
     case 'comment': {
       const t = read_('Tasks').find(x => x.id === d.id), chu = String(d.text || '').trim().slice(0, 1000);
-      need(t && (canTask || canTruck || t.assigneeId === me.id));
+      need(t && (canTask || t.createdBy === me.id || t.assigneeId === me.id));
       if (!chu) throw new Error('Chưa nhập nội dung');
       nhatKy_(t.id, me, 'comment', chu);
       return {};
     }
-    case 'deleteTask': need(canTask && d.id); remove_('Tasks', d.id);
+    case 'deleteTask': {
+      const t = read_('Tasks').find(x => x.id === d.id);
+      if (!t) return {};
+      need(canTask || (t.createdBy === me.id && t.status !== 'completed'));
+      remove_('Tasks', d.id);
       ['Lịch sử Công việc', 'Điều vận Xe'].forEach(x => catDong_(x, d.id, me));
       return {};
-    case 'upsertStaff': {
+    }
+    case 'trips': need(isAdmin); return {trips:chuyen_(), from:XE_TU_NGAY, url:'https://docs.google.com/spreadsheets/d/' + xeSheet_() + '/edit#gid=' + XE_GID};
+    case 'saveTrip': {
       need(isAdmin);
+      const c = chuyen_().find(x => x.id === d.id);
+      if (!c || !XE_TRANG_THAI[d.status]) throw new Error('Không tìm thấy chuyến xe, bấm tải lại');
+      const v = {id:c.id, date:c.date, route:c.from + ' - ' + c.to, status:d.status, place:String(d.place || '').trim().slice(0, 100), note:'', plate:String(d.plate || '').trim().toUpperCase().slice(0, 20), driver:String(d.driver || '').trim().slice(0, 80), phone:String(d.phone || '').replace(/\D/g, '').slice(0, 15),
+        departedAt:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.departedAt) ? d.departedAt : '', updatedAt:new Date().toISOString(), by:me.fullname};
+      upsert_('Trips', v);
+      ghi_('Điều vận Xe', 'Mã chuyến', c.id, {'Ngày':c.date, 'Loại chuyến':c.type, 'Chi nhánh / NCC':c.to, 'Trạng thái xe':XE_TRANG_THAI[d.status],
+        'Biển số xe':v.plate, 'Dự kiến về kho':d.dueText ? String(d.dueText).slice(0, 20) : '',
+        'Thực tế về kho':d.status === 'back' ? ngay_(new Date(), 'yyyy-MM-dd HH:mm') : '', 'Người cập nhật & Ghi chú':[me.fullname, c.partner, v.driver && 'tài xế ' + v.driver, v.phone, v.place && 'vị trí ' + v.place].filter(Boolean).join(' - ')});
+      return {trip:v};
+    }
+    case 'forms': need(isAdmin); return {forms:read_('Forms')};
+    case 'saveForm': {
+      need(isAdmin && /^ph_\d+$/.test(d.id || ''));
+      const f = {id:d.id, no:String(d.no || '').slice(0, 60), date:d.date, from:d.from, to:d.to, status:['draft','sent','signed'].indexOf(d.status) < 0 ? 'draft' : d.status, data:String(d.data || ''), updatedAt:new Date().toISOString(), by:me.fullname};
+      if (f.data.length > 45000) throw new Error('Phiếu quá dài, hãy bớt việc hoặc tách phiếu');
+      const n = JSON.parse(f.data);
+      upsert_('Forms', f);
+      const ss = SpreadsheetApp.openById(SHEET_ID);
+      if (!ss.getSheetByName('Trình ký')) ss.insertSheet('Trình ký').appendRow(['Mã phiếu', 'Số văn bản', 'Ngày lập', 'Từ ngày', 'Đến ngày', 'Người nhận', 'Nhiệm vụ', 'Trạng thái', 'Cập nhật lúc', 'Người lập']);
+      ghi_('Trình ký', 'Mã phiếu', f.id, {'Số văn bản':f.no, 'Ngày lập':f.date, 'Từ ngày':f.from, 'Đến ngày':f.to, 'Người nhận':(n.nguoi || []).map(x => x.name).join(', '),
+        'Nhiệm vụ':(n.viec || []).map((x, i) => (i + 1) + '. ' + x.t.vi).join('\n'), 'Trạng thái':{draft:'Nháp', sent:'Đã trình', signed:'Đã ký'}[f.status], 'Cập nhật lúc':ngay_(new Date(), 'yyyy-MM-dd HH:mm'), 'Người lập':me.fullname});
+      return {form:f};
+    }
+    case 'deleteForm': need(isAdmin); remove_('Forms', d.id); ghi_('Trình ký', 'Mã phiếu', d.id, {'Trạng thái':'Đã xóa'}, true); return {};
+    case 'translate': {
+      need(isAdmin && ['vi','en','ht'].indexOf(d.from) >= 0 && ['vi','en','ht'].indexOf(d.to) >= 0);
+      return {texts:(d.texts || []).slice(0, 80).map(x => String(x || '').trim() ? LanguageApp.translate(String(x).slice(0, 1000), d.from, d.to) : '')};
+    }
+    case 'upsertStaff': {
+      need(isAdmin && /^[\w-]{1,60}$/.test(d.id || '') && VAI_TRO[d.role]);
       const list = read_('Staff'), old = list.find(s => s.id === d.id);
       const name = String(d.username || '').trim().toLowerCase();
       need(name);
       if (list.some(s => s.id !== d.id && s.username.toLowerCase() === name)) throw new Error('Tên đăng nhập đã tồn tại');
       const rec = {id:d.id, fullname:d.fullname, role:d.role, zone:d.zone, username:name,
         salt: old ? old.salt : '', hash: old ? old.hash : '',
-        canTask: d.canTask === true, canTruck: d.canTruck === true, phone: String(d.phone || '').replace(/\D/g, '')};
+        canTask: d.canTask === true, canTruck: d.role === 'admin', code: String(d.code || '').trim().slice(0, 20), title: String(d.title || '').trim().slice(0, 80), phone: String(d.phone || '').replace(/\D/g, '')};
       if (d.id === 'st_admin') { rec.role = 'admin'; rec.username = 'admin'; }
       if (d.password) {
         if (d.password.length < 8) throw new Error('Mật khẩu tối thiểu 8 ký tự');
@@ -149,12 +199,13 @@ function login_(p) {
   const fails = Number(cache.get(key) || 0);
   if (fails >= 5) throw new Error('Sai quá 5 lần, thử lại sau 15 phút');
   const u = read_('Staff').find(s => s.username.toLowerCase() === name);
+  const tong = Number(cache.get('fail_all') || 0);   // bị dò mật khẩu liên tục thì ngừng ghi nhật ký để khỏi đầy trang tính
   const ok = !!u && hash_(String(p.password || ''), u.salt) === u.hash;
-  upsert_('Logs', {id:'log_' + Utilities.getUuid(), timestamp:new Date().toISOString(), username:name,
+  if (ok || tong < 60) upsert_('Logs', {id:'log_' + Utilities.getUuid(), timestamp:new Date().toISOString(), username:name,
     role: ok ? u.role : '-', device:String(p.device || '').slice(0, 100), success:ok});
-  ghi_('Nhật ký Đăng nhập', 'Thời gian đăng nhập', ngay_(new Date(), 'yyyy-MM-dd HH:mm:ss'), {'Tên đăng nhập':name, 'Họ tên / Vị trí':u ? u.fullname : '',
+  if (ok || tong < 60) ghi_('Nhật ký Đăng nhập', 'Thời gian đăng nhập', ngay_(new Date(), 'yyyy-MM-dd HH:mm:ss'), {'Tên đăng nhập':name, 'Họ tên / Vị trí':u ? u.fullname : '',
     'Vai trò':u ? VAI_TRO[u.role] : '', 'Thiết bị / Trình duyệt':String(p.device || '').slice(0, 100), 'Trạng thái':ok ? 'Thành công' : 'Sai mật khẩu'}, false, true);
-  if (!ok) { cache.put(key, String(fails + 1), 900); throw new Error('LOGIN'); }
+  if (!ok) { cache.put('fail_all', String(tong + 1), 900); cache.put(key, String(fails + 1), 900); throw new Error('LOGIN'); }
   cache.remove(key);
   const token = Utilities.getUuid();
   cache.put('ss_' + token, phien_(u), 21600);
@@ -162,14 +213,14 @@ function login_(p) {
 }
 
 function all_(me) {
-  const staff = read_('Staff').map(s => ({id:s.id, fullname:s.fullname, role:s.role, zone:s.zone, username:s.username,
-    canTask:canTask_(s), canTruck:canTruck_(s), phone:canTask_(me) || s.id === me.id ? s.phone || '' : ''}));
+  const staff = read_('Staff').map(s => ({id:s.id, fullname:s.fullname, role:s.role, zone:s.zone, username:me.role === 'admin' || s.id === me.id ? s.username : '',
+    canTask:canTask_(s), canTruck:canTruck_(s), code:me.role === 'admin' ? s.code : '', title:me.role === 'admin' ? s.title : '', phone:canTask_(me) || s.id === me.id ? s.phone || '' : ''}));
   const tasks = read_('Tasks').map(t => Object.assign(t, {progress:Number(t.progress) || 0,
     returning:String(t.returning) === 'true', completedAt:t.completedAt || null}));
   const logs = me.role === 'admin'
     ? read_('Logs').slice(-200).reverse().map(l => Object.assign(l, {success:String(l.success) === 'true'})) : [];
   const xem = {};
-  tasks.forEach(t => { if (canTask_(me) || canTruck_(me) || t.assigneeId === me.id) xem[t.id] = 1; });
+  tasks.forEach(t => { if (canTask_(me) || t.createdBy === me.id || t.assigneeId === me.id) xem[t.id] = 1; });
   const history = read_('History').filter(h => xem[h.taskId]).slice(-1500);
   return {user:staff.find(s => s.id === me.id), staff:staff, tasks:tasks, loginLogs:logs, history:history,
     sheetUrl: me.role === 'admin' ? 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit' : ''};
@@ -256,6 +307,32 @@ function dongBoSheet() {
   nguoi.forEach(s => ghiNguoi_(s, false));
   viec.forEach(t => ghiViec_(t, admin));
   Logger.log('Đã chép ' + nguoi.length + ' người, ' + viec.length + ' việc');
+}
+
+// ===== Chuyến xe: đọc tab "2026 DETAIL" của file CONTROL TRANSPORT, không ghi gì vào file đó =====
+// Mã file xe nằm ở Cài đặt dự án > Thuộc tính tập lệnh, tên XE_SHEET. Không ghi vào mã nguồn vì repo công khai.
+const xeSheet_ = () => PropertiesService.getScriptProperties().getProperty('XE_SHEET') || '';
+const XE_GID = 257444868, XE_TU_NGAY = '2026-12-27';   // chuyến trước ngày này không lấy
+const XE_TRANG_THAI = {wait:'Chưa khởi hành', depart:'Đã khởi hành', moving:'Đang đi', arrived:'Đã đến điểm đến', unload:'Đang dỡ hàng', return:'Đang quay trở về', back:'Đã về kho'};
+function chuyen_() {
+  const ss = SpreadsheetApp.openById(xeSheet_()), sh = ss.getSheets().filter(x => x.getSheetId() === XE_GID)[0], tz = ss.getSpreadsheetTimeZone();
+  if (!sh || sh.getLastRow() < 5) return [];
+  const da = {}, dem = {}, chu = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  read_('Trips').forEach(x => da[x.id] = x);
+  const kq = [];
+  sh.getRange(5, 3, sh.getLastRow() - 4, 20).getValues().forEach(r => {   // cột C đến V
+    const m = String(r[0]).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    const ngay = r[0] && r[0].getTime ? Utilities.formatDate(r[0], tz, 'yyyy-MM-dd') : m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : '';
+    if (!ngay || ngay < XE_TU_NGAY || !chu(r[2]) || !chu(r[3])) return;
+    const x = {date:ngay, type:chu(r[1]), from:chu(r[2]), to:chu(r[3]), goods:chu(r[16]), plan:chu(r[17]), partner:chu(r[18])};
+    // Mã chuyến theo ngày, loại xe, tuyến và thứ tự trong ngày: sửa mô tả hay đơn vị vận chuyển không làm mất trạng thái
+    const khoa = [x.date, x.type, x.from, x.to].join('|');
+    dem[khoa] = (dem[khoa] || 0) + 1;
+    x.id = 'CX-' + ngay.slice(2).replace(/-/g, '') + '-' + Array.from(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, khoa + '|' + dem[khoa], Utilities.Charset.UTF_8)).slice(0, 3).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('').toUpperCase();
+    const v = da[x.id] || {};
+    kq.push(Object.assign(x, {status:v.status || 'wait', place:v.place || '', updatedAt:v.updatedAt || '', by:v.by || '', plate:v.plate || '', driver:v.driver || '', phone:v.phone || '', departedAt:v.departedAt || ''}));
+  });
+  return kq.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
 }
 
 // ===== Lịch sử từng việc: ai làm gì, lúc nào =====

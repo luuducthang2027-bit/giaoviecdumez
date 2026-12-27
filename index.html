@@ -130,6 +130,13 @@ tr:last-child td{border-bottom:0}
 .prog{display:flex;align-items:center;gap:9px;min-width:150px}
 .prog input{flex:1;min-width:0;height:22px;accent-color:var(--primary);cursor:pointer}.prog input:disabled{cursor:default;opacity:.6}
 .prog output{min-width:40px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.plate{display:inline-block;border:1.5px solid var(--ink);border-radius:3px;padding:0 7px;background:#fff;font-weight:700;letter-spacing:.03em}.plate.big{font-size:20px;padding:2px 11px}
+#tr-table td{vertical-align:top}#tr-table tr.sel td{background:var(--soft)}#tr-table .inp{min-height:38px;padding:6px 10px}#tr-table td:nth-child(5){width:190px}#tr-table td:nth-child(6){width:210px}.goods>div{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:36ch}
+#tr-table .st-depart,#tr-table .st-moving{border-left:4px solid var(--info)}#tr-table .st-arrived,#tr-table .st-unload{border-left:4px solid #7c5cc4}#tr-table .st-return{border-left:4px solid var(--brand)}#tr-table .st-back{border-left:4px solid var(--ok)}
+.sug{position:fixed;z-index:95;max-height:220px;overflow:auto;background:#fff;border:1px solid #cfcac5;border-radius:6px;box-shadow:0 8px 22px rgba(28,25,23,.16)}.sug button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;font-size:14px}.sug button:hover,.sug button.on{background:var(--soft)}
+.legend .ut::before{content:'↶';width:auto;height:auto;background:none;font-weight:700}.mk:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.sg{display:grid;grid-template-columns:minmax(340px,1fr) minmax(0,680px);gap:16px;align-items:start}.sg-view{overflow:auto;background:#dedbd7;border-radius:8px;padding:18px}.sg-p,.sg-t{display:flex;gap:10px;align-items:center;margin-bottom:8px}.sg-p strong{display:block}.sg-p .inp{width:auto}.sg-t{align-items:flex-start}.sg-t .num{padding-top:9px;min-width:16px}.sg-t .inp{min-height:58px}
+.vb{background:#fff;color:#000;width:100%;min-width:600px;max-width:794px;margin:auto;padding:46px 44px 46px 56px;font:11pt/1.38 'Times New Roman',Times,serif}.vb *{font-family:'Times New Roman',Times,serif!important}.vb table{font-size:10pt;margin:5pt 0 8pt}.vb th,.vb td{border:1px solid #777!important;padding:3pt 5pt;color:#000;vertical-align:top;white-space:normal}.vb th{background:#f2f2f2;text-align:center;font-size:10pt}.vb .lh td{border:0!important;text-align:center;width:50%;padding:0}.vb h1{font-size:14pt;text-align:center;margin:12pt 0 2pt}.vb h2{font-size:11pt;margin:9pt 0 2pt}.vb .c{text-align:center}.vb ol,#print-area ol{margin:2pt 0 6pt;padding-left:18pt}.vb .sg{display:block;margin:14pt 0 0 50%;text-align:center}.vb .sg p:last-child{margin-top:50pt}.vb .pb{border-top:1px dashed #b9b4ae;margin-top:26pt;padding-top:24pt}
 .wks:not(.hidden){display:flex}.acts{display:flex;align-items:center;justify-content:flex-end;gap:2px}
 .empty{padding:44px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .scroll{overflow-x:auto}
@@ -224,9 +231,9 @@ tr:last-child td{border-bottom:0}
  html,body{background:#fff!important}body>*:not(#print-area){display:none!important}
  #print-area{display:block;color:#000;font:12pt/1.4 'Times New Roman',Times,serif}#print-area *{font-family:'Times New Roman',Times,serif!important}
  #print-area table{font-size:11pt;margin:6pt 0 10pt}#print-area th,#print-area td{border:1px solid #777;padding:4pt 6pt;color:#000;vertical-align:top}#print-area th{background:#f2f2f2!important;text-align:center;white-space:normal;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #print-area tr{break-inside:avoid}#print-area .lh td{border:0;text-align:center;width:50%;padding:0}#print-area h1{font-size:15pt;text-align:center;margin:14pt 0 2pt}#print-area h2{font-size:12pt;margin:10pt 0 2pt}#print-area .c{text-align:center}#print-area .sg{margin:18pt 0 0 50%;text-align:center;break-inside:avoid}#print-area .sg p:last-child{margin-top:62pt}
+ #print-area .f11{font-size:11pt;line-height:1.3}#print-area .f11 table,#print-area .f11 th{font-size:10pt}#print-area .f11 td,#print-area .f11 th{padding:2pt 4pt}#print-area .f11 .lh td{padding:0}#print-area .f11 .sg p:last-child{margin-top:42pt}#print-area .pb{break-before:page}#print-area tr{break-inside:avoid}#print-area .lh td{border:0;text-align:center;width:50%;padding:0}#print-area h1{font-size:15pt;text-align:center;margin:14pt 0 2pt}#print-area h2{font-size:12pt;margin:10pt 0 2pt}#print-area .c{text-align:center}#print-area .sg{display:block;margin:18pt 0 0 50%;text-align:center;break-inside:avoid}#print-area .sg p:last-child{margin-top:62pt}
 }
-@media(max-width:1100px){.ov{grid-template-columns:1fr}.map-wrap,.wa-grid{grid-template-columns:1fr}.people{max-height:300px}}
+@media(max-width:1100px){.ov,.sg{grid-template-columns:1fr}.map-wrap,.wa-grid{grid-template-columns:1fr}.people{max-height:300px}}
 @media(max-width:860px){
  .login{grid-template-columns:1fr}.login-side{padding:28px 24px;border-left:0;border-top:6px solid var(--brand);gap:24px}.login-side p{display:none}.login-form{padding:28px 24px;justify-content:flex-start}
  .shell{display:block}
@@ -240,6 +247,7 @@ tr:last-child td{border-bottom:0}
  .week{grid-template-columns:repeat(7,minmax(0,1fr))}.week-nav{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}
  .day{padding:8px 4px 10px;text-align:center;align-items:center;min-height:68px}.day strong{font-size:18px}.day em{font-size:0}.day em::before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:var(--err)}
  .bar{padding:10px 12px}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%}.chip{white-space:nowrap}.search{max-width:none;margin:0}
+ .sg-view{padding:8px}#tr-table thead{display:none}#tr-table,#tr-table tbody{display:block}#tr-table tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:14px;border-bottom:1px solid var(--line)}#tr-table tr.sel{background:var(--soft)}#tr-table td{display:block;padding:0;border:0;width:auto!important}#tr-table td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}#tr-table td:nth-child(2),#tr-table td.goods{grid-column:1/-1}
  #tasks-table thead{display:none}#tasks-table,#tasks-table tbody{display:block}
  #tasks-table tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
  #tasks-table tr.group{display:block;padding:8px 14px;background:#faf9f7}#tasks-table td{display:block;padding:0;border:0;background:none}
@@ -255,7 +263,7 @@ tr:last-child td{border-bottom:0}
 <link rel="stylesheet" href="/assethome/qlts.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.4 3.6a2 2 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.8.8-2.9a2 2 0 0 1 .5-.9z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
 <section id="login-screen" class="login">
   <div class="login-side">
     <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f26522"/><path d="M12 46V18h7.5l14 18.2V18H41v28h-7.2L19.5 27.4V46H12z" fill="#fff"/><path d="M45 18c4.8 4.2 7.5 9.2 7.5 14s-2.7 9.8-7.5 14" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="49" cy="32" r="3" fill="#fff"/></svg><span>NATCOM<small data-i18n="dept">Phòng Quản lý Tài sản</small></span></div>
@@ -280,15 +288,16 @@ tr:last-child td{border-bottom:0}
     <nav class="nav" id="nav" aria-label="Menu">
       <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
       <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span><b id="badge-late" class="hidden"></b></button>
-      <button type="button" data-tab="review" class="need-task" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span><b id="badge-review" class="hidden"></b></button>
-      <button type="button" data-tab="map" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
-      <button type="button" data-tab="wa" class="need-task" onclick="switchTab('wa')"><svg class="i"><use href="#i-message-circle"/></svg><span data-i18n="nav_wa"></span></button>
+      <button type="button" data-tab="review" class="need-admin" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span><b id="badge-review" class="hidden"></b></button>
+      <button type="button" data-tab="map" class="need-admin" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
+      <button type="button" data-tab="wa" class="need-admin" onclick="switchTab('wa')"><svg class="i"><use href="#i-message-circle"/></svg><span data-i18n="nav_wa"></span></button>
       <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
-      <button type="button" data-tab="admin" id="nav-admin" onclick="switchTab('admin')"><svg class="i"><use href="#i-users"/></svg><span data-i18n="nav_admin"></span></button>
+      <button type="button" data-tab="sign" class="need-admin" onclick="switchTab('sign')"><svg class="i"><use href="#i-pen"/></svg><span data-i18n="nav_sign"></span></button>
+      <button type="button" data-tab="admin" class="need-admin" onclick="switchTab('admin')"><svg class="i"><use href="#i-users"/></svg><span data-i18n="nav_admin"></span></button>
     </nav>
     <div class="side-foot">
       <div class="me"><span class="grow"><span id="me-name"></span><small id="me-role"></small></span></div>
-      <button type="button" onclick="openTvMode()"><svg class="i"><use href="#i-monitor"/></svg><span data-i18n="nav_tv"></span></button>
+      <button type="button" class="need-admin" onclick="openTvMode()"><svg class="i"><use href="#i-monitor"/></svg><span data-i18n="nav_tv"></span></button>
       <button type="button" onclick="toggleMuteAudio()"><svg class="i"><use href="#i-bell"/></svg><span id="mute-label"></span></button>
       <button type="button" id="btn-notify" onclick="requestBrowserNotifyPermission()"><svg class="i"><use href="#i-bell-ring"/></svg><span data-i18n="btn_enable_browser_notify"></span></button>
       <button type="button" onclick="openInstallModal()"><svg class="i"><use href="#i-download"/></svg><span data-i18n="btn_install_app"></span></button>
@@ -313,7 +322,7 @@ tr:last-child td{border-bottom:0}
       <div class="panel facts" id="ov-facts"></div>
       <div class="ov"><div><div class="panel"><div class="panel-h"><h2 data-i18n="ov_now"></h2></div><div id="ov-now"></div></div></div>
       <div><div class="panel"><div class="panel-h"><h2 data-i18n="ov_load"></h2></div><div id="ov-load" style="padding:6px 0"></div><div class="key" style="padding:4px 18px 16px;margin:0"><span style="--c:var(--ok)" data-i18n="status_completed"></span><span style="--c:#e9a15b" data-i18n="rep_open"></span><span style="--c:var(--err)" data-i18n="status_overdue"></span></div></div>
-      <div class="panel"><div class="panel-h"><h2 data-i18n="fleet_panel_title"></h2></div><div id="ov-trips"></div></div></div></div>
+      <div class="panel need-admin"><div class="panel-h"><h2 data-i18n="fleet_panel_title"></h2></div><div id="ov-trips"></div></div></div></div>
     </section>
 
     <section id="panel-review" class="tab-panel hidden"><div class="panel" id="review-list"></div></section>
@@ -333,11 +342,16 @@ tr:last-child td{border-bottom:0}
 
     <section id="panel-map" class="tab-panel hidden">
       <div class="map-wrap">
-        <div class="panel stage" id="haiti-map-stage"><svg id="haiti-map-svg" role="img" data-al="nav_map"></svg>
+        <div class="panel stage" id="haiti-map-stage"><svg id="haiti-map-svg" role="group" data-al="nav_map"></svg>
           <div class="zoom"><button type="button" onclick="zoomHaitiMap(1.35)" aria-label="+">+</button><button type="button" onclick="zoomHaitiMap(0.74)" aria-label="−">−</button><button type="button" onclick="resetHaitiMap()" aria-label="Reset">⟲</button></div>
-          <div class="legend"><span style="--c:var(--ok)" data-i18n="legend_ontime_truck"></span><span style="--c:var(--err)" data-i18n="legend_overdue_truck"></span><span style="--c:var(--brand)" data-i18n="legend_depot"></span></div>
+          <div class="legend"><span style="--c:#15803d" data-i18n="tr_l_ok"></span><span style="--c:#d99a00" data-i18n="tr_l_soon"></span><span style="--c:#c81e1e" data-i18n="tr_l_late"></span><span class="ut" data-i18n="tr_l_ret"></span></div>
         </div>
-        <div class="panel"><div class="panel-h"><h2 data-i18n="fleet_panel_title"></h2></div><div id="map-selected-detail"></div><div id="map-fleet-list" style="max-height:420px;overflow:auto"></div></div>
+        <div class="panel" id="tr-card"></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <div class="bar"><div class="chips" id="tr-chips"></div><span class="grow"></span><button type="button" class="btn btn-line btn-sm" onclick="loadTrips(true)"><svg class="i"><use href="#i-refresh"/></svg><span data-i18n="tr_reload"></span></button><a class="btn btn-line btn-sm" id="tr-sheet" target="_blank" rel="noopener"><svg class="i"><use href="#i-sheet"/></svg><span data-i18n="btn_open_sheet"></span></a></div>
+        <table id="tr-table"><thead><tr><th data-i18n="tr_date"></th><th data-i18n="tr_veh"></th><th data-i18n="tr_route"></th><th data-i18n="tr_goods"></th><th data-i18n="col_status"></th><th data-i18n="tr_place"></th></tr></thead><tbody id="tr-body"></tbody></table>
+        <div id="tr-none" class="empty hidden"></div>
       </div>
     </section>
 
@@ -361,6 +375,11 @@ tr:last-child td{border-bottom:0}
       </div>
     </section>
 
+    <section id="panel-sign" class="tab-panel hidden">
+      <div class="panel" id="sg-list"><div class="panel-h"><h2 data-i18n="sg_title"></h2><span class="grow"></span><button type="button" class="btn btn-main btn-sm" onclick="newForm()"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="sg_new"></span></button></div><div id="sg-rows"></div></div>
+      <div id="sg-edit" class="hidden"><div class="panel bar" id="sg-bar" style="margin-bottom:16px"></div><div class="sg"><div class="panel pad" id="sg-form"></div><div class="sg-view"><div class="vb" id="sg-paper"></div></div></div></div>
+    </section>
+
     <section id="panel-report" class="tab-panel hidden">
       <div class="panel week-nav" style="flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;border:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap" id="report-week"></div>
       <div class="panel facts" id="report-facts"></div>
@@ -381,8 +400,8 @@ tr:last-child td{border-bottom:0}
   <nav class="mob-bar" aria-label="Menu">
     <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
     <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span></button>
-    <button type="button" data-tab="review" class="need-task" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span></button>
-    <button type="button" data-tab="map" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
+    <button type="button" data-tab="review" class="need-admin" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span></button>
+    <button type="button" data-tab="map" class="need-admin" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
     <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
   </nav>
 </div>
@@ -417,11 +436,12 @@ tr:last-child td{border-bottom:0}
       <label class="field"><span data-i18n="staff_role"></span><select class="inp" id="staff-role" onchange="applyRolePermDefaults()"><option value="staff" data-i18n="role_staff"></option><option value="warehouse_chief" data-i18n="role_warehouse_chief"></option><option value="deputy" data-i18n="role_deputy"></option><option value="admin" data-i18n="role_admin"></option></select></label>
       <label class="field"><span data-i18n="staff_zone"></span><input class="inp" id="staff-zone" placeholder="Dumez"></label>
       <label class="field wide"><span data-i18n="staff_phone"></span><input class="inp" id="staff-phone" type="tel" inputmode="tel" placeholder="509 3XXX XXXX"><small class="muted" data-i18n="staff_phone_note"></small></label>
+      <label class="field"><span data-i18n="staff_code"></span><input class="inp" id="staff-code" maxlength="20" placeholder="10038"></label>
+      <label class="field"><span data-i18n="staff_title"></span><input class="inp" id="staff-title" maxlength="80"></label>
       <label class="field"><span data-i18n="staff_username"></span><input class="inp" id="staff-username" autocapitalize="none" autocomplete="off" required></label>
       <label class="field"><span data-i18n="staff_password"></span><input class="inp" id="staff-password" type="password" autocomplete="new-password" minlength="8"><small class="muted" id="staff-password-note"></small></label>
       <div class="wide" style="display:flex;flex-direction:column;gap:10px"><span class="lab" data-i18n="staff_perms"></span>
-        <label class="check"><input type="checkbox" id="staff-can-task"><span data-i18n="perm_task"></span></label>
-        <label class="check"><input type="checkbox" id="staff-can-truck"><span data-i18n="perm_truck"></span></label></div>
+        <label class="check"><input type="checkbox" id="staff-can-task"><span data-i18n="perm_task"></span></label><small class="muted" data-i18n="perm_note"></small></div>
     </div>
     <footer><button class="btn btn-main grow" id="btn-submit-staff" data-i18n="btn_save_staff"></button><button type="button" class="btn btn-line" onclick="closeDrawers()" data-i18n="btn_cancel"></button></footer>
   </form>
@@ -437,6 +457,7 @@ tr:last-child td{border-bottom:0}
 
 <section id="tv-overlay" class="tv hidden"><div class="tv-top"><h1 data-i18n="app_title"></h1><time id="tv-live-clock"></time><button type="button" class="icon-btn" onclick="closeTvMode()" data-al="btn_exit_tv"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="facts" id="tv-facts"></div><table><thead><tr><th data-i18n="col_task"></th><th data-i18n="col_truck"></th><th data-i18n="col_assignee"></th><th data-i18n="col_deadline"></th><th class="r" data-i18n="col_progress"></th></tr></thead><tbody id="tv-tasks-tbody"></tbody></table></section>
+<div id="sug" class="sug hidden" role="listbox"></div>
 <div id="print-area"></div>
 <div id="toast-region" class="toasts" aria-live="polite"></div>
 
@@ -491,9 +512,9 @@ tr:last-child td{border-bottom:0}
         staff_fullname: `Họ và tên`,
         staff_username: `Tên đăng nhập`,
         staff_perms: `Chức năng được phép dùng`,
-        perm_task: `Giao việc (thêm / sửa / xóa công việc)`,
+        perm_task: `Duyệt, sửa, xóa việc của mọi người`,
         perm_truck: `Cập nhật xe & tiến độ mọi chuyến`,
-        perm_task_short: `Giao việc`,
+        perm_task_short: ``,
         perm_truck_short: `Cập nhật xe`,
         role_admin: `Quản trị (Admin)`,
         role_deputy: `Phó phòng`,
@@ -563,9 +584,9 @@ tr:last-child td{border-bottom:0}
         staff_fullname: `Full Name`,
         staff_username: `Username`,
         staff_perms: `Allowed functions`,
-        perm_task: `Assign tasks (add / edit / delete)`,
+        perm_task: `Approve, edit and delete everyone's tasks`,
         perm_truck: `Update trucks & progress on any trip`,
-        perm_task_short: `Assign tasks`,
+        perm_task_short: ``,
         perm_truck_short: `Update trucks`,
         role_admin: `Admin`,
         role_deputy: `Deputy Manager`,
@@ -635,9 +656,9 @@ tr:last-child td{border-bottom:0}
         staff_fullname: `Non Konplè`,
         staff_username: `Non itilizatè`,
         staff_perms: `Fonksyon ki pèmèt`,
-        perm_task: `Bay travay (ajoute / modifye / efase)`,
+        perm_task: `Apwouve, modifye, efase travay tout moun`,
         perm_truck: `Mete kamyon ak pwogrè ajou sou tout vwayaj`,
-        perm_task_short: `Bay travay`,
+        perm_task_short: ``,
         perm_truck_short: `Mete kamyon ajou`,
         role_admin: `Administratè (Admin)`,
         role_deputy: `Vis-Chèf`,
@@ -678,6 +699,18 @@ tr:last-child td{border-bottom:0}
       per_week: ['Theo tuần', 'Weekly', 'Pa semèn'], per_month: ['Theo tháng', 'Monthly', 'Pa mwa'], month_n: ['Tháng {n}', 'Month {n}', 'Mwa {n}'], print: ['In / lưu PDF', 'Print / save PDF', 'Enprime / PDF'],
       p_title: ['BÁO CÁO KẾT QUẢ GIAO VIỆC', 'TASK RESULTS REPORT', 'RAPÒ REZILTA TRAVAY'], p_co: ['CÔNG TY NATCOM', 'NATCOM S.A.', 'NATCOM S.A.'], p_dept: ['PHÒNG QUẢN LÝ TÀI SẢN', 'ASSET DEPARTMENT', 'DEPATMAN JESYON BYEN'], p_no: ['Số:', 'No.:', 'Nº:'], p_rep: ['CỘNG HOÀ HAITI', 'REPUBLIC OF HAITI', 'REPIBLIK AYITI'], p_motto: ['Tự do – Bình đẳng – Bác ái', 'Liberty – Equality – Fraternity', 'Libète – Egalite – Fratènite'],
       p_1: ['I. Kết quả chung', 'I. Overall results', 'I. Rezilta jeneral'], p_2: ['II. Kết quả từng người', 'II. Results by person', 'II. Rezilta pa moun'], p_3: ['III. Danh sách công việc', 'III. Task list', 'III. Lis travay'], p_next: ['Kỳ sau', 'Next period', 'Pwochen peryòd'], p_prev: ['Kỳ trước', 'Previous period', 'Peryòd anvan'], p_now: ['Kỳ này', 'This period', 'Peryòd sa a'], p_item: ['Chỉ tiêu', 'Indicator', 'Endikatè'], p_sign: ['TRƯỞNG PHÒNG QLTS', 'HEAD OF ASSET DEPARTMENT', 'CHÈF DEPATMAN BYEN'], p_sign2: ['(Ký, ghi rõ họ tên)', '(Signature and full name)', '(Siyati ak non konplè)'], no_col: ['STT', 'No.', 'Nº'],
+      nav_sign: ['Trình ký', 'For signature', 'Pou siyen'], perm_task_short: ['Duyệt mọi việc', 'Approves all tasks', 'Apwouve tout travay'], perm_all: ['Toàn quyền', 'Full access', 'Tout dwa'], perm_base: ['Tạo và làm việc', 'Create and do tasks', 'Kreye ak fè travay'], perm_note: ['Mọi tài khoản đều xem được Tổng quan, Công việc, Báo cáo và tạo việc giao cho người khác. Các mục còn lại chỉ admin thấy.', 'Every account can see Overview, Tasks and Report and assign tasks to others. The other sections are admin only.', 'Tout kont ka wè Apèsi, Travay, Rapò epi bay lòt moun travay. Lòt seksyon yo se pou admin sèlman.'],
+      staff_code: ['Mã nhân viên', 'Staff code', 'Kòd anplwaye'], staff_title: ['Chức danh', 'Position', 'Pòs'], by_new: ['Người giao', 'Assigned by', 'Moun ki bay li'],
+      tr_wait: ['Chưa khởi hành', 'Not departed', 'Poko pati'], tr_depart: ['Đã khởi hành', 'Departed', 'Pati'], tr_moving: ['Đang đi', 'On the way', 'Sou wout'], tr_arrived: ['Đã đến điểm đến', 'Arrived', 'Rive'], tr_unload: ['Đang dỡ hàng', 'Unloading', 'Ap dechaje'], tr_return: ['Đang quay trở về', 'Returning', 'Ap tounen'], tr_back: ['Đã về kho', 'Back at depot', 'Tounen nan depo'],
+      tr_g_all: ['Tất cả', 'All', 'Tout'], tr_g_wait: ['Chưa đi', 'Not departed', 'Poko pati'], tr_g_road: ['Trên đường', 'On the way', 'Sou wout'], tr_g_dest: ['Tại điểm đến', 'At destination', 'Nan destinasyon'], tr_g_ret: ['Quay về', 'Returning', 'Ap tounen'], tr_g_late: ['Quá hạn', 'Overdue', 'An reta'], tr_g_back: ['Đã về', 'Back', 'Tounen'],
+      tr_l_ok: ['Trong hạn 4 ngày', 'Within 4 days', 'Nan delè 4 jou'], tr_l_soon: ['Còn dưới 1 ngày', 'Less than 1 day left', 'Rete mwens pase 1 jou'], tr_l_late: ['Quá 4 ngày', 'Over 4 days', 'Plis pase 4 jou'], tr_l_ret: ['Đang quay về', 'Returning', 'Ap tounen'],
+      tr_days: ['{n} ngày', '{n} days', '{n} jou'], tr_hours: ['{n} giờ', '{n} h', '{n} è'], tr_over: ['Quá hạn {n}', 'Overdue {n}', 'An reta {n}'], tr_left: ['Còn {n}', '{n} left', 'Rete {n}'],
+      tr_date: ['Ngày', 'Date', 'Dat'], tr_veh: ['Xe', 'Truck', 'Kamyon'], tr_route: ['Tuyến', 'Route', 'Wout'], tr_goods: ['Hàng hóa', 'Goods', 'Machandiz'], tr_place: ['Vị trí hiện tại', 'Current location', 'Kote l ye kounye a'], tr_place_ph: ['Gõ địa điểm', 'Type a place', 'Tape yon kote'], tr_noplate: ['Chưa có biển số', 'No plate yet', 'Poko gen plak'], tr_nodriver: ['Chưa có tài xế', 'No driver yet', 'Poko gen chofè'],
+      tr_phone: ['Điện thoại', 'Phone', 'Telefòn'], tr_plate: ['Biển số', 'Plate', 'Plak'], tr_driver: ['Tài xế', 'Driver', 'Chofè'], tr_dep: ['Khởi hành', 'Departed', 'Depa'], tr_due: ['Phải về trước', 'Due back', 'Dwe tounen anvan'], tr_partner: ['Đơn vị vận chuyển', 'Carrier', 'Transpòtè'], tr_plan: ['Kế hoạch, QĐ', 'Plan, decision', 'Plan, desizyon'], tr_save: ['Lưu thông tin xe', 'Save truck details', 'Anrejistre enfòmasyon'], tr_saved: ['Đã lưu thông tin xe', 'Truck details saved', 'Enfòmasyon anrejistre'], tr_reload: ['Tải lại', 'Reload', 'Rechaje'], tr_load: ['Đang tải...', 'Loading...', 'Ap chaje...'],
+      tr_err: ['Chưa đọc được trang tính xe', 'Cannot read the transport sheet', 'Pa ka li fèy transpò a'], tr_none: ['Chưa có chuyến nào từ 27/12/2026', 'No trips since 27/12/2026', 'Pa gen vwayaj depi 27/12/2026'], tr_none_d: ['Nhập chuyến mới vào tab "2026 DETAIL", web sẽ tự lấy về.', 'Add a trip to the "2026 DETAIL" tab and it will appear here.', 'Ajoute yon vwayaj nan tab "2026 DETAIL", l ap parèt isit la.'], tr_none_f: ['Không có chuyến nào ở nhóm này', 'No trips in this group', 'Pa gen vwayaj nan gwoup sa a'], tr_pick: ['Bấm vào xe trên bản đồ hoặc trong bảng để xem biển số, tài xế và số điện thoại.', 'Select a truck on the map or in the table to see its plate, driver and phone.', 'Klike sou yon kamyon pou wè plak, chofè ak telefòn.'],
+      sg_title: ['Phiếu giao nhiệm vụ', 'Task assignment forms', 'Fich bay travay'], sg_new: ['Tạo phiếu', 'New form', 'Nouvo fich'], sg_no: ['Số văn bản', 'Document no.', 'Nimewo dokiman'], sg_nono: ['Chưa có số', 'No number yet', 'Poko gen nimewo'], sg_period: ['Kỳ', 'Period', 'Peryòd'], sg_people: ['Người nhận nhiệm vụ', 'Assigned employees', 'Moun ki resevwa travay'], sg_tasks: ['Nhiệm vụ', 'Tasks', 'Travay'], sg_open: ['Mở', 'Open', 'Louvri'], sg_draft: ['Nháp', 'Draft', 'Bouyon'], sg_sent: ['Đã trình', 'Submitted', 'Soumèt'], sg_signed: ['Đã ký', 'Signed', 'Siyen'],
+      sg_none: ['Chưa có phiếu nào', 'No forms yet', 'Poko gen fich'], sg_none_d: ['Bấm "Tạo phiếu", web tự lấy việc trong tuần vào mẫu.', 'Use "New form" to fill the template with the week\'s tasks.', 'Peze "Nouvo fich", travay semèn nan ap antre poukont yo.'], sg_back: ['Danh sách', 'All forms', 'Lis'], sg_leave: ['Chưa lưu, bấm lại để thoát', 'Unsaved, click again to leave', 'Poko anrejistre, klike ankò pou soti'], sg_word3: ['Word 3 ngôn ngữ', 'Word, 3 languages', 'Word, 3 lang'], sg_save: ['Lưu phiếu', 'Save form', 'Anrejistre fich'], sg_saved: ['Đã lưu phiếu', 'Form saved', 'Fich anrejistre'], sg_deleted: ['Đã xóa phiếu', 'Form deleted', 'Fich efase'],
+      sg_date: ['Ngày lập', 'Date', 'Dat'], sg_from: ['Từ ngày', 'From', 'Soti'], sg_to: ['Đến ngày', 'To', 'Rive'], sg_who: ['Lập cho', 'Prepared for', 'Pou kiyès'], sg_all: ['Tất cả, một phiếu chung', 'Everyone, one form', 'Tout moun, yon sèl fich'], sg_nocode: ['chưa có mã NV', 'no staff code', 'pa gen kòd'], sg_do: ['Thực hiện', 'Execution', 'Egzekisyon'], sg_lead: ['Điều phối chung', 'Overall coordinator', 'Kowòdonatè jeneral'], sg_pull: ['Lấy lại việc trong kỳ', 'Reload tasks', 'Rechaje travay yo'], sg_drop: ['Bỏ việc này khỏi phiếu', 'Remove from the form', 'Retire nan fich la'], sg_notask: ['Không có việc nào có hạn trong kỳ này.', 'No tasks are due in this period.', 'Pa gen travay pou peryòd sa a.'], sg_req: ['Yêu cầu', 'Requirements', 'Egzijans'], sg_req_d: ['Mỗi dòng là một yêu cầu.', 'One requirement per line.', 'Yon egzijans pa liy.'], sg_pl: ['Kèm Phụ lục 01 báo cáo kết quả', 'Attach Appendix 01, results report', 'Mete Anèks 01, rapò rezilta'], sg_tr: ['Dịch sang {x}', 'Translate to {x}', 'Tradui an {x}'], sg_tr_d: ['Dịch bằng Google Dịch. Hãy đọc lại từng bản trước khi trình.', 'Uses Google Translate. Read each version before submitting.', 'Avèk Google Translate. Reli chak vèsyon anvan ou soumèt.'], sg_tr_ok: ['Đã dịch, hãy đọc lại từng bản', 'Translated, please review each version', 'Tradui, tanpri reli chak vèsyon'], sg_r_ok: ['Đã duyệt', 'Approved', 'Apwouve'],
       app_title: ['Giao việc tuần', 'Weekly tasks', 'Travay chak semèn'],
       dept: ['Phòng Quản lý Tài sản', 'Asset Management Department', 'Depatman Jesyon Byen'],
       login_desc: ['Giao việc, theo dõi chuyến xe và nhắc hạn cho Tổng kho Dumez.', 'Assign work, follow trucks and chase deadlines for the Dumez central warehouse.', 'Bay travay, swiv kamyon epi raple delè pou depo santral Dumez.'],
@@ -811,7 +844,6 @@ tr:last-child td{border-bottom:0}
     let currentUser = null;
     let currentTab = `overview`;
     let isAudioMuted = false;
-    let selectedMapTaskId = null;
     let alertedTaskState = {};
     let deferredInstallPrompt = null;
     let audioCtx = null;
@@ -867,6 +899,9 @@ tr:last-child td{border-bottom:0}
       'Tên đăng nhập đã tồn tại': ['This username is already taken', 'Non itilizatè sa a deja egziste'],
       'Mật khẩu tối thiểu 8 ký tự': ['Password needs at least 8 characters', 'Modpas la dwe gen omwen 8 karaktè'],
       'Thiếu mật khẩu': ['Password is missing', 'Modpas la manke'],
+      'Chưa chọn người phụ trách': ['Choose who does this task', 'Chwazi moun k ap fè travay la'],
+      'Không tìm thấy chuyến xe, bấm tải lại': ['Trip not found, please reload', 'Vwayaj la pa jwenn, rechaje'],
+      'Phiếu quá dài, hãy bớt việc hoặc tách phiếu': ['The form is too long, remove tasks or split it', 'Fich la twò long, retire travay oswa separe l'],
       'Yêu cầu không hợp lệ': ['Invalid request', 'Demann lan pa bon'],
       'Sai quá 5 lần, thử lại sau 15 phút': ['Too many failed attempts, try again in 15 minutes', 'Twòp move esè, eseye ankò nan 15 minit']
     };
@@ -1072,9 +1107,9 @@ tr:last-child td{border-bottom:0}
       task.progress = pct;
       if (pct >= 100) {
         // Người giao việc bấm xong là xong; người khác báo xong thì chờ duyệt
-        task.status = currentUser.canTask ? `completed` : `review`;
+        task.status = canApprove(task) ? `completed` : `review`;
         task.submittedAt = task.submittedAt || now;
-        task.completedAt = currentUser.canTask ? now : null;
+        task.completedAt = canApprove(task) ? now : null;
         task.returning = false;
       } else {
         task.status = task.returning ? `returning` : pct > 0 ? `in_progress` : `pending`;
@@ -1082,7 +1117,7 @@ tr:last-child td{border-bottom:0}
       }
       task.updatedAt = now;
       renderAllViews();
-      if (pct >= 100) showToast(t(currentUser.canTask ? `ok_approved` : `ok_submitted`));
+      if (pct >= 100) showToast(t(canApprove(task) ? `ok_approved` : `ok_submitted`));
       await syncSingleRecordToSheets(`upsertTask`, task);
       syncFromGoogleSheets(false);
     }
@@ -1117,7 +1152,6 @@ tr:last-child td{border-bottom:0}
       }
       appState.tasks = appState.tasks.filter(x => x.id !== taskId);
       delete alertedTaskState[taskId];
-      if (selectedMapTaskId === taskId) selectedMapTaskId = null;
       await savePersistentState();
       renderAllViews();
       checkDeadlines();
@@ -1127,8 +1161,7 @@ tr:last-child td{border-bottom:0}
 
     function canModifyTaskProgress(task) {
       if (!currentUser) return false;
-      if (currentUser.canTask || currentUser.canTruck) return true;
-      return task.assigneeId === currentUser.id;
+      return canManage(task) || task.assigneeId === currentUser.id;
     }
 
     // =========================================================================
@@ -1163,6 +1196,7 @@ tr:last-child td{border-bottom:0}
       const width = Math.max(stageEl.clientWidth || 720, 400);
       const height = Math.max(stageEl.clientHeight || 540, 420);
 
+      const topo = await loadHaitiCoastlineIfOnline();
       svgEl.setAttribute(`viewBox`, `0 0 ${width} ${height}`);
       const svg = d3.select(svgEl);
       svg.selectAll(`*`).remove();
@@ -1170,7 +1204,6 @@ tr:last-child td{border-bottom:0}
 
       // Try loading Natural Earth 50m countries once, with instant fallback geometry
       let features = HAITI_FALLBACK_GEO.features;
-      const topo = await loadHaitiCoastlineIfOnline();
       if (topo && typeof topojson !== `undefined` && topo.objects && topo.objects.countries) {
         const allCountries = topojson.feature(topo, topo.objects.countries).features;
         const haitiAndDr = allCountries.filter(f =>
@@ -1263,110 +1296,7 @@ tr:last-child td{border-bottom:0}
           .text(getHubLabel(hub));
       });
 
-      // Plot Truck Markers for tasks (all non-completed OR active returning; show completed softly only if selected)
-      const activeTasks = activeTrips();
-      const hubCountOffset = {};
-
-      activeTasks.forEach(task => {
-        const hub = findHubById(task.hubId) || HAITI_HUBS[1];
-        const hubPt = projection([hub.lng, hub.lat]);
-        if (!hubPt || !depotPt) return;
-
-        // Place truck along the corridor proportional to progress, or near destination if returning
-        const pct = Math.max(15, Math.min(92, Number(task.progress) || 35)) / 100;
-        const baseX = depotPt[0] + (hubPt[0] - depotPt[0]) * pct;
-        const baseY = depotPt[1] + (hubPt[1] - depotPt[1]) * pct;
-
-        const key = `${hub.id}`;
-        const idx = hubCountOffset[key] || 0;
-        hubCountOffset[key] = idx + 1;
-        const offsetX = (idx % 2 === 0 ? 1 : -1) * Math.floor((idx + 1) / 2) * 18;
-        const offsetY = (idx % 2 === 0 ? -1 : 1) * (idx * 8);
-
-        const tx = baseX + offsetX;
-        const ty = baseY + offsetY;
-
-        // Active route highlight
-        zoomLayer.append(`line`)
-          .attr(`x1`, depotPt[0]).attr(`y1`, depotPt[1])
-          .attr(`x2`, hubPt[0]).attr(`y2`, hubPt[1])
-          .attr(`stroke`, getTaskTimingState(task).kind === `overdue` ? `var(--error)` : `var(--positive)`)
-          .attr(`stroke-width`, 1.8)
-          .attr(`stroke-opacity`, 0.45);
-
-        const timing = getTaskTimingState(task);
-        const isOverdue = timing.kind === `overdue`;
-        const truckColor = isOverdue ? `var(--error)` : `var(--positive)`;
-
-        const gTruck = zoomLayer.append(`g`)
-          .attr(`transform`, `translate(${tx}, ${ty})`)
-          .style(`cursor`, `pointer`)
-          .on(`click`, () => {
-            selectedMapTaskId = task.id;
-            renderMapFleetSidebar();
-          });
-
-        // Selection halo
-        if (selectedMapTaskId === task.id) {
-          gTruck.append(`circle`)
-            .attr(`r`, 21)
-            .attr(`fill`, `none`)
-            .attr(`stroke`, `var(--primary-vivid)`)
-            .attr(`stroke-width`, 2.5);
-        }
-
-        // Small Truck Icon (Green if on-time, Red if overdue)
-        gTruck.append(`rect`)
-          .attr(`x`, -15).attr(`y`, -13)
-          .attr(`width`, 30).attr(`height`, 24)
-          .attr(`rx`, 4)
-          .attr(`fill`, `var(--background)`)
-          .attr(`stroke`, truckColor)
-          .attr(`stroke-width`, 2);
-
-        // Truck silhouette path inside badge
-        gTruck.append(`path`)
-          .attr(`d`, `M-10 -5 h11 v8 h-11 z M1 -2 h5 l3 3 v2 h-8 z`)
-          .attr(`fill`, truckColor);
-        gTruck.append(`circle`).attr(`cx`, -6).attr(`cy`, 5.5).attr(`r`, 2.2).attr(`fill`, `var(--on-surface)`);
-        gTruck.append(`circle`).attr(`cx`, 5.5).attr(`cy`, 5.5).attr(`r`, 2.2).attr(`fill`, `var(--on-surface)`);
-
-        // U-turn arrow attached on truck icon if returning to warehouse
-        if (task.returning) {
-          const gUturn = gTruck.append(`g`).attr(`transform`, `translate(13, -13)`);
-          gUturn.append(`circle`)
-            .attr(`r`, 9)
-            .attr(`fill`, `var(--primary-vivid)`)
-            .attr(`stroke`, `var(--background)`)
-            .attr(`stroke-width`, 1.5);
-          // Crisp U-turn SVG arrow
-          gUturn.append(`path`)
-            .attr(`d`, `M-3 3 V-1 A3 3 0 0 1 3 -1 V2 M1 0 L3 2.5 L5 0`)
-            .attr(`fill`, `none`)
-            .attr(`stroke`, `var(--on-primary)`)
-            .attr(`stroke-width`, 1.6)
-            .attr(`stroke-linecap`, `round`)
-            .attr(`stroke-linejoin`, `round`);
-        }
-
-        // Plate label under truck
-        gTruck.append(`text`)
-          .attr(`x`, 0)
-          .attr(`y`, 22)
-          .attr(`text-anchor`, `middle`)
-          .attr(`font-family`, `var(--font-label)`)
-          .attr(`font-size`, `10px`)
-          .attr(`font-weight`, `700`)
-          .attr(`fill`, `var(--on-surface)`)
-          .text(`${task.truck || `NT`} (${task.progress}%)`);
-      });
-
-      renderMapFleetSidebar();
-    }
-
-    function selectMapTask(taskId) {
-      selectedMapTaskId = taskId;
-      renderHaitiMap();
+      drawTrips(zoomLayer, projection);
     }
 
     // =========================================================================
@@ -1418,10 +1348,8 @@ tr:last-child td{border-bottom:0}
     function applyRolePermDefaults(saved) {
       const role = document.getElementById(`staff-role`).value;
       const task = document.getElementById(`staff-can-task`);
-      const truck = document.getElementById(`staff-can-truck`);
       task.checked = saved ? saved.canTask : role !== `staff`;
-      truck.checked = saved ? saved.canTruck : [`admin`, `deputy`].includes(role);
-      task.disabled = truck.disabled = role === `admin`;
+      task.disabled = role === `admin`;
     }
 
     async function deleteStaffWithConfirm(staffId, btnEl) {
@@ -1572,7 +1500,7 @@ tr:last-child td{border-bottom:0}
           tk.deadline,
           tk.progress,
           t(isLate(tk) ? `status_overdue` : tk.returning ? `status_returning` : `status_${tk.status}`)
-        ].map(v => `"${String(v ?? ``).replaceAll(`"`, `""`)}"`).join(`,`);
+        ].map(v => `"${String(v ?? ``).replace(/^[=+\-@]/, `'$&`).replaceAll(`"`, `""`)}"`).join(`,`);
       });
       const csv = `\uFEFF` + headers.join(`,`) + `\n` + rows.join(`\n`);
 
@@ -1645,6 +1573,8 @@ tr:last-child td{border-bottom:0}
     const APP_URL = `https://luuducthang2027-bit.github.io/giaoviecdumez/`;
     let weekOffset = 0, dayFilter = null, statusFilter = `all`, adminTab = `staff`;
     const isAdminUser = () => Boolean(currentUser && currentUser.role === `admin`);
+    const canManage = tk => currentUser.canTask || (tk.createdBy && tk.createdBy === currentUser.id);
+    const canApprove = tk => currentUser.canTask || (tk.createdBy === currentUser.id && tk.assigneeId !== currentUser.id);
     const isDone = tk => tk.status === `completed`;
     const isReview = tk => tk.status === `review`;
     const doneAt = tk => tk.submittedAt || tk.completedAt || tk.updatedAt;
@@ -1662,7 +1592,7 @@ tr:last-child td{border-bottom:0}
       appState.lang = lang;
       savePersistentState();
       applyTranslations();
-      if (currentUser) { populateSelects(); renderAllViews(); }
+      if (currentUser) { populateSelects(); renderAllViews(); if (currentTab === `map`) renderTrips(); if (currentTab === `sign`) renderSign(); }
     }
 
     function applyTranslations() {
@@ -1708,22 +1638,23 @@ tr:last-child td{border-bottom:0}
       $id(`login-screen`).classList.add(`hidden`);
       $id(`app-shell`).classList.remove(`hidden`);
       $id(`me-name`).textContent = currentUser.fullname;
-      $id(`nav-admin`).classList.toggle(`hidden`, !isAdminUser());
       $id(`btn-notify`).classList.toggle(`hidden`, typeof Notification === `undefined` || Notification.permission === `granted`);
-      document.querySelectorAll(`.need-task`).forEach(b => b.classList.toggle(`hidden`, !currentUser.canTask));
+      document.querySelectorAll(`.need-admin`).forEach(b => b.classList.toggle(`hidden`, !isAdminUser()));
       populateSelects();
       applyTranslations();
       switchTab(`overview`);
       checkDeadlines();
-      loadPortalContacts();
+      if (isAdminUser()) { loadPortalContacts(); loadTrips(); }
     }
 
     function handleLogout() {
+      if (sessionToken) callApi({ action: `logout` }).catch(() => {});
       currentUser = null;
       setToken(null);
       appState.tasks = []; appState.staff = []; appState.loginLogs = [];
       alertedTaskState = {};
       waState = newWaState();
+      trips = []; forms = []; fm = null; tripSel = null; tripsLoaded = formsLoaded = false; portal = { token: null, contacts: [], api: false }; appState.history = [];
       closeTvMode(); closeDrawers(); toggleSide(false);
       $id(`app-shell`).classList.add(`hidden`);
       $id(`login-screen`).classList.remove(`hidden`);
@@ -1735,7 +1666,7 @@ tr:last-child td{border-bottom:0}
     }
 
     function switchTab(tab) {
-      if ((tab === `admin` && !isAdminUser()) || (tab === `review` && !currentUser.canTask)) tab = `overview`;
+      if (![`overview`, `tasks`, `report`].includes(tab) && !isAdminUser()) tab = `overview`;
       currentTab = tab;
       toggleSide(false);
       document.querySelectorAll(`[data-tab]`).forEach(b => {
@@ -1745,6 +1676,8 @@ tr:last-child td{border-bottom:0}
       document.querySelectorAll(`.tab-panel`).forEach(p => p.classList.toggle(`hidden`, p.id !== `panel-${tab}`));
       $id(`page-title`).textContent = t(`nav_${tab}`);
       renderAllViews();
+      if (tab === `map`) { renderTrips(); loadTrips(); }
+      if (tab === `sign`) loadForms();
     }
 
     function switchAdmin(sub) {
@@ -1758,7 +1691,7 @@ tr:last-child td{border-bottom:0}
 
     function renderAllViews() {
       if (!currentUser) return;
-      $id(`btn-new-task`).classList.toggle(`hidden`, !(currentUser.canTask && [`overview`, `tasks`, `map`].includes(currentTab)));
+      $id(`btn-new-task`).classList.toggle(`hidden`, ![`overview`, `tasks`].includes(currentTab));
       const late = appState.tasks.filter(isLate).length, badge = $id(`badge-late`);
       badge.textContent = late;
       badge.classList.toggle(`hidden`, !late);
@@ -1770,7 +1703,7 @@ tr:last-child td{border-bottom:0}
       if (currentTab === `overview`) renderOverview();
       if (currentTab === `review`) renderReview();
       if (currentTab === `tasks`) { renderWeekStrip(); renderTasks(); }
-      if (currentTab === `map`) renderHaitiMap();
+      if (currentTab === `sign` && !fm) renderSign();
       if (currentTab === `wa`) renderWa();
       if (currentTab === `report`) renderReport();
       if (currentTab === `admin`) switchAdmin(adminTab);
@@ -1864,7 +1797,7 @@ tr:last-child td{border-bottom:0}
       empty.classList.toggle(`hidden`, Boolean(list.length));
       if (!list.length) {
         empty.innerHTML = filtered ? `<strong>${escapeHtml(t(`empty_filter`))}</strong><button type="button" class="btn btn-line btn-sm" onclick="clearFilters()">${escapeHtml(t(`empty_filter_btn`))}</button>`
-          : `<strong>${escapeHtml(t(`empty_week`))}</strong>${currentUser.canTask ? escapeHtml(t(`empty_week_d`)) : ``}`;
+          : `<strong>${escapeHtml(t(`empty_week`))}</strong>${escapeHtml(t(`empty_week_d`))}`;
         body.innerHTML = ``;
         return;
       }
@@ -1892,7 +1825,7 @@ tr:last-child td{border-bottom:0}
         <td class="c-d num"><div>${formatDateTimeShort(tk.deadline)}</div>${isDone(tk) || isReview(tk) ? `` : `<div class="sm ${kind === `overdue` ? `late` : kind === `due_soon` ? `soon` : `muted`}">${escapeHtml(formatCountdownText(tk))}</div>`}</td>
         <td class="c-p">${progressHtml(tk)}</td>
         <td class="c-s">${statusTag(tk)}</td>
-        <td class="c-a">${currentUser.canTask ? `<div class="acts">${isDone(tk) || isReview(tk) ? `` : `<button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button>`}<button type="button" class="btn btn-del btn-sm" onclick="event.stopPropagation();deleteTaskWithConfirm('${id}',this)" title="${escapeHtml(t(`btn_delete`))}" aria-label="${escapeHtml(t(`btn_delete`))}">${ico(`trash`)}</button></div>` : ``}</td></tr>`;
+        <td class="c-a">${canManage(tk) ? `<div class="acts">${!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : `<button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button>`}${currentUser.canTask || !isDone(tk) ? `<button type="button" class="btn btn-del btn-sm" onclick="event.stopPropagation();deleteTaskWithConfirm('${id}',this)" title="${escapeHtml(t(`btn_delete`))}" aria-label="${escapeHtml(t(`btn_delete`))}">${ico(`trash`)}</button>` : ``}</div>` : ``}</td></tr>`;
     }
     function progressHtml(tk) {
       const n = Number(tk.progress) || 0;
@@ -1916,6 +1849,8 @@ tr:last-child td{border-bottom:0}
       $id(`task-truck`).value = v.truck || ``; $id(`task-deadline`).value = v.deadline; $id(`task-status`).value = v.status; $id(`task-notes`).value = v.notes || ``;
       $id(`task-form-heading`).textContent = t(tk ? `form_edit_task` : `form_add_task`);
       $id(`btn-submit-task`).textContent = t(tk ? `btn_update_task` : `btn_save_task`);
+      $id(`task-wa`).closest(`label`).classList.toggle(`hidden`, !currentUser.canTask);
+      [...$id(`task-status`).options].forEach(o => { o.hidden = o.disabled = !tk && (o.value === `review` || o.value === `completed`); });
       updateWaCheck(!tk);
       openDrawer(`task-drawer`);
     }
@@ -1937,7 +1872,8 @@ tr:last-child td{border-bottom:0}
         id: old ? old.id : `tsk_${Date.now()}`, title: $id(`task-title`).value.trim(), assigneeId: $id(`task-assignee`).value, priority: $id(`task-priority`).value,
         hubId: $id(`task-hub`).value, truck: $id(`task-truck`).value.trim(), deadline: $id(`task-deadline`).value, progress, status, returning: status === `returning`,
         notes: $id(`task-notes`).value.trim(), completedAt: status === `completed` ? (old && old.completedAt) || now : null, updatedAt: now });
-      if (!rec.title || !rec.deadline) return;
+      if (!rec.title || !rec.deadline || !rec.assigneeId) return;
+      if (!old) rec.createdBy = currentUser.id;
       if (old) appState.tasks[appState.tasks.indexOf(old)] = rec; else appState.tasks.unshift(rec);
       delete alertedTaskState[rec.id];
       const notify = $id(`task-wa`).checked;
@@ -1949,7 +1885,7 @@ tr:last-child td{border-bottom:0}
 
     function checkDeadlines() {
       if (!currentUser) return;
-      const mine = appState.tasks.filter(tk => currentUser.canTask || tk.assigneeId === currentUser.id);
+      const mine = myScope(appState.tasks);
       const fresh = [];
       mine.forEach(tk => {
         const k = getTaskTimingState(tk).kind;
@@ -1961,21 +1897,6 @@ tr:last-child td{border-bottom:0}
       playAlertBell(bad);
       triggerVibration(bad);
       sendBrowserNotification(`NATCOM: ${t(bad ? `status_overdue` : `status_due_soon`)}`, fresh.slice(0, 3).map(tk => tk.title).join(`, `));
-    }
-
-    // =========================================================================
-    // CHUYẾN XE
-    // =========================================================================
-    const activeTrips = () => appState.tasks.filter(tk => tk.truck && !isDone(tk) && !isReview(tk));
-    function renderMapFleetSidebar() {
-      const trips = activeTrips(), box = $id(`map-selected-detail`);
-      if (!trips.some(x => x.id === selectedMapTaskId)) selectedMapTaskId = trips[0] ? trips[0].id : null;
-      const s = trips.find(x => x.id === selectedMapTaskId), p = s && findStaffById(s.assigneeId);
-      box.innerHTML = s ? `<div class="pad" style="border-bottom:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><strong class="grow" style="font-size:18px">${escapeHtml(s.truck)}</strong>${statusTag(s)}</div>
-        <p>${escapeHtml(s.title)}</p><p class="muted sm">${escapeHtml(getHubLabel(findHubById(s.hubId)))}<br>${escapeHtml(p ? p.fullname : `-`)}, ${formatDateTimeShort(s.deadline)} (${escapeHtml(formatCountdownText(s))})</p>
-        ${canModifyTaskProgress(s) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-main btn-sm" onclick="updateTaskProgress('${escapeHtml(s.id)}',100)">${escapeHtml(t(currentUser.canTask ? `btn_mark_done` : `act_submit`))}</button><button type="button" class="btn btn-line btn-sm" onclick="toggleTaskReturning('${escapeHtml(s.id)}')">${escapeHtml(t(s.returning ? `btn_unmark_return` : `btn_mark_return`))}</button></div>` : ``}</div>`
-        : `<div class="empty"><strong>${escapeHtml(t(`map_none`))}</strong>${escapeHtml(t(`map_none_d`))}</div>`;
-      $id(`map-fleet-list`).innerHTML = trips.length < 2 ? `` : trips.map(tk => `<button type="button" class="trip ${tk.id === selectedMapTaskId ? `on` : ``}" onclick="selectMapTask('${escapeHtml(tk.id)}')"><span class="grow"><strong>${escapeHtml(tk.truck)}</strong><span class="muted sm">${escapeHtml(getHubLabel(findHubById(tk.hubId)))}</span></span><span class="num sm ${isLate(tk) ? `late` : `muted`}">${Number(tk.progress) || 0}%</span></button>`).join(``);
     }
 
     // =========================================================================
@@ -2187,7 +2108,7 @@ tr:last-child td{border-bottom:0}
     function renderReport() {
       $id(`report-week`).innerHTML = `<div class="seg">${[`week`, `month`].map(m => `<button type="button" class="${repMode === m ? `on` : ``}" aria-pressed="${repMode === m}" onclick="repMode='${m}';renderReport()">${escapeHtml(t(`per_${m}`))}</button>`).join(``)}</div>
         <button type="button" class="icon-btn" onclick="moveRep(-1)" aria-label="${escapeHtml(t(`p_prev`))}">${ico(`chevron-left`)}</button><strong>${escapeHtml(repLabel())}</strong><button type="button" class="icon-btn" onclick="moveRep(1)" aria-label="${escapeHtml(t(`p_next`))}">${ico(`chevron-right`)}</button>
-        <span class="grow"></span><button type="button" class="btn btn-line" onclick="exportTasksCsv()">${ico(`download`)}CSV</button><button type="button" class="btn btn-line" onclick="printReport()">${ico(`printer`)}${escapeHtml(t(`print`))}</button><button type="button" class="btn btn-wa ${currentUser.canTask ? `` : `hidden`}" onclick="waState=Object.assign(newWaState(),{to:'group',kind:'report'});switchTab('wa')">${ico(`send`)}${escapeHtml(t(`rep_send`))}</button>`;
+        <span class="grow"></span><button type="button" class="btn btn-line" onclick="exportTasksCsv()">${ico(`download`)}CSV</button><button type="button" class="btn btn-line" onclick="printReport()">${ico(`printer`)}${escapeHtml(t(`print`))}</button><button type="button" class="btn btn-wa ${isAdminUser() ? `` : `hidden`}" onclick="waState=Object.assign(newWaState(),{to:'group',kind:'report'});switchTab('wa')">${ico(`send`)}${escapeHtml(t(`rep_send`))}</button>`;
       $id(`report-facts`).innerHTML = factsHtml(computeKpis(repTasks()), computeKpis(repTasks(1)), repMode === `week` ? `vs_prev_w` : `vs_prev_m`);
       const rows = staffStats(repTasks()), max = Math.max(1, ...rows.map(r => r.all));
       $id(`kpi-staff-tbody`).innerHTML = rows.map(r => { const ev = evalOf(r); return `<tr><td><strong>${escapeHtml(r.s.fullname)}</strong><div class="muted sm">${escapeHtml(getRoleLabel(r.s.role))}</div></td><td style="min-width:180px">${stackHtml(r, max)}</td><td class="r num">${r.all}</td><td class="r num">${r.done}</td><td class="r num ${r.late ? `late` : ``}">${r.late}</td><td class="r num">${r.rate === null ? `-` : `${r.rate}%`}</td><td><span class="tag ${ev[0]}">${escapeHtml(t(ev[1]))}</span></td></tr>`; }).join(``);
@@ -2218,7 +2139,7 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     function renderStaffTable() {
       $id(`staff-table-tbody`).innerHTML = appState.staff.map(s => {
-        const perms = [s.canTask && t(`perm_task_short`), s.canTruck && t(`perm_truck_short`)].filter(Boolean).join(`, `), id = escapeHtml(s.id);
+        const perms = s.role === `admin` ? t(`perm_all`) : s.canTask ? t(`perm_task_short`) : t(`perm_base`), id = escapeHtml(s.id);
         return `<tr><td><strong>${escapeHtml(s.fullname)}</strong></td><td>${escapeHtml(getRoleLabel(s.role))}</td><td>${escapeHtml(s.username)}</td><td class="num">${waPhone(s.phone) ? `+${waPhone(s.phone)}` : `<button type="button" class="btn btn-text btn-sm" onclick="openStaffForm('${id}')">${escapeHtml(t(`wa_addphone`))}</button>`}</td><td>${escapeHtml(s.zone || `-`)}</td><td>${escapeHtml(perms || `-`)}</td><td><div class="acts"><button type="button" class="btn btn-text btn-sm" onclick="openStaffForm('${id}')">${escapeHtml(t(`btn_edit`))}</button>${s.id === `st_admin` ? `` : `<button type="button" class="btn btn-del btn-sm" onclick="deleteStaffWithConfirm('${id}',this)">${escapeHtml(t(`btn_delete`))}</button>`}</div></td></tr>`;
       }).join(``);
     }
@@ -2227,7 +2148,7 @@ tr:last-child td{border-bottom:0}
       const s = id && findStaffById(id), root = Boolean(s && s.id === `st_admin`);
       $id(`staff-form`).reset();
       $id(`staff-edit-id`).value = s ? s.id : ``;
-      if (s) { $id(`staff-fullname`).value = s.fullname; $id(`staff-role`).value = s.role; $id(`staff-zone`).value = s.zone || ``; $id(`staff-username`).value = s.username; $id(`staff-phone`).value = s.phone || ``; }
+      if (s) { $id(`staff-fullname`).value = s.fullname; $id(`staff-role`).value = s.role; $id(`staff-zone`).value = s.zone || ``; $id(`staff-username`).value = s.username; $id(`staff-phone`).value = s.phone || ``; $id(`staff-code`).value = s.code || ``; $id(`staff-title`).value = s.title || ``; }
       $id(`staff-role`).disabled = $id(`staff-username`).disabled = root;
       $id(`staff-password`).required = !s;
       $id(`staff-password-note`).textContent = t(s ? `pw_keep` : `pw_new`);
@@ -2240,7 +2161,7 @@ tr:last-child td{border-bottom:0}
       const role = $id(`staff-role`).value, btn = $id(`btn-submit-staff`);
       const data = { id: $id(`staff-edit-id`).value || `st_${Date.now()}`, fullname: $id(`staff-fullname`).value.trim(), role, zone: $id(`staff-zone`).value.trim(), username: $id(`staff-username`).value.trim(),
         phone: waPhone($id(`staff-phone`).value) || $id(`staff-phone`).value.replace(/\D/g, ``), password: $id(`staff-password`).value,
-        canTask: role === `admin` || $id(`staff-can-task`).checked, canTruck: role === `admin` || $id(`staff-can-truck`).checked };
+        canTask: role === `admin` || $id(`staff-can-task`).checked, code: $id(`staff-code`).value.trim(), title: $id(`staff-title`).value.trim() };
       btn.disabled = true; btn.textContent = t(`saving`);
       try {
         await callApi({ action: `upsertStaff`, data });
@@ -2260,22 +2181,22 @@ tr:last-child td{border-bottom:0}
     // TỔNG QUAN, THÔNG BÁO, DUYỆT, CHI TIẾT
     // =========================================================================
     let detailId = null, detailReturn = false;
-    const myScope = list => currentUser.canTask ? list : list.filter(tk => tk.assigneeId === currentUser.id);
+    const myScope = list => currentUser.canTask ? list : list.filter(tk => tk.assigneeId === currentUser.id || tk.createdBy === currentUser.id);
     function urgentTasks() {
       const w = tk => isLate(tk) ? 0 : isReview(tk) ? 1 : 2;
-      return myScope(appState.tasks).filter(tk => isLate(tk) || (isReview(tk) && currentUser.canTask) || (!isDone(tk) && !isReview(tk) && sameDay(new Date(tk.deadline), new Date()))).sort((a, b) => w(a) - w(b) || new Date(a.deadline) - new Date(b.deadline));
+      return myScope(appState.tasks).filter(tk => isLate(tk) || (isReview(tk) && canApprove(tk)) || (!isDone(tk) && !isReview(tk) && sameDay(new Date(tk.deadline), new Date()))).sort((a, b) => w(a) - w(b) || new Date(a.deadline) - new Date(b.deadline));
     }
     function lineHtml(tk) {
       const p = findStaffById(tk.assigneeId);
       return `<button type="button" class="line" onclick="toggleBell(false);openDetail('${escapeHtml(tk.id)}')"><span><strong>${escapeHtml(tk.title)}</strong><span class="muted sm">${escapeHtml([p && p.fullname, tk.truck, getHubLabel(findHubById(tk.hubId))].filter(Boolean).join(`, `))}</span></span><span class="rt">${statusTag(tk)}<br><span class="sm num ${isLate(tk) ? `late` : `muted`}">${escapeHtml(isReview(tk) ? t(`sent_at`, { t: formatDateTimeShort(tk.submittedAt || tk.updatedAt) }) : formatCountdownText(tk))}</span></span></button>`;
     }
     function renderOverview() {
-      const list = weekTasks(0), urgent = urgentTasks(), rows = staffStats(list).filter(r => r.all), max = Math.max(1, ...rows.map(r => r.all)), trips = activeTrips();
+      const list = weekTasks(0), urgent = urgentTasks(), rows = staffStats(list).filter(r => r.all), max = Math.max(1, ...rows.map(r => r.all)), moving = trips.filter(tripOut);
       $id(`ov-facts`).innerHTML = factsHtml(computeKpis(list), computeKpis(weekTasks(-1)), `vs_prev_w`);
       const none = (a, b) => `<div class="empty"><strong>${escapeHtml(t(a))}</strong>${b ? escapeHtml(t(b)) : ``}</div>`;
       $id(`ov-now`).innerHTML = urgent.length ? urgent.slice(0, 10).map(lineHtml).join(``) : none(`ov_ok`, `ov_ok_d`);
       $id(`ov-load`).innerHTML = rows.length ? rows.map(r => `<div class="load"><span>${escapeHtml(r.s.fullname)}</span>${stackHtml(r, max)}<span class="num">${r.done}/${r.all}</span></div>`).join(``) : none(`empty_week`);
-      $id(`ov-trips`).innerHTML = trips.length ? trips.slice(0, 5).map(tk => `<button type="button" class="line" onclick="selectedMapTaskId='${escapeHtml(tk.id)}';switchTab('map')"><span><strong>${escapeHtml(tk.truck)}</strong><span class="muted sm">${escapeHtml(getHubLabel(findHubById(tk.hubId)))}</span></span><span class="rt">${statusTag(tk)}</span></button>`).join(``) : none(`map_none`);
+      $id(`ov-trips`).innerHTML = moving.length ? moving.sort((a, b) => tripDue(a) - tripDue(b)).slice(0, 6).map(x => `<button type="button" class="line" onclick="tripSel='${escapeHtml(x.id)}';switchTab('map')"><span><strong>${escapeHtml(x.plate || t(`tr_noplate`))}, ${escapeHtml(tripPlace(x.to))}</strong><span class="muted sm">${escapeHtml([t(`tr_${x.status}`), x.place].filter(Boolean).join(`, `))}</span></span><span class="rt">${limitTag(x)}</span></button>`).join(``) : none(`map_none`);
     }
     function renderBell() {
       const list = urgentTasks(), n = $id(`bell-n`);
@@ -2326,23 +2247,23 @@ tr:last-child td{border-bottom:0}
       if (!tk) { detailId = null; $id(`detail-drawer`).classList.add(`hidden`); return; }
       const draft = body.querySelector(`#talk`), text = draft ? draft.value : ``, focus = draft && document.activeElement === draft;
       if (document.activeElement && document.activeElement.type === `range` && body.contains(document.activeElement) && document.activeElement.dataset.drag) return;
-      const p = findStaffById(tk.assigneeId), id = escapeHtml(tk.id), mgr = currentUser.canTask, can = canModifyTaskProgress(tk) && !isDone(tk) && !isReview(tk);
+      const p = findStaffById(tk.assigneeId), id = escapeHtml(tk.id), mgr = canManage(tk), appr = canApprove(tk), can = canModifyTaskProgress(tk) && !isDone(tk) && !isReview(tk);
       const row = (k, v) => v ? `<dt>${escapeHtml(t(k))}</dt><dd>${v}</dd>` : ``;
       const hist = (appState.history || []).filter(x => x.taskId === tk.id).sort((a, b) => a.at < b.at ? 1 : -1);
       body.innerHTML = `<h3 id="detail-title" style="font-size:19px;line-height:1.35;margin:0 0 10px">${escapeHtml(tk.title)}</h3><div style="display:flex;gap:8px">${statusTag(tk)}${tk.priority === `high` ? `<span class="tag err">${escapeHtml(t(`urgent`))}</span>` : ``}</div>
-        <dl class="dl">${row(`field_assignee`, escapeHtml(p ? p.fullname : `-`))}${row(`field_deadline`, `${formatDateTimeShort(tk.deadline)}${isDone(tk) || isReview(tk) ? `` : ` <span class="${isLate(tk) ? `late` : `muted`}">(${escapeHtml(formatCountdownText(tk))})</span>`}`)}${row(`field_hub`, escapeHtml(getHubLabel(findHubById(tk.hubId))))}${row(`col_truck`, escapeHtml(tk.truck))}${row(`field_notes`, escapeHtml(tk.notes))}${row(`by_ok`, isDone(tk) ? escapeHtml(tk.approvedBy || ``) : ``)}</dl>
+        <dl class="dl">${row(`field_assignee`, escapeHtml(p ? p.fullname : `-`))}${row(`field_deadline`, `${formatDateTimeShort(tk.deadline)}${isDone(tk) || isReview(tk) ? `` : ` <span class="${isLate(tk) ? `late` : `muted`}">(${escapeHtml(formatCountdownText(tk))})</span>`}`)}${row(`field_hub`, escapeHtml(getHubLabel(findHubById(tk.hubId))))}${row(`col_truck`, escapeHtml(tk.truck))}${row(`field_notes`, escapeHtml(tk.notes))}${row(`by_new`, escapeHtml((findStaffById(tk.createdBy) || {}).fullname || ``))}${row(`by_ok`, isDone(tk) ? escapeHtml(tk.approvedBy || ``) : ``)}</dl>
         <div class="sec"><h3>${escapeHtml(t(`col_progress`))}</h3>${can ? `<div class="prog"><input type="range" min="0" max="95" step="5" value="${Math.min(95, Number(tk.progress) || 0)}" aria-label="${escapeHtml(t(`col_progress`))}" oninput="this.dataset.drag=1;this.nextElementSibling.textContent=this.value+'%'" onchange="delete this.dataset.drag;updateTaskProgress('${id}',this.value)"><output>${Number(tk.progress) || 0}%</output></div>` : progressHtml(tk)}</div>
-        ${isReview(tk) && mgr && detailReturn ? `<div class="sec">${whyHtml(id)}</div>` : ``}
+        ${isReview(tk) && appr && detailReturn ? `<div class="sec">${whyHtml(id)}</div>` : ``}
         <div class="sec"><h3>${escapeHtml(t(`talk`))}</h3><form style="display:flex;gap:8px;margin-bottom:18px" onsubmit="sendComment(event)"><input class="inp" id="talk" maxlength="1000" placeholder="${escapeHtml(t(`talk_ph`))}" aria-label="${escapeHtml(t(`talk_ph`))}"><button class="btn btn-line">${escapeHtml(t(`talk_send`))}</button></form>
         ${hist.length ? `<ol class="hist">${hist.map(x => `<li class="${escapeHtml(x.kind)}"><strong>${escapeHtml(x.by)}</strong> ${historyText(x)}<div class="muted sm num">${formatDateTimeShort(x.at)}</div></li>`).join(``)}</ol>` : `<p class="muted sm">${escapeHtml(t(`hist_none`))}</p>`}</div>`;
       $id(`talk`).value = text;
       if (focus) $id(`talk`).focus();
       const b = (cls, act, label) => `<button type="button" class="btn ${cls}" onclick="${act}">${label}</button>`;
       $id(`detail-foot`).style.flexWrap = `wrap`;
-      $id(`detail-foot`).innerHTML = (isReview(tk) && mgr ? b(`btn-main`, `reviewTask('${id}',true,'',this)`, escapeHtml(t(`act_approve`))) + b(`btn-line`, `detailReturn=!detailReturn;renderDetail()`, escapeHtml(t(`act_return`))) : ``)
-        + (can ? b(`btn-main`, `updateTaskProgress('${id}',100)`, escapeHtml(t(mgr ? `btn_mark_done` : `act_submit`))) + (tk.truck ? b(`btn-line`, `toggleTaskReturning('${id}')`, escapeHtml(t(tk.returning ? `btn_unmark_return` : `btn_mark_return`))) : ``) : ``)
-        + (mgr && isDone(tk) ? b(`btn-line`, `updateTaskProgress('${id}',90)`, escapeHtml(t(`act_reopen`))) : ``)
-        + (mgr ? (isDone(tk) || isReview(tk) ? `` : b(`btn-line`, `messageTask('${id}')`, `${ico(`message-circle`)}WhatsApp`)) + `<span class="grow"></span>` + b(`btn-text`, `closeDrawers();editTask('${id}')`, escapeHtml(t(`btn_edit`))) + b(`btn-del`, `deleteTaskWithConfirm('${id}',this)`, escapeHtml(t(`btn_delete`))) : ``);
+      $id(`detail-foot`).innerHTML = (isReview(tk) && appr ? b(`btn-main`, `reviewTask('${id}',true,'',this)`, escapeHtml(t(`act_approve`))) + b(`btn-line`, `detailReturn=!detailReturn;renderDetail()`, escapeHtml(t(`act_return`))) : ``)
+        + (can ? b(`btn-main`, `updateTaskProgress('${id}',100)`, escapeHtml(t(appr ? `btn_mark_done` : `act_submit`))) + (tk.truck ? b(`btn-line`, `toggleTaskReturning('${id}')`, escapeHtml(t(tk.returning ? `btn_unmark_return` : `btn_mark_return`))) : ``) : ``)
+        + (appr && isDone(tk) ? b(`btn-line`, `updateTaskProgress('${id}',90)`, escapeHtml(t(`act_reopen`))) : ``)
+        + (mgr && !(isDone(tk) && !currentUser.canTask) ? (!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : b(`btn-line`, `messageTask('${id}')`, `${ico(`message-circle`)}WhatsApp`)) + `<span class="grow"></span>` + b(`btn-text`, `closeDrawers();editTask('${id}')`, escapeHtml(t(`btn_edit`))) + b(`btn-del`, `deleteTaskWithConfirm('${id}',this)`, escapeHtml(t(`btn_delete`))) : ``);
       $id(`detail-foot`).classList.toggle(`hidden`, !$id(`detail-foot`).innerHTML);
     }
     async function sendComment(e) {
@@ -2351,6 +2272,385 @@ tr:last-child td{border-bottom:0}
       if (!text) return box.focus();
       box.value = ``;
       if (!await runTaskAction({ action: `comment`, data: { id, text } }, null)) { if ($id(`talk`) && detailId === id) $id(`talk`).value = text; }
+    }
+
+    // =========================================================================
+    // CHUYẾN XE: lấy từ Google Sheet CONTROL TRANSPORT, chỉ admin
+    // =========================================================================
+    const TRIP_ST = [`wait`, `depart`, `moving`, `arrived`, `unload`, `return`, `back`];
+    const TRIP_MAX_DAYS = 4;   // từ lúc rời Dumez đến khi về kho; còn 1 ngày thì chuyển vàng
+    const PLACES = [[`Dumez`,18.5392,-72.335],[`Port-au-Prince`,18.5425,-72.3386],[`Natcom Turgeau`,18.532,-72.326],[`Pétion-Ville`,18.5125,-72.2853],[`Delmas`,18.547,-72.303],[`Tabarre`,18.583,-72.268],[`Croix-des-Bouquets`,18.576,-72.227],[`Croix-des-Missions`,18.6,-72.283],[`Bon Repos`,18.62,-72.27],[`Canaan`,18.65,-72.27],[`Cité Soleil`,18.584,-72.334],[`Carrefour`,18.534,-72.399],[`Martissant`,18.533,-72.367],[`Gressier`,18.543,-72.527],[`Léogâne`,18.511,-72.634],[`Petit-Goâve`,18.431,-72.867],[`Grand-Goâve`,18.428,-72.77],[`Miragoâne`,18.442,-73.088],[`Fonds-des-Nègres`,18.367,-73.233],[`Aquin`,18.28,-73.394],[`Saint-Louis-du-Sud`,18.262,-73.548],[`Cavaillon`,18.3,-73.65],[`Les Cayes`,18.1933,-73.746],[`Port-Salut`,18.083,-73.917],[`Jérémie`,18.65,-74.1167],[`Dame-Marie`,18.567,-74.417],[`Jacmel`,18.2343,-72.5354],[`Marigot`,18.233,-72.317],[`Belle-Anse`,18.238,-72.067],[`Thiotte`,18.247,-71.845],[`Kenscoff`,18.45,-72.287],[`Ganthier`,18.533,-72.067],[`Fonds-Parisien`,18.517,-71.983],[`Malpasse`,18.51,-71.868],[`Cabaret`,18.734,-72.418],[`Arcahaie`,18.768,-72.516],[`Montrouis`,18.95,-72.71],[`Saint-Marc`,19.1082,-72.6938],[`Verrettes`,19.052,-72.465],[`Pont-Sondé`,19.15,-72.617],[`L'Estère`,19.3,-72.617],[`Dessalines`,19.262,-72.517],[`Gonaïves`,19.4475,-72.6893],[`Ennery`,19.483,-72.483],[`Gros-Morne`,19.667,-72.683],[`Port-de-Paix`,19.9389,-72.8326],[`Saint-Louis-du-Nord`,19.933,-72.717],[`Jean-Rabel`,19.85,-73.2],[`Môle-Saint-Nicolas`,19.8,-73.383],[`Plaisance`,19.6,-72.467],[`Limbé`,19.704,-72.4],[`Cap-Haïtien`,19.7578,-72.2042],[`Milot`,19.61,-72.214],[`Grande-Rivière-du-Nord`,19.583,-72.167],[`Trou-du-Nord`,19.616,-72.022],[`Fort-Liberté`,19.6627,-71.838],[`Ouanaminthe`,19.549,-71.726],[`Saint-Raphaël`,19.439,-72.2],[`Pignon`,19.333,-72.117],[`Hinche`,19.1448,-72.0086],[`Mirebalais`,18.834,-72.105],[`Lascahobas`,18.827,-71.937],[`Belladère`,18.857,-71.78],[`Saut-d'Eau`,18.817,-72.2],[`Morne à Cabri`,18.7,-72.15]];
+    const fold = x => String(x || ``).normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``).toLowerCase().replace(/[^a-z0-9]+/g, ` `).trim();
+    const placeXY = name => { const f = fold(name); return f && (PLACES.find(p => fold(p[0]) === f) || PLACES.find(p => f.startsWith(fold(p[0]) + ` `) || f.endsWith(` ` + fold(p[0])))); };
+    // "NOR_Cap-Haïtien_Sea" thành "Cap-Haïtien"
+    function tripPlace(x) { const v = String(x || ``).replace(/^(ART|CEN|NOR|NOT|SUD|OUE\d?|Natcom)_/, ``).replace(/_Sea$/i, ``).replace(/^Natcom$/, `Natcom Turgeau`).replace(/^Natcom-/, `Natcom `).replace(/^Thiote$/, `Thiotte`), p = placeXY(v); return p ? p[0] : v; }
+    let trips = [], tripUrl = ``, tripSel = null, tripFilter = `all`, tripErr = ``, tripsLoaded = false;
+    const tripOut = x => x.status !== `wait` && x.status !== `back`;
+    const tripStart = x => new Date(x.departedAt || `${x.date}T08:00`);
+    const tripDue = x => { const d = tripStart(x); d.setDate(d.getDate() + TRIP_MAX_DAYS); return d; };
+    // Xanh: trong hạn. Vàng: còn không quá 1 ngày. Đỏ: quá hạn
+    const tripLimit = x => { if (!tripOut(x)) return ``; const h = (tripDue(x) - Date.now()) / 36e5; return h < 0 ? `late` : h <= 24 ? `soon` : `ok`; };
+    const TRIP_COLOR = { ok: `#15803d`, soon: `#d99a00`, late: `#c81e1e` };
+    function tripLimitText(x) {
+      if (!tripOut(x)) return ``;
+      const h = Math.abs(tripDue(x) - Date.now()) / 36e5, n = h >= 24 ? t(`tr_days`, { n: Math.floor(h / 24) }) : t(`tr_hours`, { n: Math.max(1, Math.round(h)) });
+      return t(tripLimit(x) === `late` ? `tr_over` : `tr_left`, { n });
+    }
+    const limitTag = x => { const l = tripLimit(x); return l ? `<span class="tag ${{ ok: `ok`, soon: `warn`, late: `err` }[l]}">${escapeHtml(tripLimitText(x))}</span>` : ``; };
+    const dmy = v => String(v || ``).slice(0, 10).split(`-`).reverse().join(`/`);
+
+    async function loadTrips(notify) {
+      if (!isAdminUser()) return;
+      try {
+        const j = await callApi({ action: `trips` });
+        const sel = tripSel;
+        trips = j.trips; tripUrl = j.url; tripErr = ``; tripSel = trips.some(x => x.id === sel) ? sel : null;
+        if (notify) showToast(t(`toast_sheets_synced`));
+      } catch (err) {
+        if (err.message === `AUTH`) return;
+        tripErr = err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message);
+      }
+      tripsLoaded = true;
+      const a = document.activeElement;
+      if (currentTab === `map` && !($id(`panel-map`).contains(a) && /INPUT|SELECT/.test(a.tagName))) renderTrips();
+      if (currentTab === `overview`) renderOverview();
+    }
+    const TRIP_GROUPS = { all: () => true, wait: x => x.status === `wait`, road: x => x.status === `depart` || x.status === `moving`, dest: x => x.status === `arrived` || x.status === `unload`, ret: x => x.status === `return`, late: x => tripLimit(x) === `late`, back: x => x.status === `back` };
+    function renderTrips() {
+      const e = escapeHtml;
+      $id(`tr-chips`).innerHTML = Object.keys(TRIP_GROUPS).map(k => `<button type="button" class="chip ${k === `late` ? `bad` : ``} ${tripFilter === k ? `on` : ``}" aria-pressed="${tripFilter === k}" onclick="tripFilter='${k}';renderTrips()">${e(t(`tr_g_${k}`))}<b class="num">${trips.filter(TRIP_GROUPS[k]).length}</b></button>`).join(``);
+      $id(`tr-sheet`).href = tripUrl || `#`;
+      const list = trips.filter(TRIP_GROUPS[tripFilter]), none = $id(`tr-none`);
+      $id(`tr-table`).classList.toggle(`hidden`, !list.length);
+      none.classList.toggle(`hidden`, Boolean(list.length));
+      none.innerHTML = tripErr ? `<strong>${e(t(`tr_err`))}</strong>${e(tripErr)}` : !tripsLoaded ? e(t(`tr_load`)) : trips.length ? `<strong>${e(t(`tr_none_f`))}</strong>` : `<strong>${e(t(`tr_none`))}</strong>${e(t(`tr_none_d`))}`;
+      $id(`tr-body`).innerHTML = list.map(x => `<tr class="${x.id === tripSel ? `sel` : ``}" data-id="${e(x.id)}">
+        <td class="num" data-l="${e(t(`tr_date`))}">${dmy(x.date).slice(0, 5)}</td>
+        <td data-l="${e(t(`tr_veh`))}"><button type="button" class="link" onclick="selectTrip('${e(x.id)}',true)">${x.plate ? `<span class="plate">${e(x.plate)}</span>` : e(t(`tr_noplate`))}</button><div class="muted sm">${e([x.type, x.partner].filter(Boolean).join(`, `))}</div></td>
+        <td data-l="${e(t(`tr_route`))}"><strong>${e(tripPlace(x.from))}<br>→ ${e(tripPlace(x.to))}</strong></td>
+        <td class="goods" data-l="${e(t(`tr_goods`))}"><div title="${e(x.goods)}">${e(x.goods || `-`)}</div></td>
+        <td data-l="${e(t(`col_status`))}"><select class="inp st-${x.status}" aria-label="${e(t(`col_status`))}" onchange="setTripStatus('${e(x.id)}',this.value)">${TRIP_ST.map(s => `<option value="${s}" ${s === x.status ? `selected` : ``}>${e(t(`tr_${s}`))}</option>`).join(``)}</select><div style="margin-top:5px">${limitTag(x)}</div></td>
+        <td data-l="${e(t(`tr_place`))}"><input class="inp" value="${e(x.place)}" data-old="${e(x.place)}" maxlength="100" autocomplete="off" role="combobox" aria-expanded="false" placeholder="${e(t(`tr_place_ph`))}" aria-label="${e(t(`tr_place`))}" oninput="openSug(this)" onfocus="openSug(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120)" onchange="setTimeout(()=>saveTripPlace('${e(x.id)}',this),130)">${x.updatedAt ? `<div class="muted sm num" style="margin-top:3px">${formatDateTimeShort(x.updatedAt)}</div>` : ``}</td></tr>`).join(``);
+      renderTripCard();
+      renderHaitiMap();
+    }
+
+    // Gõ vài chữ là sổ ra địa điểm, không cần gõ dấu
+    let sugAt = -1;
+    function openSug(inp) {
+      const q = fold(inp.value === inp.dataset.old && document.activeElement === inp ? `` : inp.value), box = $id(`sug`), x = trips.find(k => inp.closest(`tr`) && k.id === inp.closest(`tr`).dataset.id);
+      const first = x ? [tripPlace(x.from), tripPlace(x.to)] : [], all = [...new Set(first.concat(PLACES.map(p => p[0])))];
+      const hit = all.filter(p => !q || fold(p).includes(q)).sort((a, b) => q ? fold(b).startsWith(q) - fold(a).startsWith(q) : 0).slice(0, 40);
+      box._for = inp; sugAt = -1;
+      box.innerHTML = hit.map(p => `<button type="button" tabindex="-1" onmousedown="event.preventDefault();pickSug(this.textContent)">${escapeHtml(p)}</button>`).join(``);
+      const r = inp.getBoundingClientRect(), up = r.bottom + 230 > innerHeight && r.top > 240;
+      Object.assign(box.style, { left: `${r.left}px`, width: `${Math.max(200, r.width)}px`, top: up ? `` : `${r.bottom + 4}px`, bottom: up ? `${innerHeight - r.top + 4}px` : `` });
+      box.classList.toggle(`hidden`, !hit.length);
+      inp.setAttribute(`aria-expanded`, Boolean(hit.length));
+    }
+    function closeSug() { const b = $id(`sug`); if (b._for) b._for.setAttribute(`aria-expanded`, `false`); b.classList.add(`hidden`); }
+    function pickSug(v) { const inp = $id(`sug`)._for; inp.value = v; closeSug(); inp.blur(); }
+    function sugKey(ev) {
+      const bs = [...$id(`sug`).children], open = !$id(`sug`).classList.contains(`hidden`);
+      if (ev.key === `Escape`) { ev.stopPropagation(); return closeSug(); }
+      if (ev.key === `Enter`) { ev.preventDefault(); if (open && sugAt >= 0) return pickSug(bs[sugAt].textContent); closeSug(); return ev.target.blur(); }
+      if (!open || (ev.key !== `ArrowDown` && ev.key !== `ArrowUp`)) return;
+      ev.preventDefault();
+      sugAt = (sugAt + (ev.key === `ArrowDown` ? 1 : -1) + bs.length) % bs.length;
+      bs.forEach((b, i) => b.classList.toggle(`on`, i === sugAt));
+      bs[sugAt].scrollIntoView({ block: `nearest` });
+    }
+
+    async function saveTrip(x, change) {
+      const before = Object.assign({}, x);
+      Object.assign(x, change);
+      renderTrips();
+      try {
+        const due = tripOut(x) ? formatIsoLocalInput(tripDue(x)).replace(`T`, ` `) : ``;
+        const j = await callApi({ action: `saveTrip`, data: { id: x.id, status: x.status, place: x.place, plate: x.plate, driver: x.driver, phone: x.phone, departedAt: x.departedAt, dueText: due } });
+        x.updatedAt = j.trip.updatedAt; x.plate = j.trip.plate;
+        renderTrips();
+        return true;
+      } catch (err) {
+        Object.assign(x, before);
+        renderTrips();
+        if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); } else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`);
+        return false;
+      }
+    }
+    function setTripStatus(id, status) {
+      const x = trips.find(k => k.id === id), c = { status };
+      if (!x) return;
+      if (status === `wait`) c.departedAt = ``;
+      else if (!x.departedAt) c.departedAt = x.date < formatIsoLocalInput(new Date()).slice(0, 10) ? `${x.date}T08:00` : formatIsoLocalInput(new Date());
+      if (status === `arrived` || status === `unload`) c.place = tripPlace(x.to);
+      if (status === `back`) c.place = `Dumez`;
+      if (status === `wait` || (status === `depart` && !x.place)) c.place = tripPlace(x.from);
+      document.activeElement.blur();
+      saveTrip(x, c);
+    }
+    function saveTripPlace(id, inp) {
+      const x = trips.find(k => k.id === id), v = inp.value.trim(), p = placeXY(v), name = p && fold(p[0]) === fold(v) ? p[0] : v;
+      if (x && name !== x.place) saveTrip(x, { place: name });
+    }
+    function selectTrip(id, scroll) {
+      tripSel = id;
+      renderTripCard(); renderHaitiMap();
+      document.querySelectorAll(`#tr-body tr`).forEach(r => r.classList.toggle(`sel`, r.dataset.id === id));
+      if (scroll || innerWidth < 1100) $id(`tr-card`).scrollIntoView({ block: `nearest`, behavior: `smooth` });
+    }
+    function renderTripCard() {
+      const e = escapeHtml, x = trips.find(k => k.id === tripSel), box = $id(`tr-card`);
+      if (!x) { box.innerHTML = `<div class="empty">${e(t(`tr_pick`))}</div>`; return; }
+      const ph = waPhone(x.phone), row = (k, v) => v ? `<dt>${e(t(k))}</dt><dd>${v}</dd>` : ``;
+      const known = [...new Map(trips.filter(k => k.plate).map(k => [k.plate, k])).values()], names = [...new Set(trips.map(k => k.driver).filter(Boolean))];
+      box.innerHTML = `<div class="pad"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${x.plate ? `<span class="plate big">${e(x.plate)}</span>` : `<strong style="font-size:17px">${e(t(`tr_noplate`))}</strong>`}${limitTag(x)}</div>
+        <dl class="dl">${row(`tr_driver`, x.driver ? `<strong>${e(x.driver)}</strong>` : `<span class="muted">${e(t(`tr_nodriver`))}</span>`)}${row(`tr_phone`, ph ? `<a href="tel:+${ph}">+${ph}</a> <a class="btn btn-text btn-sm" style="color:var(--wa)" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>` : ``)}${row(`tr_route`, `${e(tripPlace(x.from))} → ${e(tripPlace(x.to))}`)}${row(`col_status`, e(t(`tr_${x.status}`)))}${row(`tr_place`, e(x.place))}${row(`tr_dep`, tripOut(x) || x.departedAt ? formatDateTimeShort(tripStart(x)) : ``)}${row(`tr_due`, tripOut(x) ? formatDateTimeShort(tripDue(x)) : ``)}${row(`tr_partner`, e(x.partner))}${row(`tr_goods`, e(x.goods))}${row(`tr_plan`, e(x.plan))}</dl>
+        <form class="sec grid2" onsubmit="saveTripCard(event,'${e(x.id)}')"><label class="field"><span>${e(t(`tr_plate`))}</span><input class="inp" name="plate" list="dl-plate" maxlength="20" value="${e(x.plate)}" onchange="fillDriver(this)"></label><label class="field"><span>${e(t(`tr_driver`))}</span><input class="inp" name="driver" list="dl-driver" maxlength="80" value="${e(x.driver)}"></label>
+        <label class="field"><span>${e(t(`tr_phone`))}</span><input class="inp" name="phone" type="tel" maxlength="20" value="${e(x.phone)}"></label><label class="field"><span>${e(t(`tr_dep`))}</span><input class="inp" name="departedAt" type="datetime-local" value="${e(x.departedAt)}"></label>
+        <button class="btn btn-main wide">${e(t(`tr_save`))}</button></form>
+        <datalist id="dl-plate">${known.map(k => `<option value="${e(k.plate)}">${e(k.driver)}</option>`).join(``)}</datalist><datalist id="dl-driver">${names.map(n => `<option value="${e(n)}">`).join(``)}</datalist></div>`;
+    }
+    function fillDriver(inp) { const k = trips.find(x => x.plate && fold(x.plate) === fold(inp.value) && x.driver), f = inp.form; if (k && !f.driver.value) { f.driver.value = k.driver; f.phone.value = k.phone; } }
+    async function saveTripCard(ev, id) {
+      ev.preventDefault();
+      const f = ev.target, x = trips.find(k => k.id === id);
+      document.activeElement.blur();
+      if (await saveTrip(x, { plate: f.plate.value.trim().toUpperCase(), driver: f.driver.value.trim(), phone: waPhone(f.phone.value) || f.phone.value.replace(/\D/g, ``), departedAt: f.departedAt.value })) showToast(t(`tr_saved`));
+    }
+    // Vị trí trên bản đồ: theo nơi đã nhập; chưa nhập thì ước theo trạng thái
+    function tripXY(x) {
+      const a = placeXY(tripPlace(x.from)) || PLACES[0], b = placeXY(tripPlace(x.to)) || PLACES[0], at = placeXY(x.place);
+      if (x.status === `arrived` || x.status === `unload`) return at || b;
+      if (at && !(fold(at[0]) === fold(a[0]) && x.status !== `depart`)) return at;
+      const k = x.status === `depart` ? .15 : .5;
+      return [``, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    }
+    function drawTrips(layer, projection) {
+      const used = [], out = trips.filter(tripOut).sort((a, b) => (a.id === tripSel) - (b.id === tripSel));
+      out.forEach(x => {
+        const col = TRIP_COLOR[tripLimit(x)], xy = tripXY(x), p0 = projection([xy[2], xy[1]]), a = placeXY(tripPlace(x.from)) || PLACES[0], b = placeXY(tripPlace(x.to)) || PLACES[0], pa = projection([a[2], a[1]]), pb = projection([b[2], b[1]]);
+        let p = p0;   // xe trùng chỗ thì xếp vòng ra quanh điểm đó
+        for (let i = 0; i < 40 && used.some(u => Math.abs(u[0] - p[0]) < 66 && Math.abs(u[1] - p[1]) < 46); i++) { const r = 48 + 26 * Math.floor(i / 8), g = i * Math.PI / 4; p = [p0[0] + r * 1.4 * Math.cos(g), p0[1] + r * Math.sin(g)]; }
+        used.push(p);
+        layer.append(`path`).attr(`d`, `M${pa}L${pb}`).attr(`stroke`, col).attr(`stroke-width`, 2).attr(`stroke-opacity`, .45).attr(`fill`, `none`);
+        if (p !== p0) layer.append(`path`).attr(`d`, `M${p0}L${p}`).attr(`stroke`, `#78716c`).attr(`stroke-width`, 1).attr(`fill`, `none`);
+        const name = `${x.plate || t(`tr_noplate`)}, ${x.driver || t(`tr_nodriver`)}, ${tripPlace(x.to)}, ${t(`tr_${x.status}`)}, ${tripLimitText(x)}`;
+        const g = layer.append(`g`).attr(`class`, `mk`).attr(`transform`, `translate(${p})`).attr(`tabindex`, 0).attr(`role`, `button`).attr(`aria-label`, name).style(`cursor`, `pointer`)
+          .on(`click`, () => selectTrip(x.id)).on(`keydown`, ev => { if (ev.key === `Enter` || ev.key === ` `) { ev.preventDefault(); selectTrip(x.id); } });
+        g.append(`title`).text(name);
+        if (x.id === tripSel) g.append(`rect`).attr(`x`, -29).attr(`y`, -31).attr(`width`, 58).attr(`height`, 50).attr(`rx`, 8).attr(`fill`, `#fff`).attr(`fill-opacity`, .75).attr(`stroke`, `#1c1917`).attr(`stroke-width`, 2);
+        // thân xe quay đầu về bên trái khi đang quay về
+        const v = g.append(`g`).attr(`transform`, x.status === `return` ? `scale(-1,1)` : null);
+        v.append(`rect`).attr(`x`, -20).attr(`y`, -10).attr(`width`, 26).attr(`height`, 18).attr(`rx`, 2).attr(`fill`, col).attr(`stroke`, `#fff`).attr(`stroke-width`, 1.5);
+        v.append(`path`).attr(`d`, `M7 -5h7l6 6v7H7z`).attr(`fill`, col).attr(`stroke`, `#fff`).attr(`stroke-width`, 1.5);
+        v.append(`path`).attr(`d`, `M10 -2h3.2l3 3H10z`).attr(`fill`, `#fff`);
+        [-12, 12].forEach(cx => v.append(`circle`).attr(`cx`, cx).attr(`cy`, 9).attr(`r`, 4).attr(`fill`, `#1c1917`).attr(`stroke`, `#fff`).attr(`stroke-width`, 1.5));
+        // biển số trên nóc xe
+        const plate = x.plate || `?`, w = Math.max(24, plate.length * 6.4 + 8);
+        g.append(`rect`).attr(`x`, -w / 2).attr(`y`, -26).attr(`width`, w).attr(`height`, 14).attr(`rx`, 2).attr(`fill`, `#fff`).attr(`stroke`, `#1c1917`).attr(`stroke-width`, 1.2);
+        g.append(`text`).attr(`y`, -15.5).attr(`text-anchor`, `middle`).attr(`font-size`, `10px`).attr(`font-weight`, 700).attr(`fill`, `#1c1917`).text(plate);
+        if (x.status === `return`) {
+          const u = g.append(`g`).attr(`transform`, `translate(0,-38)`);
+          u.append(`circle`).attr(`r`, 10).attr(`fill`, col).attr(`stroke`, `#fff`).attr(`stroke-width`, 1.5);
+          u.append(`path`).attr(`d`, `M4 5V0a3.6 3.6 0 0 0-7.2 0v3.5M-6 1l2.8 3L-.4 1`).attr(`fill`, `none`).attr(`stroke`, `#fff`).attr(`stroke-width`, 1.8).attr(`stroke-linecap`, `round`).attr(`stroke-linejoin`, `round`);
+        }
+      });
+    }
+
+    // =========================================================================
+    // TRÌNH KÝ: Phiếu giao nhiệm vụ và Phụ lục 01, chỉ admin
+    // =========================================================================
+// Dựng Phiếu giao nhiệm vụ + Phụ lục 01 theo form Phòng QLTS, 3 ngôn ngữ (d.lang = vi | en | ht). Dùng lại được trên web.
+const PHIEU_CHU = {
+  vi: { co: 'CÔNG TY NATCOM', pb: 'PHÒNG QUẢN LÝ TÀI SẢN', so: 'Số: ', qg: 'CỘNG HOÀ HAITI', tn: 'Tự do – Bình đẳng – Bác ái', td: 'PHIẾU GIAO NHIỆM VỤ', vv: 'V/v: ',
+    h1: 'I. Người nhận nhiệm vụ', c1: ['Mã NV', 'Họ và tên', 'Điện thoại', 'Chức danh', 'Đơn vị', 'Vai trò'], h2: 'II. Nhiệm vụ và thời hạn', c2: ['STT', 'Nhiệm vụ', 'Phụ trách', 'Địa điểm, xe', 'Thời hạn'], h3: 'III. Yêu cầu',
+    ky: 'TRƯỞNG PHÒNG QLTS', kt: '(Ký, ghi rõ họ tên)', pl: 'PHỤ LỤC 01', bc: 'BÁO CÁO KẾT QUẢ THỰC HIỆN NHIỆM VỤ', b1: '1. Kết quả từng nhiệm vụ', d1: ['STT', 'Nhiệm vụ', 'Phụ trách', 'Thời hạn', 'Hoàn thành', 'Kết quả', 'Việc chưa xong, lý do'],
+    b2: '2. Tổng hợp từng người', d2: ['Họ và tên', 'Được giao', 'Hoàn thành', 'Đúng hạn', 'Quá hạn', 'Đánh giá'], nb: 'NGƯỜI BÁO CÁO' },
+  en: { co: 'NATCOM S.A.', pb: 'ASSET DEPARTMENT', so: 'No.: ', qg: 'REPUBLIC OF HAITI', tn: 'Liberty – Equality – Fraternity', td: 'TASK ASSIGNMENT FORM', vv: 'Re: ',
+    h1: 'I. Assigned employees', c1: ['Staff code', 'Full name', 'Phone', 'Position', 'Unit', 'Role'], h2: 'II. Tasks and deadlines', c2: ['No.', 'Task', 'Responsible', 'Location, truck', 'Deadline'], h3: 'III. Requirements',
+    ky: 'HEAD OF ASSET DEPARTMENT', kt: '(Signature and full name)', pl: 'APPENDIX 01', bc: 'TASK RESULTS REPORT', b1: '1. Results by task', d1: ['No.', 'Task', 'Responsible', 'Deadline', 'Completed', 'Result', 'Unfinished work, reason'],
+    b2: '2. Summary by person', d2: ['Full name', 'Assigned', 'Completed', 'On time', 'Overdue', 'Evaluation'], nb: 'REPORTED BY' },
+  ht: { co: 'NATCOM S.A.', pb: 'DEPATMAN JESYON BYEN', so: 'Nº: ', qg: 'REPIBLIK AYITI', tn: 'Libète – Egalite – Fratènite', td: 'FICH BAY TRAVAY', vv: 'Sijè: ',
+    h1: 'I. Moun ki resevwa travay la', c1: ['Kòd anplwaye', 'Non konplè', 'Telefòn', 'Pòs', 'Inite', 'Wòl'], h2: 'II. Travay ak dat limit', c2: ['Nº', 'Travay', 'Responsab', 'Kote, kamyon', 'Dat limit'], h3: 'III. Egzijans',
+    ky: 'CHÈF DEPATMAN JESYON BYEN', kt: '(Siyati ak non konplè)', pl: 'ANÈKS 01', bc: 'RAPÒ SOU REZILTA TRAVAY LA', b1: '1. Rezilta pou chak travay', d1: ['Nº', 'Travay', 'Responsab', 'Dat limit', 'Fini', 'Rezilta', 'Sa ki poko fini, rezon'],
+    b2: '2. Rezime pou chak moun', d2: ['Non konplè', 'Resevwa', 'Fini', 'Alè', 'An reta', 'Evalyasyon'], nb: 'MOUN KI FÈ RAPÒ A' }
+};
+function phieu(docx, d) {
+  const L = PHIEU_CHU[d.lang] || PHIEU_CHU.vi;
+  const { Document, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, Footer, PageNumber, LevelFormat, HeadingLevel, ShadingType, VerticalAlign } = docx;
+  const W = 9355, none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, line = { style: BorderStyle.SINGLE, size: 4, color: '7F7F7F' };
+  const R = (t, o) => new TextRun(Object.assign({ text: t }, o));
+  const P = (c, o) => new Paragraph(Object.assign({ children: [].concat(c).map(x => typeof x === 'string' ? R(x) : x) }, o));
+  const C = AlignmentType.CENTER;
+  const cell = (t, w, o = {}) => new TableCell({ width: { size: w, type: WidthType.DXA }, margins: { top: 60, bottom: 60, left: 90, right: 90 }, verticalAlign: o.head ? VerticalAlign.CENTER : VerticalAlign.TOP,
+    shading: o.head ? { type: ShadingType.CLEAR, fill: 'F2F2F2', color: 'auto' } : undefined, borders: { top: line, bottom: line, left: line, right: line },
+    children: String(t).split('\n').map(x => P([R(x, { bold: o.head || o.bold, size: 22 })], { alignment: o.head || o.c ? C : AlignmentType.LEFT })) });
+  const table = (heads, ws, rows, cs = []) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, rows: [new TableRow({ tableHeader: true, cantSplit: true, children: heads.map((x, i) => cell(x, ws[i], { head: true })) })].concat(rows.map(r => new TableRow({ cantSplit: true, children: r.map((x, i) => cell(x, ws[i], { c: cs.includes(i) })) }))) });
+  const H = (t, o) => P([R(t)], Object.assign({ heading: HeadingLevel.HEADING_1 }, o));
+  const hc = (w, ps) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: { top: none, bottom: none, left: none, right: none }, children: ps });
+  const head = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4455, 4900], borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none }, rows: [new TableRow({ children: [
+    hc(4455, [P(L.co, { alignment: C }), P(R(L.pb, { bold: true }), { alignment: C }), P(L.so + (d.so || ''), { spacing: { before: 60 }, indent: { left: 300 } })]),
+    hc(4900, [P(R(L.qg, { bold: true }), { alignment: C }), P(R(L.tn, { bold: true }), { alignment: C }), P(R(d.ngay, { italics: true }), { alignment: C, spacing: { before: 60 } })])] })] });
+  const foot = { default: new Footer({ children: [P([new TextRun({ children: [PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES], size: 18 })], { alignment: AlignmentType.RIGHT })] }) };
+  const title = t => P(R(t, { bold: true, size: 30 }), { alignment: C, spacing: { before: 280, after: 60 } });
+  const page = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, right: 1134, bottom: 1134, left: 1417 } } };
+  return new Document({
+    creator: L.pb, title: L.td,
+    styles: { default: { document: { run: { font: 'Times New Roman', size: 24 }, paragraph: { spacing: { line: 264 } } }, heading1: { run: { font: 'Times New Roman', size: 24, bold: true, color: '000000' }, paragraph: { spacing: { before: 200, after: 90 }, keepNext: true } } } },
+    numbering: { config: [{ reference: 'yc', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 425, hanging: 425 } } } }] }] },
+    sections: [
+      { properties: page, footers: foot, children: [head, title(L.td), P(R(L.vv + d.vv, { bold: true }), { alignment: C, spacing: { after: 180 } }),
+        P(d.canCu, { alignment: AlignmentType.JUSTIFIED, spacing: { after: 60 } }),
+        H(L.h1), table(L.c1, [1150, 1905, 1250, 1600, 1900, 1550], d.nguoi, [0, 2]),
+        H(L.h2), table(L.c2, [650, 3605, 1700, 1800, 1600], d.viec, [0, 4]),
+        H(L.h3), ...d.yeuCau.map(x => P(x, { numbering: { reference: 'yc', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 50 } })),
+        P(d.hieuLuc, { spacing: { before: 120 }, alignment: AlignmentType.JUSTIFIED, keepNext: true }),
+        P(R(L.ky, { bold: true }), { alignment: C, indent: { left: 4900 }, spacing: { before: 240 }, keepNext: true }), P(R(L.kt, { italics: true }), { alignment: C, indent: { left: 4900 } })] },
+    ].concat(!d.ketQua ? [] : [{ properties: page, footers: foot, children: [P(R(L.pl, { bold: true }), { alignment: C }), P(R(L.bc, { bold: true, size: 28 }), { alignment: C, spacing: { before: 60 } }), P(R(d.kem, { italics: true }), { alignment: C, spacing: { after: 160 } }),
+        H(L.b1), table(L.d1, [600, 2355, 1400, 1150, 1250, 1100, 1500], d.ketQua, [0, 3, 4]),
+        H(L.b2), table(L.d2, [2655, 1200, 1300, 1200, 1200, 1800], d.tongHop, [1, 2, 3, 4]),
+        P(R(L.nb, { bold: true }), { alignment: C, indent: { left: 4900 }, spacing: { before: 300 }, keepNext: true }), P(R(L.kt, { italics: true }), { alignment: C, indent: { left: 4900 } })] }])
+  });
+}
+    const FORM_YC = {
+      vi: [`Làm đúng nhiệm vụ, thời gian và địa điểm được giao; không tự ý đổi việc hoặc rời vị trí khi chưa được Trưởng phòng QLTS đồng ý.`, `Cập nhật tiến độ trên phần mềm Giao việc tuần trước 16h00 hằng ngày; có chênh lệch hoặc vướng mắc phải báo ngay.`, `Khi làm xong phải báo hoàn thành trên phần mềm để người giao việc duyệt; việc chỉ được tính hoàn thành sau khi duyệt.`, `Bảo quản tài sản, hồ sơ; không chia sẻ hình ảnh, số liệu ra bên ngoài.`],
+      en: [`Follow the assigned tasks, times and locations; do not change tasks or leave the post without approval from the Head of the Asset Department.`, `Update progress in the Weekly tasks app before 16:00 every day; report any discrepancy or difficulty immediately.`, `When finished, report completion in the app for approval; a task counts as completed only after it is approved.`, `Keep assets and documents safe; do not share images or data outside the company.`],
+      ht: [`Respekte travay, lè ak kote yo ba ou; pa chanje travay ni kite pòs ou san Chèf Depatman Jesyon Byen pa dakò.`, `Mete pwogrè a ajou nan aplikasyon Travay chak semèn anvan 16:00 chak jou; si gen diferans oswa pwoblèm, rapòte l touswit.`, `Lè ou fini, rapòte sa nan aplikasyon an pou yo apwouve l; yon travay konte kòm fini sèlman apre yo apwouve l.`, `Pwoteje byen ak dokiman yo; pa pataje foto ni done deyò konpayi an.`]
+    };
+    let forms = [], fm = null, fmLang = `vi`, fmDirty = false, formsLoaded = false;
+    const LANGS = [`vi`, `en`, `ht`];
+    async function loadForms() {
+      if (!isAdminUser()) return;
+      try { forms = (await callApi({ action: `forms` })).forms; formsLoaded = true; } catch (err) { if (err.message !== `AUTH`) showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`); }
+      if (currentTab === `sign` && !fm) renderSign();
+    }
+    const isoDay = d => formatIsoLocalInput(d).slice(0, 10);
+    const formData = f => { try { return JSON.parse(f.data); } catch (_) { return { nguoi: [], viec: [], yc: FORM_YC, pl: true }; } };
+    function renderSign() {
+      const e = escapeHtml;
+      $id(`sg-list`).classList.toggle(`hidden`, Boolean(fm));
+      $id(`sg-edit`).classList.toggle(`hidden`, !fm);
+      if (fm) return renderFormEditor();
+      const rows = forms.slice().sort((a, b) => a.updatedAt < b.updatedAt ? 1 : -1), tag = { draft: ``, sent: `warn`, signed: `ok` };
+      $id(`sg-rows`).innerHTML = rows.length ? `<div class="scroll"><table><thead><tr>${[`sg_no`, `sg_period`, `sg_people`, `sg_tasks`, `col_status`, ``].map(k => `<th>${k ? e(t(k)) : ``}</th>`).join(``)}</tr></thead><tbody>${rows.map(f => { const d = formData(f), id = e(f.id); return `<tr><td><button type="button" class="link" onclick="openForm('${id}')">${e(f.no || t(`sg_nono`))}</button></td><td class="num" style="white-space:nowrap">${dmy(f.from)} - ${dmy(f.to)}</td><td>${e(d.nguoi.map(p => p.name).join(`, `))}</td><td class="num">${d.viec.length}</td><td><span class="tag ${tag[f.status]}">${e(t(`sg_${f.status}`))}</span></td><td><div class="acts"><button type="button" class="btn btn-text btn-sm" onclick="openForm('${id}')">${e(t(`sg_open`))}</button><button type="button" class="btn btn-del btn-sm" onclick="deleteForm('${id}',this)">${e(t(`btn_delete`))}</button></div></td></tr>`; }).join(``)}</tbody></table></div>`
+        : `<div class="empty">${formsLoaded ? `<strong>${e(t(`sg_none`))}</strong>${e(t(`sg_none_d`))}` : e(t(`tr_load`))}</div>`;
+    }
+    function newForm() {
+      const w = [5, 6, 0].includes(new Date().getDay()) ? 1 : 0, a = weekStart(w);
+      fm = { id: `ph_${Date.now()}`, no: ``, date: isoDay(new Date()), from: isoDay(a), to: isoDay(addDays(a, 6)), status: `draft`, who: `all`, nguoi: [], viec: [], yc: JSON.parse(JSON.stringify(FORM_YC)), pl: true };
+      pullTasks(); fmDirty = true;
+      renderSign();
+    }
+    function openForm(id) { const f = forms.find(x => x.id === id); if (!f) return; const d = formData(f); fm = Object.assign({ who: `all`, pl: true }, d, { id: f.id, no: f.no, date: f.date, from: f.from, to: f.to, status: f.status }); fmDirty = false; renderSign(); }
+    function closeForm(btn) { if (fmDirty && btn.dataset.armed !== `true`) { btn.dataset.armed = `true`; btn.textContent = t(`sg_leave`); return; } fm = null; fmDirty = false; renderSign(); }
+    // Lấy việc có hạn trong kỳ; giữ lại bản dịch đã sửa của việc cũ
+    function pullTasks() {
+      const old = new Map(fm.viec.map(v => [v.id, v]));
+      fm.viec = appState.tasks.filter(k => k.deadline.slice(0, 10) >= fm.from && k.deadline.slice(0, 10) <= fm.to && (fm.who === `all` || k.assigneeId === fm.who)).sort((a, b) => a.deadline < b.deadline ? -1 : 1)
+        .map(k => ({ id: k.id, who: k.assigneeId, hub: k.hubId, truck: k.truck || ``, deadline: k.deadline, t: old.has(k.id) && old.get(k.id).t.vi === k.title ? old.get(k.id).t : { vi: k.title, en: ``, ht: `` } }));
+      syncPeople();
+    }
+    function syncPeople() {
+      const old = new Map(fm.nguoi.map(p => [p.id, p])), ids = [...new Set(fm.viec.map(v => v.who))];
+      fm.nguoi = ids.map(id => { const s = findStaffById(id), o = old.get(id); return s ? { id, code: s.code || ``, name: s.fullname, phone: s.phone || ``, title: s.title || ``, zone: s.zone || ``, role: s.role, part: o ? o.part : s.role === `deputy` ? `lead` : `do` } : o; }).filter(Boolean);
+    }
+    function dropFormTask(i) { fm.viec.splice(i, 1); syncPeople(); fmDirty = true; renderFormEditor(); }
+    function setForm(k, v, pull) { fm[k] = v; fmDirty = true; if (pull) { pullTasks(); renderFormEditor(); } else renderPaper(); }
+    function renderFormEditor() {
+      const e = escapeHtml, L = fmLang, people = appState.staff.map(s => `<option value="${e(s.id)}" ${fm.who === s.id ? `selected` : ``}>${e(s.fullname)}</option>`).join(``);
+      const f = (k, lab, type, pull) => `<label class="field"><span>${e(t(lab))}</span><input class="inp" type="${type}" value="${e(fm[k])}" ${type === `text` ? `maxlength="60" placeholder="2026_000000/AP-ASS_DEPT" oninput` : `required onchange`}="if(this.value||this.type==='text')setForm('${k}',this.value,${Boolean(pull)})"></label>`;
+      $id(`sg-bar`).innerHTML = `<button type="button" class="btn btn-text" onclick="closeForm(this)">${ico(`chevron-left`)}${e(t(`sg_back`))}</button><div class="seg" role="group" aria-label="${e(t(`wa_msg_lang`))}">${[[`vi`, `Tiếng Việt`], [`en`, `English`], [`ht`, `Kreyòl`]].map(([l, n]) => `<button type="button" class="${l === L ? `on` : ``}" aria-pressed="${l === L}" onclick="fmLang='${l}';renderFormEditor()">${n}</button>`).join(``)}</div><span class="grow"></span>
+        <button type="button" class="btn btn-line" onclick="formWord([fmLang],this)">${ico(`download`)}Word</button><button type="button" class="btn btn-line" onclick="formWord(LANGS,this)">${ico(`download`)}${e(t(`sg_word3`))}</button><button type="button" class="btn btn-line" onclick="printForm()">${ico(`printer`)}${e(t(`print`))}</button><button type="button" class="btn btn-main" onclick="saveForm(this)">${e(t(`sg_save`))}</button>`;
+      $id(`sg-form`).innerHTML = `<div class="grid2">${f(`no`, `sg_no`, `text`)}${f(`date`, `sg_date`, `date`)}${f(`from`, `sg_from`, `date`, true)}${f(`to`, `sg_to`, `date`, true)}
+        <label class="field"><span>${e(t(`sg_who`))}</span><select class="inp" onchange="setForm('who',this.value,true)"><option value="all">${e(t(`sg_all`))}</option>${people}</select></label>
+        <label class="field"><span>${e(t(`col_status`))}</span><select class="inp" onchange="setForm('status',this.value)">${[`draft`, `sent`, `signed`].map(s => `<option value="${s}" ${fm.status === s ? `selected` : ``}>${e(t(`sg_${s}`))}</option>`).join(``)}</select></label></div>
+        <div class="sec"><h3>${e(t(`sg_people`))}</h3>${fm.nguoi.map((p, i) => `<div class="sg-p"><span class="grow"><strong>${e(p.name)}</strong><span class="muted sm">${e([p.code || t(`sg_nocode`), p.title || getRoleLabel(p.role)].join(`, `))}</span></span><select class="inp" aria-label="${e(p.name)}" onchange="fm.nguoi[${i}].part=this.value;fmDirty=true;renderPaper()"><option value="do" ${p.part === `do` ? `selected` : ``}>${e(t(`sg_do`))}</option><option value="lead" ${p.part === `lead` ? `selected` : ``}>${e(t(`sg_lead`))}</option></select></div>`).join(``) || `<p class="muted sm">-</p>`}</div>
+        <div class="sec"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><h3 class="grow" style="margin:0">${e(t(`sg_tasks`))} (${fm.viec.length})</h3><button type="button" class="btn btn-line btn-sm" onclick="pullTasks();fmDirty=true;renderFormEditor()">${e(t(`sg_pull`))}</button></div>
+        ${fm.viec.map((v, i) => `<div class="sg-t"><span class="num muted">${i + 1}</span><textarea class="inp" rows="2" maxlength="400" placeholder="${e(v.t.vi)}" aria-label="${e(t(`col_task`))} ${i + 1}" oninput="fm.viec[${i}].t[fmLang]=this.value;fmDirty=true;renderPaper()">${e(v.t[L])}</textarea><button type="button" class="icon-btn" onclick="dropFormTask(${i})" aria-label="${e(t(`sg_drop`))}" title="${e(t(`sg_drop`))}">${ico(`x`)}</button></div>`).join(``) || `<p class="muted sm">${e(t(`sg_notask`))}</p>`}</div>
+        <div class="sec"><h3>${e(t(`sg_req`))}</h3><textarea class="inp" style="min-height:190px" aria-label="${e(t(`sg_req`))}" oninput="fm.yc[fmLang]=this.value.split('\\n').filter(x=>x.trim());fmDirty=true;renderPaper()">${e(fm.yc[L].join(`\n`))}</textarea><p class="muted sm" style="margin-top:4px">${e(t(`sg_req_d`))}</p></div>
+        <div class="sec" style="display:flex;flex-direction:column;gap:12px"><label class="check"><input type="checkbox" ${fm.pl ? `checked` : ``} onchange="setForm('pl',this.checked)"><span>${e(t(`sg_pl`))}</span></label><div><button type="button" class="btn btn-line" onclick="translateForm(this)">${e(t(`sg_tr`, { x: LANGS.filter(l => l !== L).map(l => ({ vi: `Tiếng Việt`, en: `English`, ht: `Kreyòl` })[l]).join(`, `) }))}</button><p class="muted sm" style="margin-top:6px">${e(t(`sg_tr_d`))}</p></div></div>`;
+      renderPaper();
+    }
+    async function translateForm(btn) {
+      const from = fmLang, sameYc = JSON.stringify(fm.yc[from]) === JSON.stringify(FORM_YC[from]);
+      btn.disabled = true;
+      try {
+        for (const to of LANGS.filter(l => l !== from)) {
+          const a = fm.viec.map(v => v.t[from] || v.t.vi), b = sameYc ? [] : fm.yc[from];
+          if (a.length + b.length) { const out = (await callApi({ action: `translate`, data: { from, to, texts: a.concat(b) } })).texts; fm.viec.forEach((v, i) => { v.t[to] = out[i]; }); if (!sameYc) fm.yc[to] = out.slice(a.length); }
+          if (sameYc) fm.yc[to] = FORM_YC[to].slice();
+        }
+        fmDirty = true;
+        showToast(t(`sg_tr_ok`));
+      } catch (err) { showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`); }
+      renderFormEditor();
+    }
+    async function saveForm(btn) {
+      btn.disabled = true;
+      const { id, no, date, from, to, status, who, nguoi, viec, yc, pl } = fm;
+      try {
+        const j = await callApi({ action: `saveForm`, data: { id, no, date, from, to, status, data: JSON.stringify({ who, nguoi, viec, yc, pl }) } });
+        forms = forms.filter(x => x.id !== id).concat(j.form); fmDirty = false;
+        showToast(t(`sg_saved`));
+      } catch (err) { if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); } else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`); }
+      btn.disabled = false;
+    }
+    async function deleteForm(id, btn) {
+      if (btn.dataset.armed !== `true`) { btn.dataset.armed = `true`; btn.textContent = t(`btn_confirm_delete`); return; }
+      btn.disabled = true;
+      try { await callApi({ action: `deleteForm`, data: { id } }); forms = forms.filter(x => x.id !== id); showToast(t(`sg_deleted`)); } catch (err) { showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`); }
+      renderSign();
+    }
+    // Dữ liệu in của phiếu theo từng ngôn ngữ
+    function phieuData(lang) { return inLang(lang, () => {
+      const D = v => dmy(v), dt = new Date(`${fm.date}T12:00`), a = new Date(`${fm.from}T12:00`), week = a.getDay() === 1 && isoDay(addDays(a, 6)) === fm.to ? isoWeekNo(a) : 0;
+      const mEn = [`January`, `February`, `March`, `April`, `May`, `June`, `July`, `August`, `September`, `October`, `November`, `December`], mHt = [`janvye`, `fevriye`, `mas`, `avril`, `me`, `jen`, `jiyè`, `out`, `septanm`, `oktòb`, `novanm`, `desanm`];
+      const T = {
+        vi: { ngay: `PAP, ngày ${dt.getDate()} tháng ${dt.getMonth() + 1} năm ${dt.getFullYear()}`, vv: `Giao nhiệm vụ${week ? ` tuần ${week}` : ``} (từ ngày ${D(fm.from)} đến ngày ${D(fm.to)}) tại Tổng kho Dumez`, canCu: `Căn cứ kế hoạch công việc của Phòng Quản lý Tài sản, Trưởng phòng Quản lý Tài sản giao nhiệm vụ như sau:`, hieuLuc: `Phiếu có hiệu lực từ ngày ${D(fm.from)} đến hết ngày ${D(fm.to)}./.`, kem: `(Kèm theo Phiếu giao nhiệm vụ ngày ${D(fm.date)})`, lead: `Điều phối chung`, do: `Thực hiện`, dumez: `Tổng kho Dumez`, xe: `Xe` },
+        en: { ngay: `PAP, ${mEn[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`, vv: `Task assignment${week ? ` for week ${week}` : ``} (from ${D(fm.from)} to ${D(fm.to)}) at the Dumez central warehouse`, canCu: `Based on the work plan of the Asset Department, the Head of the Asset Department assigns the following tasks:`, hieuLuc: `This form is valid from ${D(fm.from)} through the end of ${D(fm.to)}./.`, kem: `(Attached to the Task Assignment Form dated ${D(fm.date)})`, lead: `Overall coordinator`, do: `Execution`, dumez: `Dumez warehouse`, xe: `Truck` },
+        ht: { ngay: `PAP, ${dt.getDate()} ${mHt[dt.getMonth()]} ${dt.getFullYear()}`, vv: `Travay${week ? ` pou semèn ${week}` : ``} (soti ${D(fm.from)} rive ${D(fm.to)}) nan depo santral Dumez`, canCu: `Dapre plan travay Depatman Jesyon Byen, Chèf Depatman Jesyon Byen bay travay sa yo:`, hieuLuc: `Fich sa a valab soti ${D(fm.from)} jiska fen jounen ${D(fm.to)}./.`, kem: `(Ansanm ak Fich bay travay ki gen dat ${D(fm.date)})`, lead: `Kowòdonatè jeneral`, do: `Egzekisyon`, dumez: `Depo Dumez`, xe: `Kamyon` }
+      }[lang];
+      const name = id => { const p = fm.nguoi.find(x => x.id === id); return p ? p.name : `-`; }, title = v => v.t[lang] || v.t.vi, hub = v => { const h = findHubById(v.hub); return !h || h.isDepot ? T.dumez : h.name; };
+      const gio = v => `${lang === `vi` ? v.deadline.slice(11, 16).replace(`:`, `h`) : v.deadline.slice(11, 16)}\n${D(v.deadline)}`, live = v => appState.tasks.find(k => k.id === v.id);
+      const kq = k => !k || k.status === `pending` && !Number(k.progress) ? `` : isDone(k) ? t(`sg_r_ok`) : isReview(k) ? t(`status_review`) : `${t(`status_in_progress`)} ${Number(k.progress) || 0}%`;
+      const started = fm.viec.some(v => kq(live(v)));
+      return Object.assign({ lang, so: fm.no, yeuCau: fm.yc[lang] }, T, {
+        nguoi: fm.nguoi.map(p => [p.code, p.name, p.phone ? `+${waPhone(p.phone) || p.phone}`.replace(/^\+509/, ``) : ``, p.title || getRoleLabel(p.role), p.zone, T[p.part]]),
+        viec: fm.viec.map((v, i) => [`${i + 1}`, title(v), name(v.who), hub(v) + (v.truck ? `\n${T.xe} ${v.truck}` : ``), gio(v)]),
+        ketQua: fm.pl ? fm.viec.map((v, i) => { const k = live(v), done = k && isDone(k) ? isoDay(new Date(doneAt(k))) : ``; return [`${i + 1}`, title(v), name(v.who), D(v.deadline).slice(0, 5), done ? D(done).slice(0, 5) : ``, kq(k), ``]; }) : null,
+        tongHop: fm.nguoi.map(p => { const mine = fm.viec.filter(v => v.who === p.id).map(live).filter(Boolean), m = computeKpis(mine), on = m.onTimeRate === null ? 0 : Math.round(m.onTimeRate * m.completedCount / 100); return started ? [p.name, `${mine.length}`, `${m.completedCount}`, `${on}`, `${m.overdueCount}`, t(evalOf({ all: m.total, late: m.overdueCount, rate: m.onTimeRate })[1])] : [p.name, `${mine.length}`, ``, ``, ``, ``]; }) });
+    }); }
+    function phieuHtml(d) {
+      const e = escapeHtml, L = PHIEU_CHU[d.lang], br = x => e(x).replace(/\n/g, `<br>`), tb = (h, rows, c, w) => `<table><colgroup>${w.map(x => `<col style="width:${x}%">`).join(``)}</colgroup><thead><tr>${h.map(x => `<th>${e(x)}</th>`).join(``)}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td${c.includes(i) ? ` class="c"` : ``}>${br(x)}</td>`).join(``)}</tr>`).join(``)}</tbody></table>`;
+      return `<table class="lh"><tr><td>${e(L.co)}<br><b>${e(L.pb)}</b><br><span style="display:block;text-align:left;padding-left:20pt">${e(L.so + (d.so || ``))}</span></td><td><b>${e(L.qg)}<br>${e(L.tn)}</b><br><i>${e(d.ngay)}</i></td></tr></table>
+        <h1>${e(L.td)}</h1><p class="c"><b>${e(L.vv + d.vv)}</b></p><p style="margin:8pt 0 4pt">${e(d.canCu)}</p>
+        <h2>${e(L.h1)}</h2>${tb(L.c1, d.nguoi, [0, 2], [12, 21, 14, 17, 20, 16])}<h2>${e(L.h2)}</h2>${tb(L.c2, d.viec, [0, 4], [7, 38, 19, 19, 17])}<h2>${e(L.h3)}</h2><ol>${d.yeuCau.map(x => `<li>${e(x)}</li>`).join(``)}</ol><p>${e(d.hieuLuc)}</p>
+        <div class="sg"><p><b>${e(L.ky)}</b></p><p><i>${e(L.kt)}</i></p><p>&nbsp;</p></div>
+        ${d.ketQua ? `<div class="pb"><p class="c"><b>${e(L.pl)}</b></p><h1 style="margin-top:2pt">${e(L.bc)}</h1><p class="c"><i>${e(d.kem)}</i></p><h2>${e(L.b1)}</h2>${tb(L.d1, d.ketQua, [0, 3, 4], [7, 25, 15, 12, 13, 12, 16])}<h2>${e(L.b2)}</h2>${tb(L.d2, d.tongHop, [1, 2, 3, 4], [28, 13, 14, 13, 13, 19])}<div class="sg"><p><b>${e(L.nb)}</b></p><p><i>${e(L.kt)}</i></p><p>&nbsp;</p></div></div>` : ``}`;
+    }
+    function renderPaper() { $id(`sg-paper`).innerHTML = phieuHtml(phieuData(fmLang)); }
+    const formFile = l => `${{ vi: `Phieu giao nhiem vu`, en: `Task assignment form`, ht: `Fich bay travay` }[l]} ${dmy(fm.from).replace(/\//g, `-`)} ${l.toUpperCase()}`;
+    function printForm() {
+      $id(`print-area`).innerHTML = `<div class="f11">${$id(`sg-paper`).innerHTML}</div>`;
+      const old = document.title; document.title = formFile(fmLang); window.print(); document.title = old;
+    }
+    let docxJob = null;
+    function loadDocx() {
+      return docxJob = docxJob || new Promise((ok, bad) => { const s = Object.assign(document.createElement(`script`), { src: `https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js`, integrity: `sha384-VG7nNHhMlezbK+XRucsDQymGisKRncnWqwFcAe+MAHxdR+d/6Brmvux2OlSb8je3`, crossOrigin: `anonymous`, onload: () => ok(window.docx), onerror: () => { docxJob = null; s.remove(); bad(new TypeError(`docx`)); } }); document.head.append(s); });
+    }
+    async function formWord(langs, btn) {
+      btn.disabled = true;
+      try {
+        const lib = await loadDocx();
+        for (const l of langs) {
+          const url = URL.createObjectURL(await lib.Packer.toBlob(phieu(lib, phieuData(l)))), a = Object.assign(document.createElement(`a`), { href: url, download: `${formFile(l)}.docx` });
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          await new Promise(r => setTimeout(r, 350));
+        }
+      } catch (err) { showToast(err instanceof TypeError ? t(`toast_sheets_error`) : err.message, `error`); }
+      btn.disabled = false;
     }
 
     async function initApp() {
@@ -2364,7 +2664,7 @@ tr:last-child td{border-bottom:0}
         try { applyServerData(await callApi({ action: `getAll` })); enterApp(); } catch (err) { if (err.message === `AUTH`) setToken(null); }
       }
       setInterval(() => { if (currentUser) { checkDeadlines(); if (currentTab === `tasks`) renderTasks(); if (currentTab === `overview`) renderOverview(); } }, 30000);
-      setInterval(() => { if (currentUser && !document.hidden) syncFromGoogleSheets(false); }, 60000);
+      setInterval(() => { if (currentUser && !document.hidden) { syncFromGoogleSheets(false); if (currentTab === `map`) loadTrips(); } }, 60000);
       document.addEventListener(`keydown`, e => { if (e.key === `Escape`) { closeDrawers(); toggleBell(false); closeTvMode(); toggleSide(false); } });
       document.addEventListener(`click`, e => { if (!e.target.closest(`#bell`)) toggleBell(false); });
       document.querySelectorAll(`.drawer`).forEach(d => d.addEventListener(`mousedown`, e => { if (e.target === d) closeDrawers(); }));
