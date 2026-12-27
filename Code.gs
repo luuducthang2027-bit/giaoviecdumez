@@ -102,9 +102,8 @@ function handle_(p) {
       nhatKy_(t.id, me, 'comment', chu);
       return {};
     }
-    case 'deleteTask': need(canTask); remove_('Tasks', d.id);
-      ghi_('Lịch sử Công việc', 'Mã việc', d.id, {'Trạng thái':'Đã xóa'}, true);
-      ghi_('Điều vận Xe', 'Mã chuyến', d.id, {'Trạng thái xe':'Đã xóa'}, true);
+    case 'deleteTask': need(canTask && d.id); remove_('Tasks', d.id);
+      ['Lịch sử Công việc', 'Điều vận Xe'].forEach(x => catDong_(x, d.id, me));
       return {};
     case 'upsertStaff': {
       need(isAdmin);
@@ -208,6 +207,18 @@ function ghi_(ten, cotMa, ma, giaTri, chiSua, luonThem) {
       o.setNumberFormat(typeof viet[k] === 'number' ? '0%' : '@').setValue(typeof viet[k] === 'number' ? viet[k] : (/^[=+\-@]/.test(v) ? "'" + v : v));
     });
   } catch (err) { console.error('ghi_ ' + ten + ': ' + err); }
+}
+// Việc bị xóa: chuyển dòng sang tab "Việc đã xóa" để KPI không tính nữa mà vẫn tra lại được
+function catDong_(ten, ma, me) {
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID), sh = ss.getSheetByName(ten);
+    const rows = sh ? sh.getDataRange().getDisplayValues() : [], i = rows.findIndex(r => r[0].trim() === String(ma));
+    if (i < 0) return;
+    let kho = ss.getSheetByName('Việc đã xóa');
+    if (!kho) { kho = ss.insertSheet('Việc đã xóa'); kho.appendRow(['Xóa lúc', 'Người xóa', 'Từ tab', 'Nội dung dòng đã xóa']); }
+    kho.appendRow([ngay_(new Date(), 'yyyy-MM-dd HH:mm'), me.fullname, ten].concat(rows[i]).map(v => /^[=+\-@]/.test(v) ? "'" + v : v));
+    sh.getRange(i + 1, 1, 1, rows[i].length).clearContent();
+  } catch (err) { console.error('catDong_ ' + ten + ': ' + err); }
 }
 function tuan_(han) {   // tuần ISO, bắt đầu thứ Hai như trên web
   const p = String(han || '').slice(0, 10).split('-').map(Number);

@@ -130,7 +130,7 @@ tr:last-child td{border-bottom:0}
 .prog{display:flex;align-items:center;gap:9px;min-width:150px}
 .prog input{flex:1;min-width:0;height:22px;accent-color:var(--primary);cursor:pointer}.prog input:disabled{cursor:default;opacity:.6}
 .prog output{min-width:40px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.acts{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.wks:not(.hidden){display:flex}.acts{display:flex;align-items:center;justify-content:flex-end;gap:2px}
 .empty{padding:44px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .scroll{overflow-x:auto}
 
@@ -255,7 +255,7 @@ tr:last-child td{border-bottom:0}
 <link rel="stylesheet" href="/assethome/qlts.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
 <section id="login-screen" class="login">
   <div class="login-side">
     <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f26522"/><path d="M12 46V18h7.5l14 18.2V18H41v28h-7.2L19.5 27.4V46H12z" fill="#fff"/><path d="M45 18c4.8 4.2 7.5 9.2 7.5 14s-2.7 9.8-7.5 14" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="49" cy="32" r="3" fill="#fff"/></svg><span>NATCOM<small data-i18n="dept">Phòng Quản lý Tài sản</small></span></div>
@@ -354,6 +354,7 @@ tr:last-child td{border-bottom:0}
           <div class="panel-h"><div class="seg" id="wa-kinds"></div><span class="grow"></span>
             <label class="sm muted" for="wa-lang" data-i18n="wa_msg_lang"></label>
             <select class="inp" id="wa-lang" style="width:auto;min-height:38px" onchange="setWaLang(this.value)"><option value="vi">Tiếng Việt</option><option value="ht">Kreyòl</option><option value="en">English</option></select></div>
+          <div class="wks hidden" id="wa-weeks" style="gap:8px;flex-wrap:wrap;padding:12px 16px 0"></div>
           <div class="chat"><textarea class="bubble" id="wa-text" data-al="wa_text" oninput="waState.edited=true"></textarea></div>
           <div class="send"><button type="button" class="btn btn-wa" id="wa-send" onclick="sendCurrentWa()"></button><button type="button" class="btn btn-line hidden" id="wa-all" onclick="sendAllWa(this)"></button><span class="muted sm grow" id="wa-last"></span></div>
         </div>
@@ -676,7 +677,7 @@ tr:last-child td{border-bottom:0}
       h_create: ['giao việc', 'created the task', 'bay travay la'], h_submit: ['báo đã xong', 'reported it done', 'rapòte li fini'], h_approve: ['duyệt hoàn thành', 'approved it', 'apwouve li'], h_return: ['trả lại', 'returned it', 'voye l tounen'], h_status: ['đổi trạng thái: {x}', 'set status: {x}', 'chanje estati: {x}'], h_progress: ['cập nhật tiến độ {x}', 'updated progress {x}', 'mete pwogrè ajou {x}'], h_edit: ['sửa {x}', 'edited {x}', 'modifye {x}'], h_notify: ['nhắn WhatsApp', 'sent a WhatsApp message', 'voye WhatsApp'], h_comment: ['trao đổi', 'commented', 'kòmante'],
       per_week: ['Theo tuần', 'Weekly', 'Pa semèn'], per_month: ['Theo tháng', 'Monthly', 'Pa mwa'], month_n: ['Tháng {n}', 'Month {n}', 'Mwa {n}'], print: ['In / lưu PDF', 'Print / save PDF', 'Enprime / PDF'],
       p_title: ['BÁO CÁO KẾT QUẢ GIAO VIỆC', 'TASK RESULTS REPORT', 'RAPÒ REZILTA TRAVAY'], p_co: ['CÔNG TY NATCOM', 'NATCOM S.A.', 'NATCOM S.A.'], p_dept: ['PHÒNG QUẢN LÝ TÀI SẢN', 'ASSET DEPARTMENT', 'DEPATMAN JESYON BYEN'], p_no: ['Số:', 'No.:', 'Nº:'], p_rep: ['CỘNG HOÀ HAITI', 'REPUBLIC OF HAITI', 'REPIBLIK AYITI'], p_motto: ['Tự do – Bình đẳng – Bác ái', 'Liberty – Equality – Fraternity', 'Libète – Egalite – Fratènite'],
-      p_1: ['I. Kết quả chung', 'I. Overall results', 'I. Rezilta jeneral'], p_2: ['II. Kết quả từng người', 'II. Results by person', 'II. Rezilta pa moun'], p_3: ['III. Danh sách công việc', 'III. Task list', 'III. Lis travay'], p_prev: ['Kỳ trước', 'Previous period', 'Peryòd anvan'], p_now: ['Kỳ này', 'This period', 'Peryòd sa a'], p_item: ['Chỉ tiêu', 'Indicator', 'Endikatè'], p_sign: ['TRƯỞNG PHÒNG QLTS', 'HEAD OF ASSET DEPARTMENT', 'CHÈF DEPATMAN BYEN'], p_sign2: ['(Ký, ghi rõ họ tên)', '(Signature and full name)', '(Siyati ak non konplè)'], no_col: ['STT', 'No.', 'Nº'],
+      p_1: ['I. Kết quả chung', 'I. Overall results', 'I. Rezilta jeneral'], p_2: ['II. Kết quả từng người', 'II. Results by person', 'II. Rezilta pa moun'], p_3: ['III. Danh sách công việc', 'III. Task list', 'III. Lis travay'], p_next: ['Kỳ sau', 'Next period', 'Pwochen peryòd'], p_prev: ['Kỳ trước', 'Previous period', 'Peryòd anvan'], p_now: ['Kỳ này', 'This period', 'Peryòd sa a'], p_item: ['Chỉ tiêu', 'Indicator', 'Endikatè'], p_sign: ['TRƯỞNG PHÒNG QLTS', 'HEAD OF ASSET DEPARTMENT', 'CHÈF DEPATMAN BYEN'], p_sign2: ['(Ký, ghi rõ họ tên)', '(Signature and full name)', '(Siyati ak non konplè)'], no_col: ['STT', 'No.', 'Nº'],
       app_title: ['Giao việc tuần', 'Weekly tasks', 'Travay chak semèn'],
       dept: ['Phòng Quản lý Tài sản', 'Asset Management Department', 'Depatman Jesyon Byen'],
       login_desc: ['Giao việc, theo dõi chuyến xe và nhắc hạn cho Tổng kho Dumez.', 'Assign work, follow trucks and chase deadlines for the Dumez central warehouse.', 'Bay travay, swiv kamyon epi raple delè pou depo santral Dumez.'],
@@ -714,6 +715,7 @@ tr:last-child td{border-bottom:0}
       wa_to: ['Người nhận', 'Recipient', 'Moun k ap resevwa'], wa_group: ['Nhóm hoặc người khác', 'Group or someone else', 'Gwoup oswa lòt moun'], wa_group_d: ['Chọn trong WhatsApp khi gửi', 'Choose in WhatsApp when sending', 'Chwazi nan WhatsApp lè w ap voye'], wa_book: ['Danh bạ AssetHome', 'AssetHome contacts', 'Kontak AssetHome'],
       wa_nophone: ['Chưa có số', 'No number', 'Pa gen nimewo'], wa_addphone: ['Thêm số điện thoại', 'Add phone number', 'Ajoute nimewo'],
       wa_k_remind: ['Nhắc việc', 'Reminder', 'Rapèl'], wa_k_report: ['Báo cáo tuần', 'Weekly report', 'Rapò semèn'], wa_k_free: ['Tự soạn', 'Write my own', 'Ekri pa m'],
+      wa_k_week: ['Giao việc tuần', 'Weekly plan', 'Travay semèn nan'], m_week: ['Kế hoạch công việc {w} của bạn:', 'Your tasks for {w}:', 'Travay ou pou {w}:'], m_week_all: ['Kế hoạch công việc {w}', 'Work plan for {w}', 'Plan travay {w}'], m_carry: ['Còn tồn từ trước:', 'Carried over:', 'Rete depi anvan:'], m_week_none: ['Tuần này bạn chưa có việc nào được giao.', 'You have no tasks assigned for this week.', 'Ou poko gen travay pou semèn sa a.'], m_week_all_none: ['Chưa có việc nào được giao.', 'No tasks assigned yet.', 'Poko gen travay ki bay.'], m_by: ['hạn {t}', 'due {t}', 'anvan {t}'], m_week_end: ['Cập nhật tiến độ hằng ngày và báo xong tại:', 'Update progress daily and report completion at:', 'Mete pwogrè a ajou chak jou epi rapòte lè w fini sou:'], wa_send_week: ['Gửi giao việc tuần cho cả {n} người', 'Send the weekly plan to all {n}', 'Voye plan semèn nan bay tout {n} moun'],
       wa_msg_lang: ['Ngôn ngữ tin', 'Message language', 'Lang mesaj la'], wa_text: ['Nội dung tin nhắn', 'Message text', 'Tèks mesaj la'],
       wa_send_to: ['Gửi cho {n}', 'Send to {n}', 'Voye bay {n}'], wa_send_all: ['Gửi nhắc việc cho cả {n} người', 'Send reminders to all {n}', 'Voye rapèl bay tout {n} moun'], wa_last: ['Nhắn lần cuối {t}', 'Last messaged {t}', 'Dènye mesaj {t}'],
       wa_sent: ['Đã gửi cho {n}', 'Sent to {n}', 'Voye bay {n}'], wa_failed: ['Chưa gửi được: {e}', 'Not sent: {e}', 'Pa voye: {e}'], wa_blocked: ['Trình duyệt chặn cửa sổ mới. Hãy cho phép cửa sổ bật lên cho trang này.', 'The browser blocked the new window. Allow pop-ups for this page.', 'Navigatè a bloke fenèt la. Pèmèt pop-up pou paj sa a.'], wa_empty: ['Nhập nội dung tin trước khi gửi', 'Write a message before sending', 'Ekri mesaj la anvan ou voye'], wa_msg: ['Nhắn WhatsApp', 'Message on WhatsApp', 'Voye WhatsApp'],
@@ -856,6 +858,19 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     // 4. I18N RENDERING & HELPERS
     // =========================================================================
+    const SRV = {
+      'Không đủ quyền': ['You do not have permission for this', 'Ou pa gen dwa fè sa'],
+      'Việc đã được duyệt hoàn thành, không sửa được': ['This task is already approved and cannot be changed', 'Travay sa a deja apwouve, ou pa ka chanje l'],
+      'Việc này không còn chờ duyệt': ['This task is no longer awaiting approval', 'Travay sa a pa ap tann apwobasyon ankò'],
+      'Cần ghi lý do trả lại': ['Enter a reason first', 'Ekri rezon an anvan'],
+      'Chưa nhập nội dung': ['Enter some text first', 'Ekri yon bagay anvan'],
+      'Tên đăng nhập đã tồn tại': ['This username is already taken', 'Non itilizatè sa a deja egziste'],
+      'Mật khẩu tối thiểu 8 ký tự': ['Password needs at least 8 characters', 'Modpas la dwe gen omwen 8 karaktè'],
+      'Thiếu mật khẩu': ['Password is missing', 'Modpas la manke'],
+      'Yêu cầu không hợp lệ': ['Invalid request', 'Demann lan pa bon'],
+      'Sai quá 5 lần, thử lại sau 15 phút': ['Too many failed attempts, try again in 15 minutes', 'Twòp move esè, eseye ankò nan 15 minit']
+    };
+    function srvMsg(m) { const x = SRV[m], l = appState && appState.lang; return x && l === `en` ? x[0] : x && l === `ht` ? x[1] : m; }
     function t(key, vars) {
       const lang = (appState && appState.lang) || `vi`;
       const dict = I18N[lang] || I18N.vi;
@@ -1043,7 +1058,7 @@ tr:last-child td{border-bottom:0}
       const el = document.getElementById(`tv-live-clock`);
       if (!el) return;
       const now = new Date();
-      const loc = (appState && appState.lang === `en`) ? `en-US` : ((appState && appState.lang === `ht`) ? `fr-HT` : `vi-VN`);
+      const loc = (appState && appState.lang === `en`) ? `en-GB` : ((appState && appState.lang === `ht`) ? `fr-HT` : `vi-VN`);
       el.textContent = now.toLocaleTimeString(loc, { hour12: false });
     }
 
@@ -1089,12 +1104,13 @@ tr:last-child td{border-bottom:0}
 
     async function deleteTaskWithConfirm(taskId, btnEl) {
       if (btnEl && btnEl.dataset.armed !== `true`) {
+        const before = btnEl.innerHTML;
         btnEl.dataset.armed = `true`;
         btnEl.textContent = t(`btn_confirm_delete`);
         setTimeout(() => {
           if (btnEl && btnEl.isConnected && btnEl.dataset.armed === `true`) {
             btnEl.dataset.armed = `false`;
-            btnEl.textContent = t(`btn_delete`);
+            btnEl.innerHTML = before;
           }
         }, 3500);
         return;
@@ -1451,7 +1467,7 @@ tr:last-child td{border-bottom:0}
         appState.sheetsConfig.lastSyncAt = new Date().toISOString();
         updateSyncBadgeUI();
       } catch (err) {
-        showToast(err.message === `AUTH` ? t(`session_end`) : (err instanceof TypeError ? t(`toast_sheets_error`) : err.message), `error`);
+        showToast(err.message === `AUTH` ? t(`session_end`) : (err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message)), `error`);
         if (err.message === `AUTH`) handleLogout();
         else syncFromGoogleSheets(false); // lấy lại dữ liệu đúng từ máy chủ
       }
@@ -1543,7 +1559,7 @@ tr:last-child td{border-bottom:0}
     // 14. EXPORT CSV & UTILITIES
     // =========================================================================
     function exportTasksCsv() {
-      const headers = [`ID`, `Title`, `Assignee`, `Hub`, `Truck`, `Deadline`, `Progress%`, `Status`, `Returning`];
+      const headers = [`ID`, ...[`col_task`, `col_assignee`, `field_hub`, `col_truck`, `col_deadline`, `col_progress`, `col_status`].map(k => t(k))];
       const rows = appState.tasks.map(tk => {
         const st = findStaffById(tk.assigneeId);
         const hb = findHubById(tk.hubId);
@@ -1551,12 +1567,11 @@ tr:last-child td{border-bottom:0}
           tk.id,
           tk.title,
           st ? st.fullname : ``,
-          hb ? hb.name : ``,
+          getHubLabel(hb),
           tk.truck,
           tk.deadline,
           tk.progress,
-          tk.status,
-          tk.returning ? `YES` : `NO`
+          t(isLate(tk) ? `status_overdue` : tk.returning ? `status_returning` : `status_${tk.status}`)
         ].map(v => `"${String(v ?? ``).replaceAll(`"`, `""`)}"`).join(`,`);
       });
       const csv = `\uFEFF` + headers.join(`,`) + `\n` + rows.join(`\n`);
@@ -1594,7 +1609,7 @@ tr:last-child td{border-bottom:0}
       if (!isoStr) return `-`;
       const d = new Date(isoStr);
       if (Number.isNaN(d.getTime())) return isoStr;
-      const loc = (appState && appState.lang === `en`) ? `en-US` : ((appState && appState.lang === `ht`) ? `fr-HT` : `vi-VN`);
+      const loc = (appState && appState.lang === `en`) ? `en-GB` : ((appState && appState.lang === `ht`) ? `fr-HT` : `vi-VN`);
       return d.toLocaleString(loc, { day: `2-digit`, month: `2-digit`, hour: `2-digit`, minute: `2-digit`, hour12: false });
     }
 
@@ -1653,6 +1668,7 @@ tr:last-child td{border-bottom:0}
     function applyTranslations() {
       document.documentElement.lang = appState.lang;
       document.title = `${t(`app_title`)} | NATCOM`;
+      document.title = `${t(`app_title`)} | NATCOM`;
       document.querySelectorAll(`[data-lang-btn]`).forEach(b => b.classList.toggle(`active`, b.dataset.langBtn === appState.lang));
       document.querySelectorAll(`[data-i18n]`).forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll(`[data-ph]`).forEach(el => { el.placeholder = t(el.dataset.ph); });
@@ -1682,7 +1698,7 @@ tr:last-child td{border-bottom:0}
         applyServerData(json);
         enterApp();
       } catch (err) {
-        fb.textContent = err.message === `LOGIN` ? t(`login_error_invalid`) : (err instanceof TypeError ? t(`toast_sheets_error`) : err.message);
+        fb.textContent = err.message === `LOGIN` ? t(`login_error_invalid`) : (err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message));
         fb.classList.remove(`hidden`);
       } finally { btn.disabled = false; }
     }
@@ -1876,7 +1892,7 @@ tr:last-child td{border-bottom:0}
         <td class="c-d num"><div>${formatDateTimeShort(tk.deadline)}</div>${isDone(tk) || isReview(tk) ? `` : `<div class="sm ${kind === `overdue` ? `late` : kind === `due_soon` ? `soon` : `muted`}">${escapeHtml(formatCountdownText(tk))}</div>`}</td>
         <td class="c-p">${progressHtml(tk)}</td>
         <td class="c-s">${statusTag(tk)}</td>
-        <td class="c-a">${currentUser.canTask && !isDone(tk) && !isReview(tk) ? `<div class="acts"><button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button></div>` : ``}</td></tr>`;
+        <td class="c-a">${currentUser.canTask ? `<div class="acts">${isDone(tk) || isReview(tk) ? `` : `<button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button>`}<button type="button" class="btn btn-del btn-sm" onclick="event.stopPropagation();deleteTaskWithConfirm('${id}',this)" title="${escapeHtml(t(`btn_delete`))}" aria-label="${escapeHtml(t(`btn_delete`))}">${ico(`trash`)}</button></div>` : ``}</td></tr>`;
     }
     function progressHtml(tk) {
       const n = Number(tk.progress) || 0;
@@ -1970,7 +1986,8 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     const PORTAL_API = `https://script.google.com/macros/s/AKfycbxckPvykXfmBZFyPcYOt0SL-CQGAUcwf8W2_VAT4l9aMD1oNZRhsk3xTeewobhVLGpu/exec`;
     const isPhoneDevice = /Android|iPhone|iPad/i.test(navigator.userAgent);
-    const newWaState = () => ({ to: null, kind: `remind`, edited: false, key: `` });
+    // Cuối tuần và thứ Hai mở sẵn tin giao việc tuần; thứ Bảy, Chủ nhật soạn cho tuần sau
+    const newWaState = () => { const g = new Date().getDay(); return { to: null, kind: g < 2 || g === 6 ? `week` : `remind`, week: g === 0 || g === 6 ? 1 : 0, edited: false, key: `` }; };
     let waState = newWaState();
     let waMode = readStore(`gvd_wa_mode`) || (isPhoneDevice ? `app` : `web`);
     let waLang = readStore(`gvd_wa_lang`) || `vi`;
@@ -2013,6 +2030,22 @@ tr:last-child td{border-bottom:0}
       if (rest.length) out.push(t(`m_open`), rest.map(taskLines).join(`\n\n`));
       return `${out.join(`\n\n`)}\n\n${t(`m_link`)} ${APP_URL}`;
     });
+    const weekName = off => `${t(`week_n`, { n: isoWeekNo(weekStart(off)) }).toLowerCase()} (${dm(weekStart(off))} - ${dm(addDays(weekStart(off), 6))})`;
+    const planOf = (id, off) => weekTasks(off).filter(tk => tk.assigneeId === id && !isDone(tk) && !isReview(tk)).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+    function planLines(list, off) {
+      const a = weekStart(off), old = list.filter(tk => new Date(tk.deadline) < a), out = [];
+      let n = 0;
+      const line = (tk, full) => { const d = new Date(tk.deadline), h = `${String(d.getHours()).padStart(2, `0`)}:${String(d.getMinutes()).padStart(2, `0`)}`;
+        return `${++n}. ${tk.title}${tk.priority === `high` ? ` (${t(`urgent`)})` : ``}\n   ${[getHubLabel(findHubById(tk.hubId)), tk.truck, t(`m_by`, { t: full ? `${h} ${dm(d)}` : h })].filter(Boolean).join(`, `)}${tk.notes ? `\n   ${t(`m_note`)}: ${tk.notes}` : ``}`; };
+      if (old.length) out.push([`*${t(`m_carry`)}*`].concat(old.map(tk => line(tk, true))).join(`\n`));
+      for (let i = 0; i < 7; i++) { const day = addDays(a, i), x = list.filter(tk => sameDay(new Date(tk.deadline), day)); if (x.length) out.push([`*${DAY_NAMES[appState.lang][i]} ${dm(day)}*`].concat(x.map(tk => line(tk))).join(`\n`)); }
+      return out.join(`\n\n`);
+    }
+    const msgWeek = p => inLang(waLang, () => { const off = waState.week, list = planOf(p.id, off), hi = t(`m_hello`, { n: p.fullname });
+      return list.length ? `${hi}\n${t(`m_week`, { w: weekName(off) })}\n\n${planLines(list, off)}\n\n${t(`m_week_end`)} ${APP_URL}` : `${hi}\n${t(`m_week_none`)}`; });
+    const msgWeekAll = () => inLang(waLang, () => { const off = waState.week, x = appState.staff.map(s => [s, planOf(s.id, off)]).filter(y => y[1].length);
+      return `*${t(`m_week_all`, { w: weekName(off) })}*\n\n${x.length ? x.map(y => `*${y[0].fullname.toUpperCase()}* (${y[1].length})\n${planLines(y[1], off)}`).join(`\n\n`) : t(`m_week_all_none`)}\n\n${t(`m_week_end`)} ${APP_URL}`; });
+    function setWaWeek(w) { waState.week = w; waState.edited = false; renderWa(); }
     const msgReport = () => inLang(waLang, () => {
       const m = computeKpis(weekTasks());
       return [`*${t(`m_report`, { w: weekLabel() })}*`, `${t(`rep_total`)}: ${m.total}`, `${t(`rep_done`)}: ${m.completedCount} (${m.completionRate}%)`, `${t(`rep_late`)}: ${m.overdueCount}`, ``, t(`m_people`)]
@@ -2043,20 +2076,22 @@ tr:last-child td{border-bottom:0}
       const people = appState.staff.filter(s => s.id !== currentUser.id || openTasksOf(s.id).length);
       const score = s => openTasksOf(s.id).filter(isLate).length * 100 + openTasksOf(s.id).length;
       people.sort((a, b) => score(b) - score(a));
-      if (!waState.to) { const f = people.find(s => waPhone(s.phone)); waState.to = f ? `s:${f.id}` : `group`; if (!f) waState.kind = `report`; }
+      if (!waState.to) { const f = people.find(s => waPhone(s.phone)); waState.to = f ? `s:${f.id}` : `group`; if (!f && waState.kind === `remind`) waState.kind = `report`; }
       const row = (key, name, sub, right) => `<button type="button" class="person ${waState.to === key ? `on` : ``}" aria-pressed="${waState.to === key}" onclick="setWaTo('${escapeHtml(key)}')"><span class="ava">${escapeHtml(initials(name))}</span><span class="grow"><strong>${escapeHtml(name)}</strong><span class="muted sm">${escapeHtml(sub)}</span></span>${right || ``}</button>`;
       $id(`wa-people`).innerHTML = row(`group`, t(`wa_group`), t(`wa_group_d`)) + people.map(s => {
         const open = openTasksOf(s.id), late = open.filter(isLate).length, ph = waPhone(s.phone);
         return row(`s:${s.id}`, s.fullname, ph ? `+${ph}` : t(`wa_nophone`), late ? `<span class="tag err">${escapeHtml(t(`late_n`, { n: late }))}</span>` : open.length ? `<span class="tag">${open.length}</span>` : ``);
       }).join(``) + (portal.contacts.length ? `<div class="sub-h">${escapeHtml(t(`wa_book`))}</div>` + portal.contacts.map(c => row(`c:${c.phone}`, c.name, `+${c.phone}${c.unit ? `, ${c.unit}` : ``}`)).join(``) : ``);
 
-      const target = waTarget() || { name: ``, phone: `` }, kinds = target.staff ? [`remind`, `free`] : [`report`, `free`];
+      const target = waTarget() || { name: ``, phone: `` }, kinds = target.staff ? [`week`, `remind`, `free`] : [`week`, `report`, `free`];
       if (!kinds.includes(waState.kind)) { waState.kind = kinds[0]; waState.edited = false; }
       $id(`wa-kinds`).innerHTML = kinds.map(k => `<button type="button" class="${waState.kind === k ? `on` : ``}" aria-pressed="${waState.kind === k}" onclick="setWaKind('${k}')">${escapeHtml(t(`wa_k_${k}`))}</button>`).join(``);
+      $id(`wa-weeks`).classList.toggle(`hidden`, waState.kind !== `week`);
+      $id(`wa-weeks`).innerHTML = [0, 1].map(w => `<button type="button" class="chip ${waState.week === w ? `on` : ``}" aria-pressed="${waState.week === w}" onclick="setWaWeek(${w})">${escapeHtml(t(w ? `week_next` : `week_this`))} <span class="num">${dm(weekStart(w))} - ${dm(addDays(weekStart(w), 6))}</span></button>`).join(``);
       $id(`wa-lang`).value = waLang;
-      const key = `${waState.to}|${waState.kind}|${waLang}`;
+      const key = `${waState.to}|${waState.kind}|${waState.week}|${waLang}`;
       if (!waState.edited && (key !== waState.key || document.activeElement !== $id(`wa-text`))) {
-        $id(`wa-text`).value = waState.kind === `free` ? `` : waState.kind === `report` ? msgReport() : msgRemind(target.staff);
+        $id(`wa-text`).value = waState.kind === `free` ? `` : waState.kind === `report` ? msgReport() : waState.kind === `week` ? (target.staff ? msgWeek(target.staff) : msgWeekAll()) : msgRemind(target.staff);
       }
       waState.key = key;
       const send = $id(`wa-send`), missing = target.staff && !target.phone;
@@ -2064,11 +2099,12 @@ tr:last-child td{border-bottom:0}
       send.disabled = Boolean(missing && !isAdminUser()) || (mode === `api` && target.group);
       const queue = remindQueue(), all = $id(`wa-all`);
       all.classList.toggle(`hidden`, mode !== `api` || queue.length < 2);
-      all.textContent = t(`wa_send_all`, { n: queue.length });
+      all.textContent = t(waState.kind === `week` ? `wa_send_week` : `wa_send_all`, { n: queue.length });
       const last = target.staff && openTasksOf(target.staff.id).map(tk => tk.notifiedAt).filter(Boolean).sort().pop();
       $id(`wa-last`).textContent = last ? t(`wa_last`, { t: formatDateTimeShort(last) }) : ``;
     }
-    const remindQueue = () => appState.staff.filter(s => waPhone(s.phone) && openTasksOf(s.id).length);
+    const listFor = id => waState.kind === `week` ? planOf(id, waState.week) : openTasksOf(id);
+    const remindQueue = () => appState.staff.filter(s => waPhone(s.phone) && listFor(s.id).length);
 
     // Trả về true nếu đã gửi (api) hoặc đã mở WhatsApp với tin soạn sẵn
     async function sendWa(phone, text, name) {
@@ -2100,8 +2136,8 @@ tr:last-child td{border-bottom:0}
       btn.disabled = false;
       if (!ok) return;
       waState.edited = false;
-      if (x.staff && waState.kind === `remind`) {
-        const done = openTasksOf(x.staff.id), q = remindQueue(), next = q[(q.findIndex(s => s.id === x.staff.id) + 1) % q.length];
+      if (x.staff && waState.kind !== `free`) {
+        const done = listFor(x.staff.id), q = remindQueue(), next = q[(q.findIndex(s => s.id === x.staff.id) + 1) % q.length];
         if (next) waState.to = `s:${next.id}`;
         renderWa();
         await markNotified(done);
@@ -2111,7 +2147,8 @@ tr:last-child td{border-bottom:0}
     async function sendAllWa(btn) {
       if (btn.dataset.armed !== `true`) { btn.dataset.armed = `true`; btn.textContent = `${btn.textContent}?`; setTimeout(() => { btn.dataset.armed = `false`; if (currentTab === `wa`) renderWa(); }, 3500); return; }
       btn.disabled = true;
-      for (const s of remindQueue()) if (await sendWa(waPhone(s.phone), msgRemind(s), s.fullname)) await markNotified(openTasksOf(s.id));
+      const week = waState.kind === `week`;
+      for (const s of remindQueue()) { const list = listFor(s.id); if (await sendWa(waPhone(s.phone), week ? msgWeek(s) : msgRemind(s), s.fullname)) await markNotified(list); }
       btn.disabled = false;
       renderWa();
     }
@@ -2149,7 +2186,7 @@ tr:last-child td{border-bottom:0}
     function stackHtml(r, max) { const w = n => `${n / max * 100}%`; return `<div class="stack"><i style="width:${w(r.done)};background:var(--ok)"></i><i style="width:${w(r.all - r.done - r.late)};background:#e9a15b"></i><i style="width:${w(r.late)};background:var(--err)"></i></div>`; }
     function renderReport() {
       $id(`report-week`).innerHTML = `<div class="seg">${[`week`, `month`].map(m => `<button type="button" class="${repMode === m ? `on` : ``}" aria-pressed="${repMode === m}" onclick="repMode='${m}';renderReport()">${escapeHtml(t(`per_${m}`))}</button>`).join(``)}</div>
-        <button type="button" class="icon-btn" onclick="moveRep(-1)" aria-label="${escapeHtml(t(`p_prev`))}">${ico(`chevron-left`)}</button><strong>${escapeHtml(repLabel())}</strong><button type="button" class="icon-btn" onclick="moveRep(1)" aria-label=">">${ico(`chevron-right`)}</button>
+        <button type="button" class="icon-btn" onclick="moveRep(-1)" aria-label="${escapeHtml(t(`p_prev`))}">${ico(`chevron-left`)}</button><strong>${escapeHtml(repLabel())}</strong><button type="button" class="icon-btn" onclick="moveRep(1)" aria-label="${escapeHtml(t(`p_next`))}">${ico(`chevron-right`)}</button>
         <span class="grow"></span><button type="button" class="btn btn-line" onclick="exportTasksCsv()">${ico(`download`)}CSV</button><button type="button" class="btn btn-line" onclick="printReport()">${ico(`printer`)}${escapeHtml(t(`print`))}</button><button type="button" class="btn btn-wa ${currentUser.canTask ? `` : `hidden`}" onclick="waState=Object.assign(newWaState(),{to:'group',kind:'report'});switchTab('wa')">${ico(`send`)}${escapeHtml(t(`rep_send`))}</button>`;
       $id(`report-facts`).innerHTML = factsHtml(computeKpis(repTasks()), computeKpis(repTasks(1)), repMode === `week` ? `vs_prev_w` : `vs_prev_m`);
       const rows = staffStats(repTasks()), max = Math.max(1, ...rows.map(r => r.all));
@@ -2212,7 +2249,7 @@ tr:last-child td{border-bottom:0}
         await syncFromGoogleSheets(false);
       } catch (err) {
         if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); }
-        else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : err.message, `error`);
+        else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`);
       } finally { btn.disabled = false; btn.textContent = t(`btn_save_staff`); }
     }
 
@@ -2268,7 +2305,7 @@ tr:last-child td{border-bottom:0}
     async function runTaskAction(body, btn, done) {
       if (btn) btn.disabled = true;
       try { await callApi(body); if (done) showToast(done); await syncFromGoogleSheets(false); return true; }
-      catch (err) { if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); } else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : err.message, `error`); return false; }
+      catch (err) { if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); } else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`); return false; }
       finally { if (btn) btn.disabled = false; }
     }
     async function reviewTask(id, ok, note, btn) {
