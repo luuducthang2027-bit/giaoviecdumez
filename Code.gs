@@ -315,14 +315,14 @@ const xeSheet_ = () => PropertiesService.getScriptProperties().getProperty('XE_S
 const XE_GID = 257444868, XE_TU_NGAY = '2026-12-27';   // chuyến trước ngày này không lấy
 const XE_TRANG_THAI = {wait:'Chưa khởi hành', depart:'Đã khởi hành', moving:'Đang đi', arrived:'Đã đến điểm đến', unload:'Đang dỡ hàng', return:'Đang quay trở về', back:'Đã về kho'};
 function chuyen_() {
-  const ss = SpreadsheetApp.openById(xeSheet_()), sh = ss.getSheets().filter(x => x.getSheetId() === XE_GID)[0], tz = ss.getSpreadsheetTimeZone();
+  const ss = SpreadsheetApp.openById(xeSheet_()), sh = ss.getSheets().filter(x => x.getSheetId() === XE_GID)[0];
   if (!sh || sh.getLastRow() < 5) return [];
   const da = {}, dem = {}, chu = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
   read_('Trips').forEach(x => da[x.id] = x);
   const kq = [];
-  sh.getRange(5, 3, sh.getLastRow() - 4, 20).getValues().forEach(r => {   // cột C đến V
-    const m = String(r[0]).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    const ngay = r[0] && r[0].getTime ? Utilities.formatDate(r[0], tz, 'yyyy-MM-dd') : m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : '';
+  sh.getRange(5, 3, sh.getLastRow() - 4, 20).getDisplayValues().forEach(r => {   // cột C đến V, ngày hiện dạng tháng/ngày/năm
+    const m = r[0].trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    const ngay = m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : '';
     if (!ngay || ngay < XE_TU_NGAY || !chu(r[2]) || !chu(r[3])) return;
     const x = {date:ngay, type:chu(r[1]), from:chu(r[2]), to:chu(r[3]), goods:chu(r[16]), plan:chu(r[17]), partner:chu(r[18])};
     // Mã chuyến theo ngày, loại xe, tuyến và thứ tự trong ngày: sửa mô tả hay đơn vị vận chuyển không làm mất trạng thái

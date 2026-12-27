@@ -2304,7 +2304,7 @@ tr:last-child td{border-bottom:0}
       try {
         const j = await callApi({ action: `trips` });
         const sel = tripSel;
-        trips = j.trips; tripUrl = j.url; tripErr = ``; tripSel = trips.some(x => x.id === sel) ? sel : null;
+        trips = j.trips || []; tripUrl = j.url; tripErr = ``; tripSel = trips.some(x => x.id === sel) ? sel : null;
         if (notify) showToast(t(`toast_sheets_synced`));
       } catch (err) {
         if (err.message === `AUTH`) return;
