@@ -186,7 +186,7 @@ tr:last-child td{border-bottom:0}
 .subtabs button{border:0;background:none;min-height:42px;padding:0 14px;font-weight:600;font-size:14.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
 .subtabs button.on{color:var(--ink);border-color:var(--brand)}
 
-.toasts{position:fixed;right:20px;bottom:20px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:380px}
+.toasts{position:fixed;right:20px;bottom:84px;z-index:120;display:flex;flex-direction:column;gap:8px;max-width:380px}
 .toast{background:var(--ink);color:#fff;border-radius:6px;padding:12px 16px;font-size:14px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 20px rgba(28,25,23,.3)}
 .toast.is-error{background:var(--err)}.toast button{border:0;background:none;color:#ffb27a;font-weight:700;white-space:nowrap;padding:4px}
 
@@ -198,13 +198,41 @@ tr:last-child td{border-bottom:0}
 .tv table{font-size:18px}.tv th{color:#c8c3bf;font-size:15px;border-color:var(--ink-3)}.tv td{border-color:var(--ink-2)}.tv .late{color:#fca5a5}.tv .muted{color:#c8c3bf}
 
 .mob{display:none}
-@media(max-width:1100px){.map-wrap,.wa-grid{grid-template-columns:1fr}.people{max-height:300px}}
+/* đầu trang */
+.head{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;margin:-22px -28px 20px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--line)}
+.head h1{font-size:20px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.find{position:relative;flex:0 1 340px;margin-left:auto}.find .i{position:absolute;left:11px;top:11px;color:var(--muted)}.find .inp{min-height:40px;padding-left:36px;background:var(--bg);border-color:transparent}
+.bell{position:relative}.bell b{position:absolute;top:1px;right:0;min-width:18px;padding:0 5px;border-radius:9px;background:var(--err);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.pop{position:absolute;right:0;top:46px;width:360px;max-height:440px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(28,25,23,.16);z-index:45}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #eeece9;background:none;padding:12px 18px}
+.line:last-child{border-bottom:0}.line:hover{background:#faf9f7}.line strong{display:block;font-size:14.5px;font-weight:600}.line .rt{text-align:right;white-space:nowrap}
+.ov{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.ov>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.facts small{display:block;font-size:13px;color:var(--muted);min-height:20px}.facts button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}.facts button:focus-visible{outline:2px solid var(--focus);outline-offset:6px}
+.load{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px;gap:12px;align-items:center;padding:10px 18px;font-size:14px}.load span:last-child{text-align:right}
+#tasks-body tr:not(.group){cursor:pointer}#tasks-body tr:not(.group):hover td{background:#faf9f7}
+.pbar{display:flex;align-items:center;gap:9px;min-width:120px}.pbar i{flex:1;height:7px;background:#ece9e6;border-radius:2px;overflow:hidden}.pbar i::before{content:'';display:block;height:100%;width:var(--w);background:var(--c,var(--primary))}.pbar span{min-width:38px;text-align:right;font-size:13px;font-weight:600}
+.link{all:unset;cursor:pointer;font-weight:600}.link:hover{text-decoration:underline}.link:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:9px 14px;font-size:14px;margin:16px 0}.dl dt{color:var(--muted)}.dl dd{margin:0;overflow-wrap:anywhere}
+.sec{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.sec h3{font-size:14.5px;font-weight:700;margin-bottom:10px}
+.hist{list-style:none;margin:0;padding:0;font-size:14px}.hist li{padding:0 0 14px 18px;border-left:2px solid var(--line);margin-left:5px;position:relative}.hist li:last-child{border-color:transparent;padding-bottom:0}
+.hist li::before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#a8a29e}.hist li.approve::before{background:var(--ok)}.hist li.return::before{background:var(--err)}.hist li.submit::before{background:var(--primary)}
+.hist q{display:block;quotes:none;margin-top:4px;padding:8px 12px;background:var(--bg);border-radius:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+.rv{padding:16px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}.rv:last-child{border-bottom:0}.rv .why{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.rv .why .inp{flex:1;min-width:200px}
+#print-area{display:none}
+@media print{
+ @page{size:A4;margin:18mm 16mm 16mm 20mm}
+ html,body{background:#fff!important}body>*:not(#print-area){display:none!important}
+ #print-area{display:block;color:#000;font:12pt/1.4 'Times New Roman',Times,serif}#print-area *{font-family:'Times New Roman',Times,serif!important}
+ #print-area table{font-size:11pt;margin:6pt 0 10pt}#print-area th,#print-area td{border:1px solid #777;padding:4pt 6pt;color:#000;vertical-align:top}#print-area th{background:#f2f2f2!important;text-align:center;white-space:normal;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print-area tr{break-inside:avoid}#print-area .lh td{border:0;text-align:center;width:50%;padding:0}#print-area h1{font-size:15pt;text-align:center;margin:14pt 0 2pt}#print-area h2{font-size:12pt;margin:10pt 0 2pt}#print-area .c{text-align:center}#print-area .sg{margin:18pt 0 0 50%;text-align:center;break-inside:avoid}#print-area .sg p:last-child{margin-top:62pt}
+}
+@media(max-width:1100px){.ov{grid-template-columns:1fr}.map-wrap,.wa-grid{grid-template-columns:1fr}.people{max-height:300px}}
 @media(max-width:860px){
  .login{grid-template-columns:1fr}.login-side{padding:28px 24px;border-left:0;border-top:6px solid var(--brand);gap:24px}.login-side p{display:none}.login-form{padding:28px 24px;justify-content:flex-start}
  .shell{display:block}
  .side{position:fixed;inset:0 auto 0 0;width:270px;z-index:80;height:100%;transform:translateX(-100%);visibility:hidden;transition:transform .2s;overflow:auto}
  .side.open{transform:none;visibility:visible}.side-veil{position:fixed;inset:0;z-index:79;background:rgba(28,25,23,.5)}
- .main{padding:14px 14px 90px}.top h1{font-size:20px}
+ .main{padding:14px 14px 90px}.head{margin:-14px -14px 14px;padding:8px 10px;gap:4px;flex-wrap:wrap}.head h1{font-size:18px}.find{order:9;flex:1 0 100%;margin:4px 0 0}.head .btn span{display:none}.head .btn{padding:0 11px}.pop{position:fixed;left:10px;right:10px;top:60px;width:auto}.rv{grid-template-columns:1fr}
  .mob-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
  .mob-bar button{flex:1;border:0;background:none;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:500;color:var(--muted);min-width:0}
  .mob-bar button.active{color:var(--primary);font-weight:700}
@@ -216,7 +244,7 @@ tr:last-child td{border-bottom:0}
  #tasks-table tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
  #tasks-table tr.group{display:block;padding:8px 14px;background:#faf9f7}#tasks-table td{display:block;padding:0;border:0;background:none}
  #tasks-table .c-t,#tasks-table .c-p{grid-column:1/-1}#tasks-table .c-d{text-align:right}
- #tasks-table .c-s{align-self:center}
+ #tasks-table .c-s{align-self:center}#tasks-table .c-a{display:none}
  .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
  .toasts{left:14px;right:14px;bottom:76px;max-width:none}.stage{height:380px;min-height:0}
  .tv{padding:16px}.tv-top{flex-wrap:wrap}
@@ -227,7 +255,7 @@ tr:last-child td{border-bottom:0}
 <link rel="stylesheet" href="/assethome/qlts.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /> <rect width="5" height="5" x="16" y="3" rx="1" /> <rect width="5" height="5" x="3" y="16" rx="1" /> <path d="M21 16h-3a2 2 0 0 0-2 2v3" /> <path d="M21 21v.01" /> <path d="M12 7v3a2 2 0 0 1-2 2H7" /> <path d="M3 12h.01" /> <path d="M12 3h.01" /> <path d="M12 16v.01" /> <path d="M16 12h1" /> <path d="M21 12v.01" /> <path d="M12 21v-1" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol></svg>
 <section id="login-screen" class="login">
   <div class="login-side">
     <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f26522"/><path d="M12 46V18h7.5l14 18.2V18H41v28h-7.2L19.5 27.4V46H12z" fill="#fff"/><path d="M45 18c4.8 4.2 7.5 9.2 7.5 14s-2.7 9.8-7.5 14" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="49" cy="32" r="3" fill="#fff"/></svg><span>NATCOM<small data-i18n="dept">Phòng Quản lý Tài sản</small></span></div>
@@ -250,7 +278,9 @@ tr:last-child td{border-bottom:0}
   <aside class="side" id="side">
     <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#f26522"/><path d="M12 46V18h7.5l14 18.2V18H41v28h-7.2L19.5 27.4V46H12z" fill="#fff"/><path d="M45 18c4.8 4.2 7.5 9.2 7.5 14s-2.7 9.8-7.5 14" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="49" cy="32" r="3" fill="#fff"/></svg><span><span data-i18n="app_title"></span><small>NATCOM</small></span></div>
     <nav class="nav" id="nav" aria-label="Menu">
+      <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
       <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span><b id="badge-late" class="hidden"></b></button>
+      <button type="button" data-tab="review" class="need-task" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span><b id="badge-review" class="hidden"></b></button>
       <button type="button" data-tab="map" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
       <button type="button" data-tab="wa" class="need-task" onclick="switchTab('wa')"><svg class="i"><use href="#i-message-circle"/></svg><span data-i18n="nav_wa"></span></button>
       <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
@@ -270,20 +300,30 @@ tr:last-child td{border-bottom:0}
   <div class="side-veil hidden" id="side-veil" onclick="toggleSide(false)"></div>
 
   <main class="main">
-    <div class="top">
+    <div class="head">
       <button type="button" class="icon-btn menu-btn" onclick="toggleSide(true)" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
       <h1 id="page-title"></h1>
       <button type="button" class="sync" id="sync" onclick="syncFromGoogleSheets(true)"><i></i><span id="sync-text"></span></button>
-      <span class="grow"></span>
-      <button type="button" class="btn btn-main" id="btn-new-task" onclick="openTaskForm()"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="btn_new_task"></span></button>
+      <label class="find"><svg class="i"><use href="#i-search"/></svg><input class="inp" id="filter-search" type="search" oninput="onSearch()" data-ph="filter_search_ph" data-al="filter_search_ph"></label>
+      <div class="bell" id="bell"><button type="button" class="icon-btn" onclick="toggleBell()" data-al="bell" aria-expanded="false" id="bell-btn"><svg class="i"><use href="#i-bell"/></svg></button><b id="bell-n" class="hidden"></b><div class="pop hidden" id="bell-pop"></div></div>
+      <button type="button" class="btn btn-main" id="btn-new-task" onclick="openTaskForm()" data-al="btn_new_task"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="btn_new_task"></span></button>
     </div>
 
-    <section id="panel-tasks" class="tab-panel">
+    <section id="panel-overview" class="tab-panel">
+      <div class="panel facts" id="ov-facts"></div>
+      <div class="ov"><div><div class="panel"><div class="panel-h"><h2 data-i18n="ov_now"></h2></div><div id="ov-now"></div></div></div>
+      <div><div class="panel"><div class="panel-h"><h2 data-i18n="ov_load"></h2></div><div id="ov-load" style="padding:6px 0"></div><div class="key" style="padding:4px 18px 16px;margin:0"><span style="--c:var(--ok)" data-i18n="status_completed"></span><span style="--c:#e9a15b" data-i18n="rep_open"></span><span style="--c:var(--err)" data-i18n="status_overdue"></span></div></div>
+      <div class="panel"><div class="panel-h"><h2 data-i18n="fleet_panel_title"></h2></div><div id="ov-trips"></div></div></div></div>
+    </section>
+
+    <section id="panel-review" class="tab-panel hidden"><div class="panel" id="review-list"></div></section>
+
+    <section id="panel-tasks" class="tab-panel hidden">
       <div class="panel week" id="week-strip"></div>
       <div class="panel">
         <div class="bar">
           <div class="chips" id="status-chips"></div>
-          <label class="search"><svg class="i"><use href="#i-search"/></svg><input class="inp" id="filter-search" type="search" oninput="renderTasks()" data-ph="filter_search_ph"></label>
+          <span class="grow"></span>
           <select class="inp" id="filter-assignee" onchange="renderTasks()" data-al="filter_assignee"></select>
         </div>
         <table id="tasks-table"><thead><tr><th data-i18n="col_task"></th><th data-i18n="col_assignee"></th><th data-i18n="col_deadline"></th><th data-i18n="col_progress"></th><th data-i18n="col_status"></th><th></th></tr></thead><tbody id="tasks-body"></tbody></table>
@@ -338,12 +378,15 @@ tr:last-child td{border-bottom:0}
   </main>
 
   <nav class="mob-bar" aria-label="Menu">
+    <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
     <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span></button>
+    <button type="button" data-tab="review" class="need-task" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span></button>
     <button type="button" data-tab="map" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
-    <button type="button" data-tab="wa" class="need-task" onclick="switchTab('wa')"><svg class="i"><use href="#i-message-circle"/></svg><span data-i18n="nav_wa_short"></span></button>
     <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
   </nav>
 </div>
+
+<div class="drawer hidden" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detail-title"><div class="box"><header><h2 data-i18n="detail"></h2><button type="button" class="icon-btn" onclick="closeDrawers()" data-al="btn_close"><svg class="i"><use href="#i-x"/></svg></button></header><div class="body" id="detail-body"></div><footer id="detail-foot"></footer></div></div>
 
 <div class="drawer hidden" id="task-drawer" role="dialog" aria-modal="true" aria-labelledby="task-form-heading">
   <form class="box" id="task-form" onsubmit="handleSaveTask(event)">
@@ -356,7 +399,7 @@ tr:last-child td{border-bottom:0}
       <label class="field"><span data-i18n="field_hub"></span><select class="inp" id="task-hub"></select></label>
       <label class="field"><span data-i18n="field_truck"></span><input class="inp" id="task-truck" maxlength="40" data-ph="truck_ph"></label>
       <label class="field"><span data-i18n="field_priority"></span><select class="inp" id="task-priority"><option value="high" data-i18n="prio_high"></option><option value="medium" selected data-i18n="prio_medium"></option><option value="low" data-i18n="prio_low"></option></select></label>
-      <label class="field"><span data-i18n="field_status"></span><select class="inp" id="task-status"><option value="pending" data-i18n="status_pending"></option><option value="in_progress" data-i18n="status_in_progress"></option><option value="returning" data-i18n="status_returning"></option><option value="completed" data-i18n="status_completed"></option></select></label>
+      <label class="field"><span data-i18n="field_status"></span><select class="inp" id="task-status"><option value="pending" data-i18n="status_pending"></option><option value="in_progress" data-i18n="status_in_progress"></option><option value="returning" data-i18n="status_returning"></option><option value="review" data-i18n="status_review"></option><option value="completed" data-i18n="status_completed"></option></select></label>
       <label class="field wide"><span data-i18n="field_notes"></span><textarea class="inp" id="task-notes"></textarea></label>
       <label class="check wide"><input type="checkbox" id="task-wa"><span><span data-i18n="task_wa"></span><br><small class="muted" id="task-wa-note"></small></span></label>
     </div>
@@ -393,6 +436,7 @@ tr:last-child td{border-bottom:0}
 
 <section id="tv-overlay" class="tv hidden"><div class="tv-top"><h1 data-i18n="app_title"></h1><time id="tv-live-clock"></time><button type="button" class="icon-btn" onclick="closeTvMode()" data-al="btn_exit_tv"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="facts" id="tv-facts"></div><table><thead><tr><th data-i18n="col_task"></th><th data-i18n="col_truck"></th><th data-i18n="col_assignee"></th><th data-i18n="col_deadline"></th><th class="r" data-i18n="col_progress"></th></tr></thead><tbody id="tv-tasks-tbody"></tbody></table></section>
+<div id="print-area"></div>
 <div id="toast-region" class="toasts" aria-live="polite"></div>
 
 <script>
@@ -620,6 +664,19 @@ tr:last-child td{border-bottom:0}
 
     // Chữ bổ sung cho giao diện mới: [vi, en, ht]
     const I18N_NEW = {
+      nav_overview: ['Tổng quan', 'Overview', 'Apèsi'], nav_review: ['Chờ duyệt', 'To approve', 'Pou apwouve'], status_review: ['Chờ duyệt', 'Awaiting approval', 'Ap tann apwobasyon'], chip_review: ['Chờ duyệt', 'To approve', 'Pou apwouve'], grp_review: ['Chờ duyệt', 'Awaiting approval', 'Ap tann apwobasyon'],
+      bell: ['Thông báo', 'Notifications', 'Notifikasyon'], bell_none: ['Không có việc nào cần chú ý', 'Nothing needs attention', 'Pa gen anyen ki ijan'],
+      ov_now: ['Cần xử lý ngay', 'Needs attention', 'Bezwen atansyon'], ov_load: ['Khối lượng từng người', 'Workload by person', 'Travay pa moun'], ov_ok: ['Không có việc nào gấp', 'Nothing urgent', 'Pa gen anyen ijan'], ov_ok_d: ['Việc quá hạn, đến hạn hôm nay và chờ duyệt sẽ hiện ở đây.', 'Overdue, due today and awaiting approval tasks appear here.', 'Travay an reta, pou jodi a ak pou apwouve ap parèt la.'],
+      vs_prev_w: ['tuần trước {n}', 'last week {n}', 'semèn pase {n}'], vs_prev_m: ['tháng trước {n}', 'last month {n}', 'mwa pase {n}'], people_n: ['{n} người', '{n} people', '{n} moun'], of_total: ['{n}% tổng số', '{n}% of total', '{n}% nan total'], need_you: ['cần người giao việc duyệt', 'waiting for a manager', 'ap tann yon responsab'],
+      detail: ['Chi tiết công việc', 'Task details', 'Detay travay'], act_submit: ['Báo đã xong', 'Report as done', 'Rapòte fini'], act_approve: ['Duyệt', 'Approve', 'Apwouve'], act_return: ['Trả lại', 'Return', 'Voye tounen'], act_reopen: ['Mở lại việc', 'Reopen', 'Relouvri'],
+      why_ph: ['Lý do trả lại, ví dụ: thiếu ảnh bàn giao', 'Reason, e.g. handover photo missing', 'Rezon, egz: foto remèt la manke'], why_need: ['Cần ghi lý do trả lại', 'Enter a reason first', 'Ekri rezon an anvan'],
+      ok_approved: ['Đã duyệt', 'Approved', 'Apwouve'], ok_returned: ['Đã trả lại', 'Returned', 'Voye tounen'], ok_submitted: ['Đã báo xong, chờ duyệt', 'Reported, awaiting approval', 'Rapòte, ap tann apwobasyon'],
+      review_none: ['Không có việc nào chờ duyệt', 'Nothing to approve', 'Pa gen anyen pou apwouve'], review_none_d: ['Khi nhân viên báo xong, việc sẽ hiện ở đây.', 'Tasks appear here when staff report them done.', 'Travay ap parèt la lè anplwaye rapòte yo fini.'], sent_at: ['Báo xong {t}', 'Reported {t}', 'Rapòte {t}'], by_ok: ['Người duyệt', 'Approved by', 'Apwouve pa'],
+      talk: ['Trao đổi và lịch sử', 'Comments and history', 'Kòmantè ak istwa'], talk_ph: ['Viết trao đổi về việc này', 'Write a comment', 'Ekri yon kòmantè'], talk_send: ['Gửi', 'Send', 'Voye'], hist_none: ['Chưa có lịch sử', 'No history yet', 'Poko gen istwa'],
+      h_create: ['giao việc', 'created the task', 'bay travay la'], h_submit: ['báo đã xong', 'reported it done', 'rapòte li fini'], h_approve: ['duyệt hoàn thành', 'approved it', 'apwouve li'], h_return: ['trả lại', 'returned it', 'voye l tounen'], h_status: ['đổi trạng thái: {x}', 'set status: {x}', 'chanje estati: {x}'], h_progress: ['cập nhật tiến độ {x}', 'updated progress {x}', 'mete pwogrè ajou {x}'], h_edit: ['sửa {x}', 'edited {x}', 'modifye {x}'], h_notify: ['nhắn WhatsApp', 'sent a WhatsApp message', 'voye WhatsApp'], h_comment: ['trao đổi', 'commented', 'kòmante'],
+      per_week: ['Theo tuần', 'Weekly', 'Pa semèn'], per_month: ['Theo tháng', 'Monthly', 'Pa mwa'], month_n: ['Tháng {n}', 'Month {n}', 'Mwa {n}'], print: ['In / lưu PDF', 'Print / save PDF', 'Enprime / PDF'],
+      p_title: ['BÁO CÁO KẾT QUẢ GIAO VIỆC', 'TASK RESULTS REPORT', 'RAPÒ REZILTA TRAVAY'], p_co: ['CÔNG TY NATCOM', 'NATCOM S.A.', 'NATCOM S.A.'], p_dept: ['PHÒNG QUẢN LÝ TÀI SẢN', 'ASSET DEPARTMENT', 'DEPATMAN JESYON BYEN'], p_no: ['Số:', 'No.:', 'Nº:'], p_rep: ['CỘNG HOÀ HAITI', 'REPUBLIC OF HAITI', 'REPIBLIK AYITI'], p_motto: ['Tự do – Bình đẳng – Bác ái', 'Liberty – Equality – Fraternity', 'Libète – Egalite – Fratènite'],
+      p_1: ['I. Kết quả chung', 'I. Overall results', 'I. Rezilta jeneral'], p_2: ['II. Kết quả từng người', 'II. Results by person', 'II. Rezilta pa moun'], p_3: ['III. Danh sách công việc', 'III. Task list', 'III. Lis travay'], p_prev: ['Kỳ trước', 'Previous period', 'Peryòd anvan'], p_now: ['Kỳ này', 'This period', 'Peryòd sa a'], p_item: ['Chỉ tiêu', 'Indicator', 'Endikatè'], p_sign: ['TRƯỞNG PHÒNG QLTS', 'HEAD OF ASSET DEPARTMENT', 'CHÈF DEPATMAN BYEN'], p_sign2: ['(Ký, ghi rõ họ tên)', '(Signature and full name)', '(Siyati ak non konplè)'], no_col: ['STT', 'No.', 'Nº'],
       app_title: ['Giao việc tuần', 'Weekly tasks', 'Travay chak semèn'],
       dept: ['Phòng Quản lý Tài sản', 'Asset Management Department', 'Depatman Jesyon Byen'],
       login_desc: ['Giao việc, theo dõi chuyến xe và nhắc hạn cho Tổng kho Dumez.', 'Assign work, follow trucks and chase deadlines for the Dumez central warehouse.', 'Bay travay, swiv kamyon epi raple delè pou depo santral Dumez.'],
@@ -750,7 +807,7 @@ tr:last-child td{border-bottom:0}
     let sessionToken = null;
     let appState = null;
     let currentUser = null;
-    let currentTab = `tasks`;
+    let currentTab = `overview`;
     let isAudioMuted = false;
     let selectedMapTaskId = null;
     let alertedTaskState = {};
@@ -825,9 +882,8 @@ tr:last-child td{border-bottom:0}
     // 5. DEADLINE & ALERT ENGINE (20-MIN WARNING, OVERDUE, AUDIO, VIBRATE, NOTIFY)
     // =========================================================================
     function getTaskTimingState(task) {
-      if (task.status === `completed` || Number(task.progress) >= 100) {
-        return { kind: `completed`, diffMin: 0 };
-      }
+      if (task.status === `completed`) return { kind: `completed`, diffMin: 0 };
+      if (task.status === `review`) return { kind: `review`, diffMin: 0 };
       const deadlineMs = new Date(task.deadline).getTime();
       if (Number.isNaN(deadlineMs)) return { kind: `normal`, diffMin: 999 };
       const diffMin = Math.round((deadlineMs - Date.now()) / 60000);
@@ -838,7 +894,7 @@ tr:last-child td{border-bottom:0}
 
     function formatCountdownText(task) {
       const timing = getTaskTimingState(task);
-      if (timing.kind === `completed`) return t(`status_completed`);
+      if (timing.kind === `completed` || timing.kind === `review`) return t(`status_${timing.kind}`);
       const absMin = Math.abs(timing.diffMin);
       const hrs = Math.floor(absMin / 60);
       const mins = absMin % 60;
@@ -956,6 +1012,7 @@ tr:last-child td{border-bottom:0}
       appState.staff = json.staff;
       appState.tasks = json.tasks;
       appState.loginLogs = json.loginLogs;
+      appState.history = json.history || [];
       appState.sheetsConfig.sheetUrl = json.sheetUrl || ``;
       currentUser = json.user;
       appState.sheetsConfig.lastSyncStatus = `ok`;
@@ -996,23 +1053,23 @@ tr:last-child td{border-bottom:0}
     async function updateTaskProgress(taskId, newVal) {
       const task = appState.tasks.find(x => x.id === taskId);
       if (!task) return;
-      const pct = Math.max(0, Math.min(100, Number(newVal)));
+      const pct = Math.max(0, Math.min(100, Number(newVal))), now = new Date().toISOString();
       task.progress = pct;
       if (pct >= 100) {
-        task.status = `completed`;
-        task.completedAt = task.completedAt || new Date().toISOString();
-      } else if (pct > 0 && task.status === `pending`) {
-        task.status = task.returning ? `returning` : `in_progress`;
-        task.completedAt = null;
-      } else if (pct < 100 && task.status === `completed`) {
-        task.status = task.returning ? `returning` : `in_progress`;
-        task.completedAt = null;
+        // Người giao việc bấm xong là xong; người khác báo xong thì chờ duyệt
+        task.status = currentUser.canTask ? `completed` : `review`;
+        task.submittedAt = task.submittedAt || now;
+        task.completedAt = currentUser.canTask ? now : null;
+        task.returning = false;
+      } else {
+        task.status = task.returning ? `returning` : pct > 0 ? `in_progress` : `pending`;
+        task.completedAt = task.submittedAt = null;
       }
-      task.updatedAt = new Date().toISOString();
-      await savePersistentState();
+      task.updatedAt = now;
       renderAllViews();
-      checkDeadlines();
-      syncSingleRecordToSheets(`upsertTask`, task);
+      if (pct >= 100) showToast(t(currentUser.canTask ? `ok_approved` : `ok_submitted`));
+      await syncSingleRecordToSheets(`upsertTask`, task);
+      syncFromGoogleSheets(false);
     }
 
     async function toggleTaskReturning(taskId) {
@@ -1573,7 +1630,9 @@ tr:last-child td{border-bottom:0}
     const APP_URL = `https://luuducthang2027-bit.github.io/giaoviecdumez/`;
     let weekOffset = 0, dayFilter = null, statusFilter = `all`, adminTab = `staff`;
     const isAdminUser = () => Boolean(currentUser && currentUser.role === `admin`);
-    const isDone = tk => tk.status === `completed` || Number(tk.progress) >= 100;
+    const isDone = tk => tk.status === `completed`;
+    const isReview = tk => tk.status === `review`;
+    const doneAt = tk => tk.submittedAt || tk.completedAt || tk.updatedAt;
     const isLate = tk => getTaskTimingState(tk).kind === `overdue`;
 
     function readStore(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
@@ -1638,7 +1697,7 @@ tr:last-child td{border-bottom:0}
       document.querySelectorAll(`.need-task`).forEach(b => b.classList.toggle(`hidden`, !currentUser.canTask));
       populateSelects();
       applyTranslations();
-      switchTab(`tasks`);
+      switchTab(`overview`);
       checkDeadlines();
       loadPortalContacts();
     }
@@ -1660,7 +1719,7 @@ tr:last-child td{border-bottom:0}
     }
 
     function switchTab(tab) {
-      if (tab === `admin` && !isAdminUser()) tab = `tasks`;
+      if ((tab === `admin` && !isAdminUser()) || (tab === `review` && !currentUser.canTask)) tab = `overview`;
       currentTab = tab;
       toggleSide(false);
       document.querySelectorAll(`[data-tab]`).forEach(b => {
@@ -1683,10 +1742,17 @@ tr:last-child td{border-bottom:0}
 
     function renderAllViews() {
       if (!currentUser) return;
-      $id(`btn-new-task`).classList.toggle(`hidden`, !(currentUser.canTask && (currentTab === `tasks` || currentTab === `map`)));
+      $id(`btn-new-task`).classList.toggle(`hidden`, !(currentUser.canTask && [`overview`, `tasks`, `map`].includes(currentTab)));
       const late = appState.tasks.filter(isLate).length, badge = $id(`badge-late`);
       badge.textContent = late;
       badge.classList.toggle(`hidden`, !late);
+      const wait = appState.tasks.filter(isReview).length, br = $id(`badge-review`);
+      br.textContent = wait;
+      br.classList.toggle(`hidden`, !wait);
+      renderBell();
+      if (detailId && !$id(`detail-drawer`).classList.contains(`hidden`)) renderDetail();
+      if (currentTab === `overview`) renderOverview();
+      if (currentTab === `review`) renderReview();
       if (currentTab === `tasks`) { renderWeekStrip(); renderTasks(); }
       if (currentTab === `map`) renderHaitiMap();
       if (currentTab === `wa`) renderWa();
@@ -1732,11 +1798,11 @@ tr:last-child td{border-bottom:0}
     const weekLabel = () => `${t(`week_n`, { n: isoWeekNo(weekStart(weekOffset)) })} (${dm(weekStart(weekOffset))} - ${dm(addDays(weekStart(weekOffset), 6))})`;
 
     // Việc có hạn trong tuần; tuần hiện tại gồm cả việc cũ chưa xong
-    function weekTasks() {
-      const a = weekStart(weekOffset), b = addDays(a, 7);
+    function weekTasks(off) {
+      const w = off === undefined ? weekOffset : off, a = weekStart(w), b = addDays(a, 7);
       return appState.tasks.filter(tk => {
         const d = new Date(tk.deadline);
-        return (d >= a && d < b) || (weekOffset === 0 && d < a && !isDone(tk));
+        return (d >= a && d < b) || (w === 0 && d < a && !isDone(tk));
       });
     }
     function moveWeek(n) { weekOffset = n === 0 ? 0 : weekOffset + n; dayFilter = null; renderAllViews(); }
@@ -1773,7 +1839,7 @@ tr:last-child td{border-bottom:0}
         const p = findStaffById(tk.assigneeId);
         return `${tk.title} ${tk.truck} ${tk.notes} ${p ? p.fullname : ``} ${getHubLabel(findHubById(tk.hubId))}`.toLowerCase().includes(q);
       });
-      const tests = { all: () => true, late: isLate, open: tk => !isDone(tk) && !isLate(tk), done: isDone };
+      const tests = { all: () => true, late: isLate, open: tk => !isDone(tk) && !isLate(tk) && !isReview(tk), review: isReview, done: isDone };
       $id(`status-chips`).innerHTML = Object.keys(tests).map(k => `<button type="button" class="chip ${k === `late` ? `bad` : ``} ${statusFilter === k ? `on` : ``}" aria-pressed="${statusFilter === k}" onclick="statusFilter='${k}';renderTasks()">${escapeHtml(t(`chip_${k}`))}<b class="num">${base.filter(tests[k]).length}</b></button>`).join(``);
       const list = base.filter(tests[statusFilter]).sort((x, y) => new Date(x.deadline) - new Date(y.deadline));
 
@@ -1786,8 +1852,8 @@ tr:last-child td{border-bottom:0}
         body.innerHTML = ``;
         return;
       }
-      const groups = { late: [], today: [], next: [], done: [] };
-      list.forEach(tk => groups[isDone(tk) ? `done` : isLate(tk) ? `late` : sameDay(new Date(tk.deadline), new Date()) ? `today` : `next`].push(tk));
+      const groups = { late: [], review: [], today: [], next: [], done: [] };
+      list.forEach(tk => groups[isDone(tk) ? `done` : isReview(tk) ? `review` : isLate(tk) ? `late` : sameDay(new Date(tk.deadline), new Date()) ? `today` : `next`].push(tk));
       body.innerHTML = Object.keys(groups).filter(k => groups[k].length).map(k =>
         `<tr class="group ${k === `late` ? `bad` : ``}"><td colspan="6">${escapeHtml(t(`grp_${k}`))} (${groups[k].length})</td></tr>` + groups[k].map(taskRowHtml).join(``)).join(``);
     }
@@ -1795,21 +1861,26 @@ tr:last-child td{border-bottom:0}
     function statusTag(tk) {
       const k = getTaskTimingState(tk).kind;
       if (k === `overdue`) return `<span class="tag err">${escapeHtml(t(`status_overdue`))}</span>`;
+      if (isReview(tk)) return `<span class="tag info">${escapeHtml(t(`status_review`))}</span>`;
       if (isDone(tk)) return `<span class="tag ok">${escapeHtml(t(`status_completed`))}</span>`;
       if (k === `due_soon`) return `<span class="tag warn">${escapeHtml(t(`status_due_soon`))}</span>`;
-      return `<span class="tag ${tk.status === `pending` ? `` : `info`}">${escapeHtml(t(tk.returning ? `status_returning` : `status_${tk.status}`))}</span>`;
+      return `<span class="tag">${escapeHtml(t(tk.returning ? `status_returning` : `status_${tk.status}`))}</span>`;
     }
 
     function taskRowHtml(tk) {
-      const p = findStaffById(tk.assigneeId), kind = getTaskTimingState(tk).kind, id = escapeHtml(tk.id);
+      const p = findStaffById(tk.assigneeId), kind = getTaskTimingState(tk).kind, id = escapeHtml(tk.id), n = Number(tk.progress) || 0;
       const where = [tk.truck, getHubLabel(findHubById(tk.hubId))].filter(Boolean).join(`, `);
-      return `<tr>
-        <td class="c-t"><div class="task-t">${escapeHtml(tk.title)}${tk.priority === `high` ? `<span class="hi">${escapeHtml(t(`urgent`))}</span>` : ``}</div><div class="muted sm">${escapeHtml(where)}${tk.notes ? `<br>${escapeHtml(tk.notes)}` : ``}</div></td>
+      return `<tr onclick="openDetail('${id}')">
+        <td class="c-t"><button type="button" class="link">${escapeHtml(tk.title)}</button>${tk.priority === `high` ? `<span class="tag err" style="margin-left:8px">${escapeHtml(t(`urgent`))}</span>` : ``}<div class="muted sm">${escapeHtml(where)}</div></td>
         <td class="c-w">${escapeHtml(p ? p.fullname : `-`)}</td>
-        <td class="c-d num"><div>${formatDateTimeShort(tk.deadline)}</div>${isDone(tk) ? `` : `<div class="sm ${kind === `overdue` ? `late` : kind === `due_soon` ? `soon` : `muted`}">${escapeHtml(formatCountdownText(tk))}</div>`}</td>
-        <td class="c-p"><div class="prog"><input type="range" min="0" max="100" step="5" value="${Number(tk.progress) || 0}" ${canModifyTaskProgress(tk) ? `` : `disabled`} aria-label="${escapeHtml(t(`col_progress`))}: ${escapeHtml(tk.title)}" oninput="this.dataset.drag=1;this.nextElementSibling.textContent=this.value+'%'" onchange="delete this.dataset.drag;updateTaskProgress('${id}',this.value)"><output>${Number(tk.progress) || 0}%</output></div></td>
+        <td class="c-d num"><div>${formatDateTimeShort(tk.deadline)}</div>${isDone(tk) || isReview(tk) ? `` : `<div class="sm ${kind === `overdue` ? `late` : kind === `due_soon` ? `soon` : `muted`}">${escapeHtml(formatCountdownText(tk))}</div>`}</td>
+        <td class="c-p">${progressHtml(tk)}</td>
         <td class="c-s">${statusTag(tk)}</td>
-        <td class="c-a"><div class="acts">${currentUser.canTask ? `<button type="button" class="icon-btn wa" onclick="messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button><button type="button" class="btn btn-text btn-sm" onclick="editTask('${id}')">${escapeHtml(t(`btn_edit`))}</button><button type="button" class="btn btn-del btn-sm" onclick="deleteTaskWithConfirm('${id}',this)">${escapeHtml(t(`btn_delete`))}</button>` : ``}</div></td></tr>`;
+        <td class="c-a">${currentUser.canTask && !isDone(tk) && !isReview(tk) ? `<div class="acts"><button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button></div>` : ``}</td></tr>`;
+    }
+    function progressHtml(tk) {
+      const n = Number(tk.progress) || 0;
+      return `<div class="pbar num" style="--w:${n}%;--c:${isDone(tk) ? `var(--ok)` : isLate(tk) ? `var(--err)` : `var(--primary)`}"><i></i><span>${n}%</span></div>`;
     }
 
     function populateSelects() {
@@ -1844,7 +1915,7 @@ tr:last-child td{border-bottom:0}
       e.preventDefault();
       const old = appState.tasks.find(x => x.id === $id(`task-edit-id`).value), status = $id(`task-status`).value;
       let progress = old ? Number(old.progress) || 0 : 0;
-      if (status === `completed`) progress = 100; else if (progress >= 100) progress = 90;
+      if (status === `completed` || status === `review`) progress = 100; else if (progress >= 100) progress = 90;
       const now = new Date().toISOString();
       const rec = Object.assign({}, old, {
         id: old ? old.id : `tsk_${Date.now()}`, title: $id(`task-title`).value.trim(), assigneeId: $id(`task-assignee`).value, priority: $id(`task-priority`).value,
@@ -1879,14 +1950,14 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     // CHUYẾN XE
     // =========================================================================
-    const activeTrips = () => appState.tasks.filter(tk => tk.truck && !isDone(tk));
+    const activeTrips = () => appState.tasks.filter(tk => tk.truck && !isDone(tk) && !isReview(tk));
     function renderMapFleetSidebar() {
       const trips = activeTrips(), box = $id(`map-selected-detail`);
       if (!trips.some(x => x.id === selectedMapTaskId)) selectedMapTaskId = trips[0] ? trips[0].id : null;
       const s = trips.find(x => x.id === selectedMapTaskId), p = s && findStaffById(s.assigneeId);
       box.innerHTML = s ? `<div class="pad" style="border-bottom:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><strong class="grow" style="font-size:18px">${escapeHtml(s.truck)}</strong>${statusTag(s)}</div>
         <p>${escapeHtml(s.title)}</p><p class="muted sm">${escapeHtml(getHubLabel(findHubById(s.hubId)))}<br>${escapeHtml(p ? p.fullname : `-`)}, ${formatDateTimeShort(s.deadline)} (${escapeHtml(formatCountdownText(s))})</p>
-        ${canModifyTaskProgress(s) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-main btn-sm" onclick="updateTaskProgress('${escapeHtml(s.id)}',100)">${escapeHtml(t(`btn_mark_done`))}</button><button type="button" class="btn btn-line btn-sm" onclick="toggleTaskReturning('${escapeHtml(s.id)}')">${escapeHtml(t(s.returning ? `btn_unmark_return` : `btn_mark_return`))}</button></div>` : ``}</div>`
+        ${canModifyTaskProgress(s) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-main btn-sm" onclick="updateTaskProgress('${escapeHtml(s.id)}',100)">${escapeHtml(t(currentUser.canTask ? `btn_mark_done` : `act_submit`))}</button><button type="button" class="btn btn-line btn-sm" onclick="toggleTaskReturning('${escapeHtml(s.id)}')">${escapeHtml(t(s.returning ? `btn_unmark_return` : `btn_mark_return`))}</button></div>` : ``}</div>`
         : `<div class="empty"><strong>${escapeHtml(t(`map_none`))}</strong>${escapeHtml(t(`map_none_d`))}</div>`;
       $id(`map-fleet-list`).innerHTML = trips.length < 2 ? `` : trips.map(tk => `<button type="button" class="trip ${tk.id === selectedMapTaskId ? `on` : ``}" onclick="selectMapTask('${escapeHtml(tk.id)}')"><span class="grow"><strong>${escapeHtml(tk.truck)}</strong><span class="muted sm">${escapeHtml(getHubLabel(findHubById(tk.hubId)))}</span></span><span class="num sm ${isLate(tk) ? `late` : `muted`}">${Number(tk.progress) || 0}%</span></button>`).join(``);
     }
@@ -1933,7 +2004,7 @@ tr:last-child td{border-bottom:0}
       if (tk.notes) x.push(`${t(`m_note`)}: ${tk.notes}`);
       return x.join(`\n`);
     }
-    const openTasksOf = id => appState.tasks.filter(tk => tk.assigneeId === id && !isDone(tk)).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+    const openTasksOf = id => appState.tasks.filter(tk => tk.assigneeId === id && !isDone(tk) && !isReview(tk)).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
     const msgNew = (p, tk) => inLang(waLang, () => `${t(`m_hello`, { n: p.fullname })}\n${t(`m_new`)}\n\n${taskLines(tk)}\n\n${t(`m_link`)} ${APP_URL}`);
     const msgRemind = p => inLang(waLang, () => {
       const all = openTasksOf(p.id), late = all.filter(isLate), rest = all.filter(tk => !isLate(tk)), out = [t(`m_hello`, { n: p.fullname })];
@@ -2055,25 +2126,49 @@ tr:last-child td{border-bottom:0}
     // BÁO CÁO TUẦN
     // =========================================================================
     function computeKpis(tasks) {
-      const done = tasks.filter(isDone), onTime = done.filter(tk => new Date(tk.completedAt || tk.updatedAt) <= new Date(tk.deadline)).length;
-      return { total: tasks.length, completedCount: done.length, overdueCount: tasks.filter(isLate).length, completionRate: tasks.length ? Math.round(done.length / tasks.length * 100) : 0, onTimeRate: done.length ? Math.round(onTime / done.length * 100) : null };
+      const done = tasks.filter(isDone), late = tasks.filter(isLate), onTime = done.filter(tk => new Date(doneAt(tk)) <= new Date(tk.deadline)).length;
+      return { total: tasks.length, completedCount: done.length, overdueCount: late.length, lateList: late, reviewCount: tasks.filter(isReview).length, completionRate: tasks.length ? Math.round(done.length / tasks.length * 100) : 0, onTimeRate: done.length ? Math.round(onTime / done.length * 100) : null };
     }
-    function staffStats() {
-      const list = weekTasks();
+    function staffStats(list) {
+      list = list || weekTasks();
       return appState.staff.map(s => { const m = computeKpis(list.filter(tk => tk.assigneeId === s.id)); return { s, all: m.total, done: m.completedCount, late: m.overdueCount, rate: m.onTimeRate }; }).filter(r => r.all || r.s.role !== `admin`).sort((a, b) => b.all - a.all);
     }
-    function factsHtml(m) {
-      return [[`rep_total`, m.total], [`rep_done`, `${m.completedCount} (${m.completionRate}%)`], [`rep_ontime`, m.onTimeRate === null ? `-` : `${m.onTimeRate}%`], [`rep_late`, m.overdueCount, m.overdueCount > 0]].map(([k, v, bad]) => `<div><span>${escapeHtml(t(k))}</span><strong class="num ${bad ? `bad` : ``}">${v}</strong></div>`).join(``);
+    function factsHtml(m, prev, label) {
+      const late = new Set(m.lateList.map(tk => tk.assigneeId)).size;
+      return [[`rep_total`, m.total, prev ? t(label, { n: prev.total }) : ``, `all`], [`rep_done`, m.completedCount, t(`of_total`, { n: m.completionRate }), `done`],
+        [`rep_late`, m.overdueCount, late ? t(`people_n`, { n: late }) : ``, `late`, m.overdueCount > 0], [`status_review`, m.reviewCount, m.reviewCount ? t(`need_you`) : ``, `review`]]
+        .map(([k, v, sub, f, bad]) => `<div><button type="button" onclick="closeTvMode();statusFilter='${f}';dayFilter=null;switchTab('tasks')"><span>${escapeHtml(t(k))}</span><strong class="num ${bad ? `bad` : ``}">${v}</strong><small>${escapeHtml(sub)}</small></button></div>`).join(``);
     }
+    let repMode = `week`, monthOffset = 0;
+    const monthStart = off => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + off, 1); };
+    function monthTasks(off) { const a = monthStart(off), b = monthStart(off + 1); return appState.tasks.filter(tk => { const d = new Date(tk.deadline); return d >= a && d < b; }); }
+    const repTasks = back => repMode === `week` ? weekTasks(weekOffset - (back || 0)) : monthTasks(monthOffset - (back || 0));
+    const repLabel = () => repMode === `week` ? weekLabel() : t(`month_n`, { n: `${monthStart(monthOffset).getMonth() + 1}/${monthStart(monthOffset).getFullYear()}` });
+    function moveRep(n) { if (repMode === `week`) return moveWeek(n); monthOffset += n; renderReport(); }
+    function evalOf(r) { return !r.all ? [``, `eval_none`] : r.late || (r.rate !== null && r.rate < 75) ? [`err`, `eval_risk`] : r.rate === null ? [`info`, `eval_run`] : r.rate < 90 ? [`warn`, `eval_good`] : [`ok`, `eval_excellent`]; }
+    function stackHtml(r, max) { const w = n => `${n / max * 100}%`; return `<div class="stack"><i style="width:${w(r.done)};background:var(--ok)"></i><i style="width:${w(r.all - r.done - r.late)};background:#e9a15b"></i><i style="width:${w(r.late)};background:var(--err)"></i></div>`; }
     function renderReport() {
-      $id(`report-week`).innerHTML = `${weekNavHtml()}<span class="grow"></span><button type="button" class="btn btn-line" onclick="exportTasksCsv()">${ico(`download`)}CSV</button><button type="button" class="btn btn-wa ${currentUser.canTask ? `` : `hidden`}" onclick="waState=Object.assign(newWaState(),{to:'group',kind:'report'});switchTab('wa')">${ico(`send`)}${escapeHtml(t(`rep_send`))}</button>`;
-      $id(`report-facts`).innerHTML = factsHtml(computeKpis(weekTasks()));
-      const rows = staffStats(), max = Math.max(1, ...rows.map(r => r.all));
-      $id(`kpi-staff-tbody`).innerHTML = rows.map(r => {
-        const open = r.all - r.done - r.late, w = n => `${n / max * 100}%`;
-        const ev = !r.all ? [``, `eval_none`] : r.late || (r.rate !== null && r.rate < 75) ? [`err`, `eval_risk`] : r.rate === null ? [`info`, `eval_run`] : r.rate < 90 ? [`warn`, `eval_good`] : [`ok`, `eval_excellent`];
-        return `<tr><td><strong>${escapeHtml(r.s.fullname)}</strong><div class="muted sm">${escapeHtml(getRoleLabel(r.s.role))}</div></td><td style="min-width:180px"><div class="stack"><i style="width:${w(r.done)};background:var(--ok)"></i><i style="width:${w(open)};background:#e9a15b"></i><i style="width:${w(r.late)};background:var(--err)"></i></div></td><td class="r num">${r.all}</td><td class="r num">${r.done}</td><td class="r num ${r.late ? `late` : ``}">${r.late}</td><td class="r num">${r.rate === null ? `-` : `${r.rate}%`}</td><td><span class="tag ${ev[0]}">${escapeHtml(t(ev[1]))}</span></td></tr>`;
-      }).join(``);
+      $id(`report-week`).innerHTML = `<div class="seg">${[`week`, `month`].map(m => `<button type="button" class="${repMode === m ? `on` : ``}" aria-pressed="${repMode === m}" onclick="repMode='${m}';renderReport()">${escapeHtml(t(`per_${m}`))}</button>`).join(``)}</div>
+        <button type="button" class="icon-btn" onclick="moveRep(-1)" aria-label="${escapeHtml(t(`p_prev`))}">${ico(`chevron-left`)}</button><strong>${escapeHtml(repLabel())}</strong><button type="button" class="icon-btn" onclick="moveRep(1)" aria-label=">">${ico(`chevron-right`)}</button>
+        <span class="grow"></span><button type="button" class="btn btn-line" onclick="exportTasksCsv()">${ico(`download`)}CSV</button><button type="button" class="btn btn-line" onclick="printReport()">${ico(`printer`)}${escapeHtml(t(`print`))}</button><button type="button" class="btn btn-wa ${currentUser.canTask ? `` : `hidden`}" onclick="waState=Object.assign(newWaState(),{to:'group',kind:'report'});switchTab('wa')">${ico(`send`)}${escapeHtml(t(`rep_send`))}</button>`;
+      $id(`report-facts`).innerHTML = factsHtml(computeKpis(repTasks()), computeKpis(repTasks(1)), repMode === `week` ? `vs_prev_w` : `vs_prev_m`);
+      const rows = staffStats(repTasks()), max = Math.max(1, ...rows.map(r => r.all));
+      $id(`kpi-staff-tbody`).innerHTML = rows.map(r => { const ev = evalOf(r); return `<tr><td><strong>${escapeHtml(r.s.fullname)}</strong><div class="muted sm">${escapeHtml(getRoleLabel(r.s.role))}</div></td><td style="min-width:180px">${stackHtml(r, max)}</td><td class="r num">${r.all}</td><td class="r num">${r.done}</td><td class="r num ${r.late ? `late` : ``}">${r.late}</td><td class="r num">${r.rate === null ? `-` : `${r.rate}%`}</td><td><span class="tag ${ev[0]}">${escapeHtml(t(ev[1]))}</span></td></tr>`; }).join(``);
+    }
+    function printReport() {
+      const e = escapeHtml, now = computeKpis(repTasks()), old = computeKpis(repTasks(1)), d = new Date(), pc = v => v === null ? `-` : `${v}%`;
+      const day = appState.lang === `vi` ? `PAP, ngày ${d.getDate()} tháng ${d.getMonth() + 1} năm ${d.getFullYear()}` : `PAP, ${dm(d)}/${d.getFullYear()}`;
+      const th = ks => `<thead><tr>${ks.map(k => `<th>${e(t(k))}</th>`).join(``)}</tr></thead>`;
+      $id(`print-area`).innerHTML = `<table class="lh"><tr><td>${e(t(`p_co`))}<br><b>${e(t(`p_dept`))}</b><br><span style="display:block;text-align:left;padding-left:30pt">${e(t(`p_no`))}</span></td><td><b>${e(t(`p_rep`))}<br>${e(t(`p_motto`))}</b><br><i>${e(day)}</i></td></tr></table>
+        <h1>${e(t(`p_title`))}</h1><p class="c"><b>${e(repLabel())}</b></p>
+        <h2>${e(t(`p_1`))}</h2><table>${th([`p_item`, `p_now`, `p_prev`])}<tbody>${[[`rep_total`, now.total, old.total], [`rep_done`, `${now.completedCount} (${now.completionRate}%)`, `${old.completedCount} (${old.completionRate}%)`], [`rep_ontime`, pc(now.onTimeRate), pc(old.onTimeRate)], [`status_review`, now.reviewCount, old.reviewCount], [`rep_late`, now.overdueCount, old.overdueCount]].map(r => `<tr><td>${e(t(r[0]))}</td><td class="c">${r[1]}</td><td class="c">${r[2]}</td></tr>`).join(``)}</tbody></table>
+        <h2>${e(t(`p_2`))}</h2><table>${th([`no_col`, `col_staff_name`, `col_assigned`, `col_completed`, `col_overdue_cnt`, `col_ontime_pct`, `col_eval`])}<tbody>${staffStats(repTasks()).map((r, i) => `<tr><td class="c">${i + 1}</td><td>${e(r.s.fullname)}</td><td class="c">${r.all}</td><td class="c">${r.done}</td><td class="c">${r.late}</td><td class="c">${pc(r.rate)}</td><td>${e(t(evalOf(r)[1]))}</td></tr>`).join(``)}</tbody></table>
+        <h2>${e(t(`p_3`))}</h2><table>${th([`no_col`, `col_task`, `col_assignee`, `col_deadline`, `col_progress`, `col_status`])}<tbody>${repTasks().sort((a, b) => new Date(a.deadline) - new Date(b.deadline)).map((tk, i) => { const p = findStaffById(tk.assigneeId); return `<tr><td class="c">${i + 1}</td><td>${e(tk.title)}</td><td>${e(p ? p.fullname : `-`)}</td><td class="c" style="white-space:nowrap">${formatDateTimeShort(tk.deadline)}</td><td class="c">${Number(tk.progress) || 0}%</td><td>${e(t(isLate(tk) ? `status_overdue` : `status_${tk.status}`))}</td></tr>`; }).join(``)}</tbody></table>
+        <div class="sg"><p><b>${e(t(`p_sign`))}</b></p><p><i>${e(t(`p_sign2`))}</i></p><p>&nbsp;</p></div>`;
+      const title = document.title;
+      document.title = `${t(`p_title`)} ${repLabel()}`.replace(/[\/:*?"<>|]/g, `-`);
+      window.print();
+      document.title = title;
     }
     function renderTvOverlay() {
       const list = weekTasks().filter(tk => !isDone(tk)).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
@@ -2124,6 +2219,103 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     // KHỞI ĐỘNG
     // =========================================================================
+    // =========================================================================
+    // TỔNG QUAN, THÔNG BÁO, DUYỆT, CHI TIẾT
+    // =========================================================================
+    let detailId = null, detailReturn = false;
+    const myScope = list => currentUser.canTask ? list : list.filter(tk => tk.assigneeId === currentUser.id);
+    function urgentTasks() {
+      const w = tk => isLate(tk) ? 0 : isReview(tk) ? 1 : 2;
+      return myScope(appState.tasks).filter(tk => isLate(tk) || (isReview(tk) && currentUser.canTask) || (!isDone(tk) && !isReview(tk) && sameDay(new Date(tk.deadline), new Date()))).sort((a, b) => w(a) - w(b) || new Date(a.deadline) - new Date(b.deadline));
+    }
+    function lineHtml(tk) {
+      const p = findStaffById(tk.assigneeId);
+      return `<button type="button" class="line" onclick="toggleBell(false);openDetail('${escapeHtml(tk.id)}')"><span><strong>${escapeHtml(tk.title)}</strong><span class="muted sm">${escapeHtml([p && p.fullname, tk.truck, getHubLabel(findHubById(tk.hubId))].filter(Boolean).join(`, `))}</span></span><span class="rt">${statusTag(tk)}<br><span class="sm num ${isLate(tk) ? `late` : `muted`}">${escapeHtml(isReview(tk) ? t(`sent_at`, { t: formatDateTimeShort(tk.submittedAt || tk.updatedAt) }) : formatCountdownText(tk))}</span></span></button>`;
+    }
+    function renderOverview() {
+      const list = weekTasks(0), urgent = urgentTasks(), rows = staffStats(list).filter(r => r.all), max = Math.max(1, ...rows.map(r => r.all)), trips = activeTrips();
+      $id(`ov-facts`).innerHTML = factsHtml(computeKpis(list), computeKpis(weekTasks(-1)), `vs_prev_w`);
+      const none = (a, b) => `<div class="empty"><strong>${escapeHtml(t(a))}</strong>${b ? escapeHtml(t(b)) : ``}</div>`;
+      $id(`ov-now`).innerHTML = urgent.length ? urgent.slice(0, 10).map(lineHtml).join(``) : none(`ov_ok`, `ov_ok_d`);
+      $id(`ov-load`).innerHTML = rows.length ? rows.map(r => `<div class="load"><span>${escapeHtml(r.s.fullname)}</span>${stackHtml(r, max)}<span class="num">${r.done}/${r.all}</span></div>`).join(``) : none(`empty_week`);
+      $id(`ov-trips`).innerHTML = trips.length ? trips.slice(0, 5).map(tk => `<button type="button" class="line" onclick="selectedMapTaskId='${escapeHtml(tk.id)}';switchTab('map')"><span><strong>${escapeHtml(tk.truck)}</strong><span class="muted sm">${escapeHtml(getHubLabel(findHubById(tk.hubId)))}</span></span><span class="rt">${statusTag(tk)}</span></button>`).join(``) : none(`map_none`);
+    }
+    function renderBell() {
+      const list = urgentTasks(), n = $id(`bell-n`);
+      n.textContent = list.length > 99 ? `99+` : list.length;
+      n.classList.toggle(`hidden`, !list.length);
+      $id(`bell-pop`).innerHTML = list.length ? list.slice(0, 20).map(lineHtml).join(``) : `<div class="empty">${escapeHtml(t(`bell_none`))}</div>`;
+    }
+    function toggleBell(open) {
+      const pop = $id(`bell-pop`), show = typeof open === `boolean` ? open : pop.classList.contains(`hidden`);
+      pop.classList.toggle(`hidden`, !show);
+      $id(`bell-btn`).setAttribute(`aria-expanded`, show);
+    }
+    function onSearch() {
+      if (currentTab !== `tasks`) { statusFilter = `all`; dayFilter = null; switchTab(`tasks`); } else renderTasks();
+    }
+
+    function renderReview() {
+      const list = appState.tasks.filter(isReview).sort((a, b) => new Date(a.submittedAt) - new Date(b.submittedAt)), box = $id(`review-list`);
+      if (box.contains(document.activeElement) && document.activeElement.tagName === `INPUT`) return;
+      box.innerHTML = list.length ? list.map(tk => { const p = findStaffById(tk.assigneeId), id = escapeHtml(tk.id); return `<div class="rv" data-id="${id}"><div><button type="button" class="link" onclick="openDetail('${id}')">${escapeHtml(tk.title)}</button><div class="muted sm">${escapeHtml([p && p.fullname, tk.truck, getHubLabel(findHubById(tk.hubId))].filter(Boolean).join(`, `))}</div><div class="sm num ${new Date(doneAt(tk)) > new Date(tk.deadline) ? `late` : `muted`}">${escapeHtml(t(`sent_at`, { t: formatDateTimeShort(tk.submittedAt) }))}, ${escapeHtml(t(`col_deadline`).toLowerCase())} ${formatDateTimeShort(tk.deadline)}</div></div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn btn-line" onclick="this.closest('.rv').querySelector('.why').classList.toggle('hidden')">${escapeHtml(t(`act_return`))}</button><button type="button" class="btn btn-main" onclick="reviewTask('${id}',true,'',this)">${escapeHtml(t(`act_approve`))}</button></div>${whyHtml(id, true)}</div>`; }).join(``)
+        : `<div class="empty"><strong>${escapeHtml(t(`review_none`))}</strong>${escapeHtml(t(`review_none_d`))}</div>`;
+    }
+    function whyHtml(id, hide) {
+      return `<form class="why ${hide ? `hidden` : ``}" style="display:${hide ? `` : `flex`}" onsubmit="event.preventDefault();reviewTask('${id}',false,this.elements[0].value,this.elements[1])"><input class="inp" maxlength="500" placeholder="${escapeHtml(t(`why_ph`))}" aria-label="${escapeHtml(t(`why_need`))}"><button class="btn btn-line">${escapeHtml(t(`act_return`))}</button></form>`;
+    }
+    async function runTaskAction(body, btn, done) {
+      if (btn) btn.disabled = true;
+      try { await callApi(body); if (done) showToast(done); await syncFromGoogleSheets(false); return true; }
+      catch (err) { if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); } else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : err.message, `error`); return false; }
+      finally { if (btn) btn.disabled = false; }
+    }
+    async function reviewTask(id, ok, note, btn) {
+      if (!ok && !note.trim()) return showToast(t(`why_need`), `error`);
+      if (document.activeElement) document.activeElement.blur();
+      detailReturn = false;
+      await runTaskAction({ action: `reviewTask`, data: { id, ok, note } }, btn, t(ok ? `ok_approved` : `ok_returned`));
+    }
+
+    function openDetail(id) { detailId = id; detailReturn = false; $id(`detail-body`).innerHTML = ``; renderDetail(); if (detailId) openDrawer(`detail-drawer`); }
+    function historyText(x) {
+      const names = { title: `field_task_title`, assigneeId: `field_assignee`, deadline: `field_deadline`, priority: `field_priority`, hubId: `field_hub`, truck: `col_truck`, notes: `field_notes` };
+      const v = x.kind === `status` ? t(`status_${x.text}`) : x.kind === `edit` ? x.text.split(`,`).map(k => t(names[k] || k).toLowerCase()).join(`, `) : x.text;
+      return `${escapeHtml(t(`h_${x.kind}`, { x: v }))}${(x.kind === `comment` || x.kind === `return`) && x.text ? `<q>${escapeHtml(x.text)}</q>` : ``}`;
+    }
+    function renderDetail() {
+      const tk = appState.tasks.find(x => x.id === detailId), body = $id(`detail-body`);
+      if (!tk) { detailId = null; $id(`detail-drawer`).classList.add(`hidden`); return; }
+      const draft = body.querySelector(`#talk`), text = draft ? draft.value : ``, focus = draft && document.activeElement === draft;
+      if (document.activeElement && document.activeElement.type === `range` && body.contains(document.activeElement) && document.activeElement.dataset.drag) return;
+      const p = findStaffById(tk.assigneeId), id = escapeHtml(tk.id), mgr = currentUser.canTask, can = canModifyTaskProgress(tk) && !isDone(tk) && !isReview(tk);
+      const row = (k, v) => v ? `<dt>${escapeHtml(t(k))}</dt><dd>${v}</dd>` : ``;
+      const hist = (appState.history || []).filter(x => x.taskId === tk.id).sort((a, b) => a.at < b.at ? 1 : -1);
+      body.innerHTML = `<h3 id="detail-title" style="font-size:19px;line-height:1.35;margin:0 0 10px">${escapeHtml(tk.title)}</h3><div style="display:flex;gap:8px">${statusTag(tk)}${tk.priority === `high` ? `<span class="tag err">${escapeHtml(t(`urgent`))}</span>` : ``}</div>
+        <dl class="dl">${row(`field_assignee`, escapeHtml(p ? p.fullname : `-`))}${row(`field_deadline`, `${formatDateTimeShort(tk.deadline)}${isDone(tk) || isReview(tk) ? `` : ` <span class="${isLate(tk) ? `late` : `muted`}">(${escapeHtml(formatCountdownText(tk))})</span>`}`)}${row(`field_hub`, escapeHtml(getHubLabel(findHubById(tk.hubId))))}${row(`col_truck`, escapeHtml(tk.truck))}${row(`field_notes`, escapeHtml(tk.notes))}${row(`by_ok`, isDone(tk) ? escapeHtml(tk.approvedBy || ``) : ``)}</dl>
+        <div class="sec"><h3>${escapeHtml(t(`col_progress`))}</h3>${can ? `<div class="prog"><input type="range" min="0" max="95" step="5" value="${Math.min(95, Number(tk.progress) || 0)}" aria-label="${escapeHtml(t(`col_progress`))}" oninput="this.dataset.drag=1;this.nextElementSibling.textContent=this.value+'%'" onchange="delete this.dataset.drag;updateTaskProgress('${id}',this.value)"><output>${Number(tk.progress) || 0}%</output></div>` : progressHtml(tk)}</div>
+        ${isReview(tk) && mgr && detailReturn ? `<div class="sec">${whyHtml(id)}</div>` : ``}
+        <div class="sec"><h3>${escapeHtml(t(`talk`))}</h3><form style="display:flex;gap:8px;margin-bottom:18px" onsubmit="sendComment(event)"><input class="inp" id="talk" maxlength="1000" placeholder="${escapeHtml(t(`talk_ph`))}" aria-label="${escapeHtml(t(`talk_ph`))}"><button class="btn btn-line">${escapeHtml(t(`talk_send`))}</button></form>
+        ${hist.length ? `<ol class="hist">${hist.map(x => `<li class="${escapeHtml(x.kind)}"><strong>${escapeHtml(x.by)}</strong> ${historyText(x)}<div class="muted sm num">${formatDateTimeShort(x.at)}</div></li>`).join(``)}</ol>` : `<p class="muted sm">${escapeHtml(t(`hist_none`))}</p>`}</div>`;
+      $id(`talk`).value = text;
+      if (focus) $id(`talk`).focus();
+      const b = (cls, act, label) => `<button type="button" class="btn ${cls}" onclick="${act}">${label}</button>`;
+      $id(`detail-foot`).style.flexWrap = `wrap`;
+      $id(`detail-foot`).innerHTML = (isReview(tk) && mgr ? b(`btn-main`, `reviewTask('${id}',true,'',this)`, escapeHtml(t(`act_approve`))) + b(`btn-line`, `detailReturn=!detailReturn;renderDetail()`, escapeHtml(t(`act_return`))) : ``)
+        + (can ? b(`btn-main`, `updateTaskProgress('${id}',100)`, escapeHtml(t(mgr ? `btn_mark_done` : `act_submit`))) + (tk.truck ? b(`btn-line`, `toggleTaskReturning('${id}')`, escapeHtml(t(tk.returning ? `btn_unmark_return` : `btn_mark_return`))) : ``) : ``)
+        + (mgr && isDone(tk) ? b(`btn-line`, `updateTaskProgress('${id}',90)`, escapeHtml(t(`act_reopen`))) : ``)
+        + (mgr ? (isDone(tk) || isReview(tk) ? `` : b(`btn-line`, `messageTask('${id}')`, `${ico(`message-circle`)}WhatsApp`)) + `<span class="grow"></span>` + b(`btn-text`, `closeDrawers();editTask('${id}')`, escapeHtml(t(`btn_edit`))) + b(`btn-del`, `deleteTaskWithConfirm('${id}',this)`, escapeHtml(t(`btn_delete`))) : ``);
+      $id(`detail-foot`).classList.toggle(`hidden`, !$id(`detail-foot`).innerHTML);
+    }
+    async function sendComment(e) {
+      e.preventDefault();
+      const box = $id(`talk`), text = box.value.trim(), id = detailId;
+      if (!text) return box.focus();
+      box.value = ``;
+      if (!await runTaskAction({ action: `comment`, data: { id, text } }, null)) { if ($id(`talk`) && detailId === id) $id(`talk`).value = text; }
+    }
+
     async function initApp() {
       registerDynamicPwaManifest();
       await loadPersistentState();
@@ -2134,9 +2326,10 @@ tr:last-child td{border-bottom:0}
         sessionToken = tok;
         try { applyServerData(await callApi({ action: `getAll` })); enterApp(); } catch (err) { if (err.message === `AUTH`) setToken(null); }
       }
-      setInterval(() => { if (currentUser) { checkDeadlines(); if (currentTab === `tasks`) renderTasks(); } }, 30000);
+      setInterval(() => { if (currentUser) { checkDeadlines(); if (currentTab === `tasks`) renderTasks(); if (currentTab === `overview`) renderOverview(); } }, 30000);
       setInterval(() => { if (currentUser && !document.hidden) syncFromGoogleSheets(false); }, 60000);
-      document.addEventListener(`keydown`, e => { if (e.key === `Escape`) { closeDrawers(); closeTvMode(); toggleSide(false); } });
+      document.addEventListener(`keydown`, e => { if (e.key === `Escape`) { closeDrawers(); toggleBell(false); closeTvMode(); toggleSide(false); } });
+      document.addEventListener(`click`, e => { if (!e.target.closest(`#bell`)) toggleBell(false); });
       document.querySelectorAll(`.drawer`).forEach(d => d.addEventListener(`mousedown`, e => { if (e.target === d) closeDrawers(); }));
     }
     window.addEventListener(`DOMContentLoaded`, initApp);
