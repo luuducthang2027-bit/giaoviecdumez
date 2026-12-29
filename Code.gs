@@ -17,7 +17,7 @@ function coTren_(me, t, nguoi) {
   const cap = id => { const p = nguoi.find(s => s.id === id); return p ? CAP[p.role] || 1 : 0; }, giao = cap(t.createdBy);
   return cap(t.assigneeId) <= CAP[me.role] && (giao === CAP.admin || giao <= CAP[me.role]);
 }
-// Định vị xe: admin cấp riêng từng người, chỉ sửa được vị trí và trạng thái. Trình ký, chờ duyệt, nhắn tin, quản trị: chỉ admin.
+// Định vị xe: admin cấp riêng từng người, sửa được vị trí, trạng thái, biển số, tài xế. Trình ký, chờ duyệt, nhắn tin, quản trị: chỉ admin.
 const canTruck_ = s => s.role === 'admin' || s.canTruck === 'true';
 
 // Đặt lại mật khẩu admin: ghi mật khẩu vào cột B dòng "admin" của tab "Phân quyền Tài khoản",
@@ -133,11 +133,12 @@ function handle_(p) {
       return {};
     }
     case 'trips': need(canTruck); return {trips:chuyen_(), from:XE_TU_NGAY, url:!isAdmin ? '' : 'https://docs.google.com/spreadsheets/d/' + xeSheet_() + '/edit#gid=' + XE_GID};
+    case 'drivers': need(canTruck); return {drivers:taiXe_()};
     case 'saveTrip': {
       need(canTruck);
       const c = chuyen_().find(x => x.id === d.id);
       if (!c || !XE_TRANG_THAI[d.status]) throw new Error('Không tìm thấy chuyến xe, bấm tải lại');
-      if (!isAdmin) Object.assign(d, {plate:c.plate, driver:c.driver, phone:c.phone, departedAt:d.status === 'wait' ? '' : c.departedAt || d.departedAt});
+      if (!isAdmin) d.departedAt = d.status === 'wait' ? '' : c.departedAt || d.departedAt;   // giờ khởi hành quyết định hạn 4 ngày, chỉ admin sửa
       const v = {id:c.id, date:c.date, route:c.from + ' - ' + c.to, status:d.status, place:String(d.place || '').trim().slice(0, 100), note:'', plate:String(d.plate || '').trim().toUpperCase().slice(0, 20), driver:String(d.driver || '').trim().slice(0, 80), phone:String(d.phone || '').replace(/\D/g, '').slice(0, 15),
         departedAt:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.departedAt) ? d.departedAt : '', updatedAt:new Date().toISOString(), by:me.fullname};
       upsert_('Trips', v);
@@ -344,6 +345,31 @@ function chuyen_() {
     kq.push(Object.assign(x, {status:v.status || 'wait', place:v.place || '', updatedAt:v.updatedAt || '', by:v.by || '', plate:v.plate || '', driver:v.driver || '', phone:v.phone || '', departedAt:v.departedAt || ''}));
   });
   return kq.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+}
+
+// Gợi ý xe, tài xế: tab VanChuyen của file biên bản bàn giao (mã file ở thuộc tính HANDOVER_SHEET), thêm người chỉ có trong BienBan.
+// Chỉ đọc. Không lấy số giấy tờ tùy thân.
+function taiXe_() {
+  const cache = CacheService.getScriptCache(), san = cache.get('tai_xe');
+  if (san) return JSON.parse(san);
+  const ma = PropertiesService.getScriptProperties().getProperty('HANDOVER_SHEET');
+  if (!ma) return [];
+  const ss = SpreadsheetApp.openById(ma), kq = [], da = {};
+  const them = (ten, xe, viTri, sdt) => {
+    const m = String(xe).toUpperCase().match(/[A-Z]{1,3}[- ]?\d{2,6}/), plate = m && m[0] !== 'ABC-123' ? m[0].replace(' ', '-') : '';
+    const name = String(ten).replace(/\s+/g, ' ').trim(), khoa = name.toLowerCase() + '|' + plate;
+    if (!name || da[khoa]) return;
+    da[khoa] = 1;
+    kq.push({name:name, plate:plate, phone:String(sdt).split('/')[0].replace(/\D/g, ''), by:/partner/i.test(viTri) ? String(viTri).replace(/^.*partner/i, '').trim() : ''});
+  };
+  const vc = ss.getSheetByName('VanChuyen'), bb = ss.getSheetByName('BienBan');
+  if (vc && vc.getLastRow() > 1) vc.getRange(2, 1, vc.getLastRow() - 1, 5).getDisplayValues().forEach(r => them(r[0], r[1], r[2], r[4]));
+  if (bb && bb.getLastRow() > 1) {
+    const dau = bb.getRange(1, 1, 1, bb.getLastColumn()).getDisplayValues()[0].map(x => x.trim()), c = dau.indexOf('Shipping name') + 1;
+    if (c) bb.getRange(2, c, bb.getLastRow() - 1, 5).getDisplayValues().reverse().forEach(r => them(r[0], r[1], r[2], r[4]));
+  }
+  try { cache.put('tai_xe', JSON.stringify(kq), 600); } catch (err) { console.error('tai_xe: ' + err); }
+  return kq;
 }
 
 // ===== Lịch sử từng việc: ai làm gì, lúc nào =====
