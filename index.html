@@ -433,7 +433,7 @@ tr:last-child td{border-bottom:0}
     <div class="body grid2" style="align-content:start">
       <input type="hidden" id="staff-edit-id">
       <label class="field wide"><span data-i18n="staff_fullname"></span><input class="inp" id="staff-fullname" required></label>
-      <label class="field"><span data-i18n="staff_role"></span><select class="inp" id="staff-role" onchange="applyRolePermDefaults()"><option value="staff" data-i18n="role_staff"></option><option value="warehouse_chief" data-i18n="role_warehouse_chief"></option><option value="deputy" data-i18n="role_deputy"></option><option value="admin" data-i18n="role_admin"></option></select></label>
+      <label class="field"><span data-i18n="staff_role"></span><select class="inp" id="staff-role" onchange="applyRolePermDefaults()"><option value="staff" data-i18n="role_staff"></option><option value="deputy" data-i18n="role_deputy"></option><option value="warehouse_chief" data-i18n="role_warehouse_chief"></option><option value="admin" data-i18n="role_admin"></option></select></label>
       <label class="field"><span data-i18n="staff_zone"></span><input class="inp" id="staff-zone" placeholder="Dumez"></label>
       <label class="field wide"><span data-i18n="staff_phone"></span><input class="inp" id="staff-phone" type="tel" inputmode="tel" placeholder="509 3XXX XXXX"><small class="muted" data-i18n="staff_phone_note"></small></label>
       <label class="field"><span data-i18n="staff_code"></span><input class="inp" id="staff-code" maxlength="20" placeholder="10038"></label>
@@ -1059,7 +1059,7 @@ tr:last-child td{border-bottom:0}
     }
 
     function applyServerData(json) {
-      appState.staff = json.staff;
+      appState.staff = json.staff.slice().sort((a, b) => (RANK[b.role] || 1) - (RANK[a.role] || 1));
       appState.tasks = json.tasks;
       appState.loginLogs = json.loginLogs;
       appState.history = json.history || [];
@@ -1573,8 +1573,12 @@ tr:last-child td{border-bottom:0}
     const APP_URL = `https://luuducthang2027-bit.github.io/giaoviecdumez/`;
     let weekOffset = 0, dayFilter = null, statusFilter = `all`, adminTab = `staff`;
     const isAdminUser = () => Boolean(currentUser && currentUser.role === `admin`);
-    const canManage = tk => currentUser.canTask || (tk.createdBy && tk.createdBy === currentUser.id);
-    const canApprove = tk => currentUser.canTask || (tk.createdBy === currentUser.id && tk.assigneeId !== currentUser.id);
+    // Cấp bậc: admin > trưởng kho > phó phòng > nhân viên; cấp dưới không duyệt, sửa, xóa việc của cấp trên (máy chủ cũng chặn)
+    const RANK = { admin: 4, warehouse_chief: 3, deputy: 2, staff: 1 };
+    const rankOf = id => { const p = findStaffById(id); return p ? RANK[p.role] || 1 : 0; };
+    const isOver = tk => currentUser.canTask && (isAdminUser() || tk.createdBy === currentUser.id || (rankOf(tk.assigneeId) <= RANK[currentUser.role] && (rankOf(tk.createdBy) === 4 || rankOf(tk.createdBy) <= RANK[currentUser.role])));
+    const canManage = tk => isOver(tk) || (tk.createdBy && tk.createdBy === currentUser.id);
+    const canApprove = tk => isOver(tk) || (tk.createdBy === currentUser.id && tk.assigneeId !== currentUser.id);
     const isDone = tk => tk.status === `completed`;
     const isReview = tk => tk.status === `review`;
     const doneAt = tk => tk.submittedAt || tk.completedAt || tk.updatedAt;
@@ -1825,7 +1829,7 @@ tr:last-child td{border-bottom:0}
         <td class="c-d num"><div>${formatDateTimeShort(tk.deadline)}</div>${isDone(tk) || isReview(tk) ? `` : `<div class="sm ${kind === `overdue` ? `late` : kind === `due_soon` ? `soon` : `muted`}">${escapeHtml(formatCountdownText(tk))}</div>`}</td>
         <td class="c-p">${progressHtml(tk)}</td>
         <td class="c-s">${statusTag(tk)}</td>
-        <td class="c-a">${canManage(tk) ? `<div class="acts">${!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : `<button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button>`}${currentUser.canTask || !isDone(tk) ? `<button type="button" class="btn btn-del btn-sm" onclick="event.stopPropagation();deleteTaskWithConfirm('${id}',this)" title="${escapeHtml(t(`btn_delete`))}" aria-label="${escapeHtml(t(`btn_delete`))}">${ico(`trash`)}</button>` : ``}</div>` : ``}</td></tr>`;
+        <td class="c-a">${canManage(tk) ? `<div class="acts">${!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : `<button type="button" class="icon-btn wa" onclick="event.stopPropagation();messageTask('${id}')" title="${escapeHtml(t(`wa_msg`))}" aria-label="${escapeHtml(t(`wa_msg`))}">${ico(`message-circle`)}</button>`}${isOver(tk) || !isDone(tk) ? `<button type="button" class="btn btn-del btn-sm" onclick="event.stopPropagation();deleteTaskWithConfirm('${id}',this)" title="${escapeHtml(t(`btn_delete`))}" aria-label="${escapeHtml(t(`btn_delete`))}">${ico(`trash`)}</button>` : ``}</div>` : ``}</td></tr>`;
     }
     function progressHtml(tk) {
       const n = Number(tk.progress) || 0;
@@ -2263,7 +2267,7 @@ tr:last-child td{border-bottom:0}
       $id(`detail-foot`).innerHTML = (isReview(tk) && appr ? b(`btn-main`, `reviewTask('${id}',true,'',this)`, escapeHtml(t(`act_approve`))) + b(`btn-line`, `detailReturn=!detailReturn;renderDetail()`, escapeHtml(t(`act_return`))) : ``)
         + (can ? b(`btn-main`, `updateTaskProgress('${id}',100)`, escapeHtml(t(appr ? `btn_mark_done` : `act_submit`))) + (tk.truck ? b(`btn-line`, `toggleTaskReturning('${id}')`, escapeHtml(t(tk.returning ? `btn_unmark_return` : `btn_mark_return`))) : ``) : ``)
         + (appr && isDone(tk) ? b(`btn-line`, `updateTaskProgress('${id}',90)`, escapeHtml(t(`act_reopen`))) : ``)
-        + (mgr && !(isDone(tk) && !currentUser.canTask) ? (!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : b(`btn-line`, `messageTask('${id}')`, `${ico(`message-circle`)}WhatsApp`)) + `<span class="grow"></span>` + b(`btn-text`, `closeDrawers();editTask('${id}')`, escapeHtml(t(`btn_edit`))) + b(`btn-del`, `deleteTaskWithConfirm('${id}',this)`, escapeHtml(t(`btn_delete`))) : ``);
+        + (mgr && !(isDone(tk) && !isOver(tk)) ? (!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : b(`btn-line`, `messageTask('${id}')`, `${ico(`message-circle`)}WhatsApp`)) + `<span class="grow"></span>` + b(`btn-text`, `closeDrawers();editTask('${id}')`, escapeHtml(t(`btn_edit`))) + b(`btn-del`, `deleteTaskWithConfirm('${id}',this)`, escapeHtml(t(`btn_delete`))) : ``);
       $id(`detail-foot`).classList.toggle(`hidden`, !$id(`detail-foot`).innerHTML);
     }
     async function sendComment(e) {
@@ -2552,8 +2556,8 @@ function phieu(docx, d) {
       syncPeople();
     }
     function syncPeople() {
-      const old = new Map(fm.nguoi.map(p => [p.id, p])), ids = [...new Set(fm.viec.map(v => v.who))];
-      fm.nguoi = ids.map(id => { const s = findStaffById(id), o = old.get(id); return s ? { id, code: s.code || ``, name: s.fullname, phone: s.phone || ``, title: s.title || ``, zone: s.zone || ``, role: s.role, part: o ? o.part : s.role === `deputy` ? `lead` : `do` } : o; }).filter(Boolean);
+      const old = new Map(fm.nguoi.map(p => [p.id, p])), ids = [...new Set(fm.viec.map(v => v.who))].sort((a, b) => rankOf(b) - rankOf(a)), top = Math.max(0, ...ids.map(rankOf));
+      fm.nguoi = ids.map(id => { const s = findStaffById(id), o = old.get(id); return s ? { id, code: s.code || ``, name: s.fullname, phone: s.phone || ``, title: s.title || ``, zone: s.zone || ``, role: s.role, part: o ? o.part : top > 1 && rankOf(id) === top ? `lead` : `do` } : o; }).filter(Boolean);
     }
     function dropFormTask(i) { fm.viec.splice(i, 1); syncPeople(); fmDirty = true; renderFormEditor(); }
     function setForm(k, v, pull) { fm[k] = v; fmDirty = true; if (pull) { pullTasks(); renderFormEditor(); } else renderPaper(); }

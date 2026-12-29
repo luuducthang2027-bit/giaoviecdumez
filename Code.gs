@@ -9,6 +9,14 @@ const COLS = {
 };
 // Ai cũng tạo việc giao cho người khác được. canTask: duyệt, sửa, xóa mọi việc (mặc định phó phòng, trưởng kho)
 const canTask_ = s => s.role === 'admin' || (s.canTask ? s.canTask === 'true' : ['deputy','warehouse_chief'].indexOf(s.role) >= 0);
+// Cấp bậc: admin > trưởng kho > phó phòng > nhân viên. Cấp dưới không duyệt, sửa, xóa việc của cấp trên, trừ việc chính mình giao.
+const CAP = {admin:4, warehouse_chief:3, deputy:2, staff:1};
+function coTren_(me, t, nguoi) {
+  if (!canTask_(me)) return false;
+  if (me.role === 'admin' || t.createdBy === me.id) return true;
+  const cap = id => { const p = nguoi.find(s => s.id === id); return p ? CAP[p.role] || 1 : 0; }, giao = cap(t.createdBy);
+  return cap(t.assigneeId) <= CAP[me.role] && (giao === CAP.admin || giao <= CAP[me.role]);
+}
 // Chuyến xe, trình ký, chờ duyệt, nhắn tin, quản trị: chỉ admin
 const canTruck_ = s => s.role === 'admin';
 
@@ -67,10 +75,10 @@ function handle_(p) {
     case 'getAll': return all_(me);
     case 'logout': CacheService.getScriptCache().remove('ss_' + p.token); return {};
     case 'upsertTask': {
-      const old = read_('Tasks').find(t => t.id === d.id), cuaToi = !!old && old.assigneeId === me.id;
-      const quan = !old || canTask || old.createdBy === me.id;   // người giao việc sửa được việc mình giao
+      const old = read_('Tasks').find(t => t.id === d.id), cuaToi = !!old && old.assigneeId === me.id, tren = old ? coTren_(me, old, read_('Staff')) : canTask;
+      const quan = !old || tren || old.createdBy === me.id;   // người giao việc sửa được việc mình giao
       need(quan || cuaToi);
-      if (old && !canTask && cuaToi && old.status === 'completed') throw new Error('Việc đã được duyệt hoàn thành, không sửa được');
+      if (old && !tren && cuaToi && old.status === 'completed') throw new Error('Việc đã được duyệt hoàn thành, không sửa được');
       let moi = Object.assign({}, d);
       if (!quan) {
         moi = Object.assign({}, old);
@@ -83,7 +91,7 @@ function handle_(p) {
       if (!read_('Staff').some(s => s.id === moi.assigneeId)) throw new Error('Chưa chọn người phụ trách');
       moi.createdBy = old ? old.createdBy : me.id;
       // Không ai tự duyệt việc của mình, trừ người có quyền duyệt
-      if (!canTask && (Number(moi.progress) >= 100 || moi.status === 'completed' || moi.status === 'review')) {
+      if (!tren && (Number(moi.progress) >= 100 || moi.status === 'completed' || moi.status === 'review')) {
         if (!old) Object.assign(moi, {status:'pending', progress:0, returning:false, completedAt:''});
         else if (!quan || cuaToi || moi.assigneeId === me.id) Object.assign(moi, {status:'review', progress:100, returning:false, completedAt:''});
       }
@@ -99,7 +107,7 @@ function handle_(p) {
     }
     case 'reviewTask': {
       const t = read_('Tasks').find(x => x.id === d.id), lyDo = String(d.note || '').trim().slice(0, 500), gio = new Date().toISOString();
-      need(canTask || (t && t.createdBy === me.id && t.assigneeId !== me.id));
+      need(t && (coTren_(me, t, read_('Staff')) || (t.createdBy === me.id && t.assigneeId !== me.id)));
       if (!t || t.status !== 'review') throw new Error('Việc này không còn chờ duyệt');
       if (!d.ok && !lyDo) throw new Error('Cần ghi lý do trả lại');
       if (d.ok) Object.assign(t, {status:'completed', progress:100, completedAt:gio, approvedBy:me.fullname, updatedAt:gio});
@@ -119,7 +127,7 @@ function handle_(p) {
     case 'deleteTask': {
       const t = read_('Tasks').find(x => x.id === d.id);
       if (!t) return {};
-      need(canTask || (t.createdBy === me.id && t.status !== 'completed'));
+      need(coTren_(me, t, read_('Staff')) || (t.createdBy === me.id && t.status !== 'completed'));
       remove_('Tasks', d.id);
       ['Lịch sử Công việc', 'Điều vận Xe'].forEach(x => catDong_(x, d.id, me));
       return {};
