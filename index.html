@@ -290,7 +290,7 @@ tr:last-child td{border-bottom:0}
       <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
       <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span><b id="badge-late" class="hidden"></b></button>
       <button type="button" data-tab="review" class="need-admin" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span><b id="badge-review" class="hidden"></b></button>
-      <button type="button" data-tab="map" class="need-truck" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
+      <button type="button" data-tab="map" class="need-truck" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span><b id="badge-truck" class="hidden"></b></button>
       <button type="button" data-tab="wa" class="need-admin" onclick="switchTab('wa')"><svg class="i"><use href="#i-message-circle"/></svg><span data-i18n="nav_wa"></span></button>
       <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
       <button type="button" data-tab="sign" class="need-admin" onclick="switchTab('sign')"><svg class="i"><use href="#i-pen"/></svg><span data-i18n="nav_sign"></span></button>
@@ -709,8 +709,8 @@ tr:last-child td{border-bottom:0}
       tr_l_ok: ['Trong hạn 4 ngày', 'Within 4 days', 'Nan delè 4 jou'], tr_l_soon: ['Còn dưới 1 ngày', 'Less than 1 day left', 'Rete mwens pase 1 jou'], tr_l_late: ['Quá 4 ngày', 'Over 4 days', 'Plis pase 4 jou'], tr_l_ret: ['Đang quay về', 'Returning', 'Ap tounen'],
       tr_days: ['{n} ngày', '{n} days', '{n} jou'], tr_hours: ['{n} giờ', '{n} h', '{n} è'], tr_over: ['Quá hạn {n}', 'Overdue {n}', 'An reta {n}'], tr_left: ['Còn {n}', '{n} left', 'Rete {n}'],
       tr_date: ['Ngày', 'Date', 'Dat'], tr_veh: ['Xe', 'Truck', 'Kamyon'], tr_route: ['Tuyến', 'Route', 'Wout'], tr_goods: ['Hàng hóa', 'Goods', 'Machandiz'], tr_place: ['Vị trí hiện tại', 'Current location', 'Kote l ye kounye a'], tr_place_ph: ['Gõ địa điểm', 'Type a place', 'Tape yon kote'], tr_noplate: ['Chưa có biển số', 'No plate yet', 'Poko gen plak'], tr_nodriver: ['Chưa có tài xế', 'No driver yet', 'Poko gen chofè'],
-      tr_sug_d: ['Gợi ý lấy từ danh sách xe trong biên bản bàn giao. Chọn xong vẫn sửa được.', 'Suggestions come from the truck list in the handover certificates. You can still edit after choosing.', 'Sijesyon yo soti nan lis kamyon ki nan pwosè vèbal remèt yo. Ou ka toujou modifye apre.'], tr_phone: ['Điện thoại', 'Phone', 'Telefòn'], tr_plate: ['Biển số', 'Plate', 'Plak'], tr_driver: ['Tài xế', 'Driver', 'Chofè'], tr_dep: ['Khởi hành', 'Departed', 'Depa'], tr_due: ['Phải về trước', 'Due back', 'Dwe tounen anvan'], tr_partner: ['Đơn vị vận chuyển', 'Carrier', 'Transpòtè'], tr_plan: ['Kế hoạch, QĐ', 'Plan, decision', 'Plan, desizyon'], tr_save: ['Lưu thông tin xe', 'Save truck details', 'Anrejistre enfòmasyon'], tr_saved: ['Đã lưu thông tin xe', 'Truck details saved', 'Enfòmasyon anrejistre'], tr_reload: ['Tải lại', 'Reload', 'Rechaje'], tr_load: ['Đang tải...', 'Loading...', 'Ap chaje...'],
-      tr_err: ['Chưa đọc được trang tính xe', 'Cannot read the transport sheet', 'Pa ka li fèy transpò a'], tr_none: ['Chưa có chuyến nào từ 27/12/2026', 'No trips since 27/12/2026', 'Pa gen vwayaj depi 27/12/2026'], tr_none_d: ['Nhập chuyến mới vào tab "2026 DETAIL", web sẽ tự lấy về.', 'Add a trip to the "2026 DETAIL" tab and it will appear here.', 'Ajoute yon vwayaj nan tab "2026 DETAIL", l ap parèt isit la.'], tr_none_f: ['Không có chuyến nào ở nhóm này', 'No trips in this group', 'Pa gen vwayaj nan gwoup sa a'], tr_pick: ['Bấm vào xe trên bản đồ hoặc trong bảng để xem biển số, tài xế và số điện thoại.', 'Select a truck on the map or in the table to see its plate, driver and phone.', 'Klike sou yon kamyon pou wè plak, chofè ak telefòn.'],
+      tr_sug_d: ['Gợi ý lấy từ danh sách xe trong biên bản bàn giao. Chọn xong vẫn sửa được.', 'Suggestions come from the truck list in the handover certificates. You can still edit after choosing.', 'Sijesyon yo soti nan lis kamyon ki nan pwosè vèbal remèt yo. Ou ka toujou modifye apre.'], tr_info: ['Thông tin xe', 'Truck details', 'Enfòmasyon kamyon'], tr_state: ['Trạng thái xe', 'Truck status', 'Estati kamyon'], tr_src_task: ['Từ giao việc', 'From a task', 'Soti nan yon travay'], tr_open_task: ['Mở việc này', 'Open the task', 'Louvri travay la'], tr_g_need: ['Chưa có xe', 'No truck yet', 'Poko gen kamyon'], h_truck: ['cập nhật xe: {x}', 'updated the truck: {x}', 'mete kamyon an ajou: {x}'], tr_phone: ['Điện thoại', 'Phone', 'Telefòn'], tr_plate: ['Biển số', 'Plate', 'Plak'], tr_driver: ['Tài xế', 'Driver', 'Chofè'], tr_dep: ['Khởi hành', 'Departed', 'Depa'], tr_due: ['Phải về trước', 'Due back', 'Dwe tounen anvan'], tr_partner: ['Đơn vị vận chuyển', 'Carrier', 'Transpòtè'], tr_plan: ['Kế hoạch, QĐ', 'Plan, decision', 'Plan, desizyon'], tr_save: ['Lưu thông tin xe', 'Save truck details', 'Anrejistre enfòmasyon'], tr_saved: ['Đã lưu thông tin xe', 'Truck details saved', 'Enfòmasyon anrejistre'], tr_reload: ['Tải lại', 'Reload', 'Rechaje'], tr_load: ['Đang tải...', 'Loading...', 'Ap chaje...'],
+      tr_err: ['Chưa đọc được trang tính xe', 'Cannot read the transport sheet', 'Pa ka li fèy transpò a'], tr_none: ['Chưa có chuyến nào từ 27/12/2026', 'No trips since 27/12/2026', 'Pa gen vwayaj depi 27/12/2026'], tr_none_d: ['Giao việc loại "Điều hành đặt xe", hoặc nhập chuyến vào tab "2026 DETAIL", xe sẽ hiện ở đây.', 'Assign a "Truck booking" task, or add a trip to the "2026 DETAIL" tab, and it appears here.', 'Bay yon travay "Rezèvasyon kamyon", oswa ajoute yon vwayaj nan tab "2026 DETAIL", l ap parèt isit la.'], tr_none_f: ['Không có chuyến nào ở nhóm này', 'No trips in this group', 'Pa gen vwayaj nan gwoup sa a'], tr_pick: ['Bấm vào xe trên bản đồ hoặc trong bảng để xem biển số, tài xế và số điện thoại.', 'Select a truck on the map or in the table to see its plate, driver and phone.', 'Klike sou yon kamyon pou wè plak, chofè ak telefòn.'],
       sg_title: ['Phiếu giao nhiệm vụ', 'Task assignment forms', 'Fich bay travay'], sg_new: ['Tạo phiếu', 'New form', 'Nouvo fich'], sg_no: ['Số văn bản', 'Document no.', 'Nimewo dokiman'], sg_nono: ['Chưa có số', 'No number yet', 'Poko gen nimewo'], sg_period: ['Kỳ', 'Period', 'Peryòd'], sg_people: ['Người nhận nhiệm vụ', 'Assigned employees', 'Moun ki resevwa travay'], sg_tasks: ['Nhiệm vụ', 'Tasks', 'Travay'], sg_open: ['Mở', 'Open', 'Louvri'], sg_draft: ['Nháp', 'Draft', 'Bouyon'], sg_sent: ['Đã trình', 'Submitted', 'Soumèt'], sg_signed: ['Đã ký', 'Signed', 'Siyen'],
       sg_none: ['Chưa có phiếu nào', 'No forms yet', 'Poko gen fich'], sg_none_d: ['Bấm "Tạo phiếu", web tự lấy việc trong tuần vào mẫu.', 'Use "New form" to fill the template with the week\'s tasks.', 'Peze "Nouvo fich", travay semèn nan ap antre poukont yo.'], sg_back: ['Danh sách', 'All forms', 'Lis'], sg_leave: ['Chưa lưu, bấm lại để thoát', 'Unsaved, click again to leave', 'Poko anrejistre, klike ankò pou soti'], sg_word3: ['Word 3 ngôn ngữ', 'Word, 3 languages', 'Word, 3 lang'], sg_save: ['Lưu phiếu', 'Save form', 'Anrejistre fich'], sg_saved: ['Đã lưu phiếu', 'Form saved', 'Fich anrejistre'], sg_deleted: ['Đã xóa phiếu', 'Form deleted', 'Fich efase'],
       sg_date: ['Ngày lập', 'Date', 'Dat'], sg_from: ['Từ ngày', 'From', 'Soti'], sg_to: ['Đến ngày', 'To', 'Rive'], sg_who: ['Lập cho', 'Prepared for', 'Pou kiyès'], sg_all: ['Tất cả, một phiếu chung', 'Everyone, one form', 'Tout moun, yon sèl fich'], sg_nocode: ['chưa có mã NV', 'no staff code', 'pa gen kòd'], sg_do: ['Thực hiện', 'Execution', 'Egzekisyon'], sg_lead: ['Điều phối chung', 'Overall coordinator', 'Kowòdonatè jeneral'], sg_pull: ['Lấy lại việc trong kỳ', 'Reload tasks', 'Rechaje travay yo'], sg_drop: ['Bỏ việc này khỏi phiếu', 'Remove from the form', 'Retire nan fich la'], sg_notask: ['Không có việc nào có hạn trong kỳ này.', 'No tasks are due in this period.', 'Pa gen travay pou peryòd sa a.'], sg_req: ['Yêu cầu', 'Requirements', 'Egzijans'], sg_req_d: ['Mỗi dòng là một yêu cầu.', 'One requirement per line.', 'Yon egzijans pa liy.'], sg_pl: ['Kèm Phụ lục 01 báo cáo kết quả', 'Attach Appendix 01, results report', 'Mete Anèks 01, rapò rezilta'], sg_tr: ['Dịch sang {x}', 'Translate to {x}', 'Tradui an {x}'], sg_tr_d: ['Dịch bằng Google Dịch. Hãy đọc lại từng bản trước khi trình.', 'Uses Google Translate. Read each version before submitting.', 'Avèk Google Translate. Reli chak vèsyon anvan ou soumèt.'], sg_tr_ok: ['Đã dịch, hãy đọc lại từng bản', 'Translated, please review each version', 'Tradui, tanpri reli chak vèsyon'], sg_r_ok: ['Đã duyệt', 'Approved', 'Apwouve'],
@@ -1838,7 +1838,7 @@ tr:last-child td{border-bottom:0}
 
     function taskRowHtml(tk) {
       const p = findStaffById(tk.assigneeId), kind = getTaskTimingState(tk).kind, id = escapeHtml(tk.id), n = Number(tk.progress) || 0;
-      const where = [tk.truck, kindHub(tk)].filter(Boolean).join(`, `);
+      const where = [tk.truck, tk.xe && tk.xe.driver, tk.xe && tk.xe.place && `${t(`tr_${tk.xe.status}`)}: ${tk.xe.place}`, kindHub(tk)].filter(Boolean).join(`, `);
       return `<tr onclick="openDetail('${id}')">
         <td class="c-t"><button type="button" class="link">${escapeHtml(tk.title)}</button>${tk.priority === `high` ? `<span class="tag err" style="margin-left:8px">${escapeHtml(t(`urgent`))}</span>` : ``}<div class="muted sm">${escapeHtml(where)}</div></td>
         <td class="c-w">${escapeHtml(p ? p.fullname : `-`)}</td>
@@ -1970,7 +1970,7 @@ tr:last-child td{border-bottom:0}
     function inLang(lang, fn) { const keep = appState.lang; appState.lang = lang; try { return fn(); } finally { appState.lang = keep; } }
     function taskLines(tk) {
       const x = [`*${tk.title}*`, kindHub(tk)];
-      if (tk.truck) x.push(`${t(`m_truck`)}: ${tk.truck}`);
+      if (tk.truck) x.push(`${t(`m_truck`)}: ${[tk.truck, tk.xe && tk.xe.driver, tk.xe && waPhone(tk.xe.phone) && `+${waPhone(tk.xe.phone)}`].filter(Boolean).join(`, `)}`);
       x.push(`${t(`m_deadline`)}: ${formatDateTimeShort(tk.deadline)} (${formatCountdownText(tk)})`);
       if (tk.notes) x.push(`${t(`m_note`)}: ${tk.notes}`);
       return x.join(`\n`);
@@ -2272,6 +2272,7 @@ tr:last-child td{border-bottom:0}
     function openDetail(id) { detailId = id; detailReturn = false; $id(`detail-body`).innerHTML = ``; renderDetail(); if (detailId) openDrawer(`detail-drawer`); }
     function historyText(x) {
       const names = { title: `field_task_title`, kind: `field_kind`, assigneeId: `field_assignee`, deadline: `field_deadline`, priority: `field_priority`, hubId: `field_hub`, truck: `col_truck`, notes: `field_notes` };
+      if (x.kind === `truck`) { const [st, ...rest] = x.text.split(`|`); return escapeHtml(t(`h_truck`, { x: [t(`tr_${st}`)].concat(rest.filter(Boolean)).join(`, `) })); }
       const v = x.kind === `status` ? t(`status_${x.text}`) : x.kind === `edit` ? x.text.split(`,`).map(k => t(names[k] || k).toLowerCase()).join(`, `) : x.text;
       return `${escapeHtml(t(`h_${x.kind}`, { x: v }))}${(x.kind === `comment` || x.kind === `return`) && x.text ? `<q>${escapeHtml(x.text)}</q>` : ``}`;
     }
@@ -2281,12 +2282,15 @@ tr:last-child td{border-bottom:0}
       const draft = body.querySelector(`#talk`), text = draft ? draft.value : ``, focus = draft && document.activeElement === draft;
       if (document.activeElement && document.activeElement.type === `range` && body.contains(document.activeElement) && document.activeElement.dataset.drag) return;
       const p = findStaffById(tk.assigneeId), id = escapeHtml(tk.id), mgr = canManage(tk), appr = canApprove(tk), can = canModifyTaskProgress(tk) && !isDone(tk) && !isReview(tk);
+      const dirty = body.querySelector(`form.xe`);
+      if (dirty && dirty.dataset.id === tk.id && (dirty.dataset.dirty || dirty.contains(document.activeElement))) return;   // đang điền thông tin xe thì không vẽ lại
       const row = (k, v) => v ? `<dt>${escapeHtml(t(k))}</dt><dd>${v}</dd>` : ``;
       const hist = (appState.history || []).filter(x => x.taskId === tk.id).sort((a, b) => a.at < b.at ? 1 : -1);
       body.innerHTML = `<h3 id="detail-title" style="font-size:19px;line-height:1.35;margin:0 0 10px">${escapeHtml(tk.title)}</h3><div style="display:flex;gap:8px">${statusTag(tk)}${tk.priority === `high` ? `<span class="tag err">${escapeHtml(t(`urgent`))}</span>` : ``}</div>
         <dl class="dl">${row(`field_kind`, tk.kind ? escapeHtml(t(`kind_${tk.kind}`)) : ``)}${row(`field_assignee`, escapeHtml(p ? p.fullname : `-`))}${row(`field_deadline`, `${formatDateTimeShort(tk.deadline)}${isDone(tk) || isReview(tk) ? `` : ` <span class="${isLate(tk) ? `late` : `muted`}">(${escapeHtml(formatCountdownText(tk))})</span>`}`)}${row(`field_hub`, escapeHtml(getHubLabel(findHubById(tk.hubId))))}${row(`col_truck`, escapeHtml(tk.truck))}${row(`field_notes`, escapeHtml(tk.notes))}${row(`by_new`, escapeHtml((findStaffById(tk.createdBy) || {}).fullname || ``))}${row(`by_ok`, isDone(tk) ? escapeHtml(tk.approvedBy || ``) : ``)}</dl>
         <div class="sec"><h3>${escapeHtml(t(`col_progress`))}</h3>${can ? `<div class="prog"><input type="range" min="0" max="95" step="5" value="${Math.min(95, Number(tk.progress) || 0)}" aria-label="${escapeHtml(t(`col_progress`))}" oninput="this.dataset.drag=1;this.nextElementSibling.textContent=this.value+'%'" onchange="delete this.dataset.drag;updateTaskProgress('${id}',this.value)"><output>${Number(tk.progress) || 0}%</output></div>` : progressHtml(tk)}</div>
         ${isReview(tk) && appr && detailReturn ? `<div class="sec">${whyHtml(id)}</div>` : ``}
+        ${truckSection(tk)}
         <div class="sec"><h3>${escapeHtml(t(`talk`))}</h3><form style="display:flex;gap:8px;margin-bottom:18px" onsubmit="sendComment(event)"><input class="inp" id="talk" maxlength="1000" placeholder="${escapeHtml(t(`talk_ph`))}" aria-label="${escapeHtml(t(`talk_ph`))}"><button class="btn btn-line">${escapeHtml(t(`talk_send`))}</button></form>
         ${hist.length ? `<ol class="hist">${hist.map(x => `<li class="${escapeHtml(x.kind)}"><strong>${escapeHtml(x.by)}</strong> ${historyText(x)}<div class="muted sm num">${formatDateTimeShort(x.at)}</div></li>`).join(``)}</ol>` : `<p class="muted sm">${escapeHtml(t(`hist_none`))}</p>`}</div>`;
       $id(`talk`).value = text;
@@ -2294,10 +2298,39 @@ tr:last-child td{border-bottom:0}
       const b = (cls, act, label) => `<button type="button" class="btn ${cls}" onclick="${act}">${label}</button>`;
       $id(`detail-foot`).style.flexWrap = `wrap`;
       $id(`detail-foot`).innerHTML = (isReview(tk) && appr ? b(`btn-main`, `reviewTask('${id}',true,'',this)`, escapeHtml(t(`act_approve`))) + b(`btn-line`, `detailReturn=!detailReturn;renderDetail()`, escapeHtml(t(`act_return`))) : ``)
-        + (can ? b(`btn-main`, `updateTaskProgress('${id}',100)`, escapeHtml(t(appr ? `btn_mark_done` : `act_submit`))) + (tk.truck ? b(`btn-line`, `toggleTaskReturning('${id}')`, escapeHtml(t(tk.returning ? `btn_unmark_return` : `btn_mark_return`))) : ``) : ``)
+        + (can ? b(`btn-main`, `updateTaskProgress('${id}',100)`, escapeHtml(t(appr ? `btn_mark_done` : `act_submit`))) + (tk.truck && !tk.xe && !currentUser.canTruck ? b(`btn-line`, `toggleTaskReturning('${id}')`, escapeHtml(t(tk.returning ? `btn_unmark_return` : `btn_mark_return`))) : ``) : ``)
         + (appr && isDone(tk) ? b(`btn-line`, `updateTaskProgress('${id}',90)`, escapeHtml(t(`act_reopen`))) : ``)
         + (mgr && !(isDone(tk) && !isOver(tk)) ? (!currentUser.canTask || isDone(tk) || isReview(tk) ? `` : b(`btn-line`, `messageTask('${id}')`, `${ico(`message-circle`)}WhatsApp`)) + `<span class="grow"></span>` + b(`btn-text`, `closeDrawers();editTask('${id}')`, escapeHtml(t(`btn_edit`))) + b(`btn-del`, `deleteTaskWithConfirm('${id}',this)`, escapeHtml(t(`btn_delete`))) : ``);
       $id(`detail-foot`).classList.toggle(`hidden`, !$id(`detail-foot`).innerHTML);
+    }
+    // Thông tin xe nằm ngay trong việc: người có quyền Định vị xe điền, người khác xem
+    const taskTrip = tk => { const x = tk.xe || {}; return { id: tk.id, src: `task`, date: tk.deadline.slice(0, 10), from: `Dumez`, to: (findHubById(tk.hubId) || HAITI_HUBS[0]).isDepot ? `Dumez` : findHubById(tk.hubId).name, partner: ``, status: x.status || `wait`, place: x.place || ``, plate: tk.truck || ``, driver: x.driver || ``, phone: x.phone || ``, departedAt: x.departedAt || `` }; };
+    function truckSection(tk) {
+      const e = escapeHtml, x = taskTrip(tk), hub = findHubById(tk.hubId), can = currentUser.canTruck && (tk.kind === `truck` || tk.truck || tk.xe || (hub && !hub.isDepot));
+      if (!can && !tk.xe && !(tk.kind === `truck`)) return ``;
+      const ph = waPhone(x.phone), head = `<div class="sec"><h3>${e(t(`tr_info`))}</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">${x.plate ? `<span class="plate">${e(x.plate)}</span>` : `<span class="muted">${e(t(`tr_noplate`))}</span>`}${x.driver ? `<strong>${e(x.driver)}</strong>` : ``}${ph ? `<a href="tel:+${ph}">+${ph}</a>` : ``}${tk.xe ? `<span class="tag">${e(t(`tr_${x.status}`))}</span>${x.place ? `<span class="muted">${e(x.place)}</span>` : ``}${limitTag(x)}` : ``}</div>`;
+      if (!can) return `${head}</div>`;
+      const box = (k, lab, max, fn, extra) => `<label class="field"><span>${e(t(lab))}</span><input class="inp" name="${k}" maxlength="${max}" value="${e(x[k])}" data-old="${e(x[k])}" autocomplete="off" ${fn ? `role="combobox" aria-expanded="false" oninput="${fn}(this)" onfocus="${fn}(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120,this)"` : ``} ${extra || ``}></label>`;
+      return `${head}<form class="xe grid2" data-id="${e(tk.id)}" oninput="this.dataset.dirty=1" onchange="this.dataset.dirty=1" onsubmit="saveTaskTruck(event)">${box(`plate`, `tr_plate`, 20, `openDrv`)}${box(`driver`, `tr_driver`, 80, `openDrv`)}${box(`phone`, `tr_phone`, 20, ``, `type="tel"`)}
+        <label class="field"><span>${e(t(`tr_state`))}</span><select class="inp" name="status" onchange="this.form.place.value=tripStep(taskTrip(appState.tasks.find(k=>k.id===detailId)),this.value).place??this.form.place.value">${TRIP_ST.map(s => `<option value="${s}" ${s === x.status ? `selected` : ``}>${e(t(`tr_${s}`))}</option>`).join(``)}</select></label>
+        <div class="wide">${box(`place`, `tr_place`, 100, `openSug`)}</div><button class="btn btn-main wide">${e(t(`tr_save`))}</button></form></div>`;
+    }
+    async function saveTaskTruck(ev) {
+      ev.preventDefault();
+      const f = ev.target, tk = appState.tasks.find(k => k.id === f.dataset.id), btn = f.querySelector(`button`);
+      if (!tk) return;
+      const x = taskTrip(tk), step = f.status.value !== x.status ? tripStep(x, f.status.value) : {}, at = placeXY(f.place.value), place = f.place.value.trim();
+      Object.assign(x, step, { status: f.status.value, place: at && fold(at[0]) === fold(place) ? at[0] : place, plate: f.plate.value.trim().toUpperCase(), driver: f.driver.value.trim(), phone: waPhone(f.phone.value) || f.phone.value.replace(/\D/g, ``) });
+      btn.disabled = true;
+      try {
+        await callApi({ action: `saveTrip`, data: tripData(x) });
+        delete f.dataset.dirty;
+        if (document.activeElement) document.activeElement.blur();
+        showToast(t(`tr_saved`));
+        await syncFromGoogleSheets(false);
+        loadTrips();
+      } catch (err) { if (err.message === `AUTH`) { showToast(t(`session_end`), `error`); handleLogout(); } else showToast(err instanceof TypeError ? t(`toast_sheets_error`) : srvMsg(err.message), `error`); }
+      btn.disabled = false;
     }
     async function sendComment(e) {
       e.preventDefault();
@@ -2337,7 +2370,7 @@ tr:last-child td{border-bottom:0}
       try {
         const j = await callApi({ action: `trips` });
         const sel = tripSel;
-        trips = j.trips || []; tripUrl = j.url; tripErr = ``; tripSel = trips.some(x => x.id === sel) ? sel : null;
+        trips = j.trips || []; tripUrl = j.url; tripErr = j.sheetError || ``; tripSel = trips.some(x => x.id === sel) ? sel : null;
         if (notify) showToast(t(`toast_sheets_synced`));
       } catch (err) {
         if (err.message === `AUTH`) return;
@@ -2347,8 +2380,9 @@ tr:last-child td{border-bottom:0}
       const a = document.activeElement;
       if (currentTab === `map` && !($id(`panel-map`).contains(a) && /INPUT|SELECT/.test(a.tagName))) renderTrips();
       if (currentTab === `overview`) renderOverview();
+      tripBadge();
     }
-    const TRIP_GROUPS = { all: () => true, wait: x => x.status === `wait`, road: x => x.status === `depart` || x.status === `moving`, dest: x => x.status === `arrived` || x.status === `unload`, ret: x => x.status === `return`, late: x => tripLimit(x) === `late`, back: x => x.status === `back` };
+    const TRIP_GROUPS = { all: () => true, need: x => tripNeed(x), wait: x => x.status === `wait`, road: x => x.status === `depart` || x.status === `moving`, dest: x => x.status === `arrived` || x.status === `unload`, ret: x => x.status === `return`, late: x => tripLimit(x) === `late`, back: x => x.status === `back` };
     function renderTrips() {
       const e = escapeHtml;
       $id(`tr-chips`).innerHTML = Object.keys(TRIP_GROUPS).map(k => `<button type="button" class="chip ${k === `late` ? `bad` : ``} ${tripFilter === k ? `on` : ``}" aria-pressed="${tripFilter === k}" onclick="tripFilter='${k}';renderTrips()">${e(t(`tr_g_${k}`))}<b class="num">${trips.filter(TRIP_GROUPS[k]).length}</b></button>`).join(``);
@@ -2360,14 +2394,17 @@ tr:last-child td{border-bottom:0}
       none.innerHTML = tripErr ? `<strong>${e(t(`tr_err`))}</strong>${e(tripErr)}` : !tripsLoaded ? e(t(`tr_load`)) : trips.length ? `<strong>${e(t(`tr_none_f`))}</strong>` : `<strong>${e(t(`tr_none`))}</strong>${e(t(`tr_none_d`))}`;
       $id(`tr-body`).innerHTML = list.map(x => `<tr class="${x.id === tripSel ? `sel` : ``}" data-id="${e(x.id)}">
         <td class="num" data-l="${e(t(`tr_date`))}">${dmy(x.date).slice(0, 5)}</td>
-        <td data-l="${e(t(`tr_veh`))}"><button type="button" class="link" onclick="selectTrip('${e(x.id)}',true)">${x.plate ? `<span class="plate">${e(x.plate)}</span>` : e(t(`tr_noplate`))}</button><div class="muted sm">${e([x.type, x.partner].filter(Boolean).join(`, `))}</div></td>
+        <td data-l="${e(t(`tr_veh`))}"><button type="button" class="link" onclick="selectTrip('${e(x.id)}',true)">${x.plate ? `<span class="plate">${e(x.plate)}</span>` : e(t(`tr_noplate`))}</button><div class="muted sm">${e([x.src === `task` ? t(`tr_src_task`) : x.type, x.src === `task` ? x.driver : x.partner].filter(Boolean).join(`, `))}</div></td>
         <td data-l="${e(t(`tr_route`))}"><strong>${e(tripPlace(x.from))}<br>→ ${e(tripPlace(x.to))}</strong></td>
         <td class="goods" data-l="${e(t(`tr_goods`))}"><div title="${e(x.goods)}">${e(x.goods || `-`)}</div></td>
         <td data-l="${e(t(`col_status`))}"><select class="inp st-${x.status}" aria-label="${e(t(`col_status`))}" onchange="setTripStatus('${e(x.id)}',this.value)">${TRIP_ST.map(s => `<option value="${s}" ${s === x.status ? `selected` : ``}>${e(t(`tr_${s}`))}</option>`).join(``)}</select><div style="margin-top:5px">${limitTag(x)}</div></td>
-        <td data-l="${e(t(`tr_place`))}"><input class="inp" value="${e(x.place)}" data-old="${e(x.place)}" maxlength="100" autocomplete="off" role="combobox" aria-expanded="false" placeholder="${e(t(`tr_place_ph`))}" aria-label="${e(t(`tr_place`))}" oninput="openSug(this)" onfocus="openSug(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120)" onchange="setTimeout(()=>saveTripPlace('${e(x.id)}',this),130)">${x.updatedAt ? `<div class="muted sm num" style="margin-top:3px">${formatDateTimeShort(x.updatedAt)}</div>` : ``}</td></tr>`).join(``);
+        <td data-l="${e(t(`tr_place`))}"><input class="inp" value="${e(x.place)}" data-old="${e(x.place)}" maxlength="100" autocomplete="off" role="combobox" aria-expanded="false" placeholder="${e(t(`tr_place_ph`))}" aria-label="${e(t(`tr_place`))}" oninput="openSug(this)" onfocus="openSug(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120,this)" onchange="setTimeout(()=>saveTripPlace('${e(x.id)}',this),130)">${x.updatedAt ? `<div class="muted sm num" style="margin-top:3px">${formatDateTimeShort(x.updatedAt)}</div>` : ``}</td></tr>`).join(``);
       renderTripCard();
       renderHaitiMap();
+      tripBadge();
     }
+    const tripNeed = x => x.src === `task` && !x.plate && x.status !== `back`;
+    function tripBadge() { const n = trips.filter(tripNeed).length, b = $id(`badge-truck`); b.textContent = n; b.classList.toggle(`hidden`, !n); }
 
     // Gõ vài chữ là sổ ra địa điểm, không cần gõ dấu
     let sugAt = -1;
@@ -2400,7 +2437,7 @@ tr:last-child td{border-bottom:0}
       box.classList.toggle(`hidden`, !hit.length);
       inp.setAttribute(`aria-expanded`, Boolean(hit.length));
     }
-    function closeSug() { const b = $id(`sug`); if (b._for) b._for.setAttribute(`aria-expanded`, `false`); b.classList.add(`hidden`); }
+    function closeSug(from) { const b = $id(`sug`); if (from && b._for !== from) return; if (b._for) b._for.setAttribute(`aria-expanded`, `false`); b.classList.add(`hidden`); }
     function sugKey(ev) {
       const bs = [...$id(`sug`).children], open = !$id(`sug`).classList.contains(`hidden`);
       if (ev.key === `Escape`) { ev.stopPropagation(); return closeSug(); }
@@ -2417,10 +2454,10 @@ tr:last-child td{border-bottom:0}
       Object.assign(x, change);
       renderTrips();
       try {
-        const due = tripOut(x) ? formatIsoLocalInput(tripDue(x)).replace(`T`, ` `) : ``;
-        const j = await callApi({ action: `saveTrip`, data: { id: x.id, status: x.status, place: x.place, plate: x.plate, driver: x.driver, phone: x.phone, departedAt: x.departedAt, dueText: due } });
+        const j = await callApi({ action: `saveTrip`, data: tripData(x) });
         x.updatedAt = j.trip.updatedAt; x.plate = j.trip.plate;
         renderTrips();
+        if (x.src === `task`) syncFromGoogleSheets(false);
         return true;
       } catch (err) {
         Object.assign(x, before);
@@ -2430,16 +2467,21 @@ tr:last-child td{border-bottom:0}
       }
     }
     function setTripStatus(id, status) {
-      const x = trips.find(k => k.id === id), c = { status };
+      const x = trips.find(k => k.id === id);
       if (!x) return;
+      document.activeElement.blur();
+      saveTrip(x, tripStep(x, status));
+    }
+    function tripStep(x, status) {
+      const c = { status };
       if (status === `wait`) c.departedAt = ``;
       else if (!x.departedAt) c.departedAt = x.date < formatIsoLocalInput(new Date()).slice(0, 10) ? `${x.date}T08:00` : formatIsoLocalInput(new Date());
       if (status === `arrived` || status === `unload`) c.place = tripPlace(x.to);
       if (status === `back`) c.place = `Dumez`;
       if (status === `wait` || (status === `depart` && !x.place)) c.place = tripPlace(x.from);
-      document.activeElement.blur();
-      saveTrip(x, c);
+      return c;
     }
+    const tripData = x => ({ id: x.id, status: x.status, place: x.place, plate: x.plate, driver: x.driver, phone: x.phone, departedAt: x.departedAt, dueText: tripOut(x) ? formatIsoLocalInput(tripDue(x)).replace(`T`, ` `) : `` });
     function saveTripPlace(id, inp) {
       const x = trips.find(k => k.id === id), v = inp.value.trim(), p = placeXY(v), name = p && fold(p[0]) === fold(v) ? p[0] : v;
       if (x && name !== x.place) saveTrip(x, { place: name });
@@ -2455,8 +2497,8 @@ tr:last-child td{border-bottom:0}
       if (!x) { box.innerHTML = `<div class="empty">${e(t(`tr_pick`))}</div>`; return; }
       const ph = waPhone(x.phone), row = (k, v) => v ? `<dt>${e(t(k))}</dt><dd>${v}</dd>` : ``;
       box.innerHTML = `<div class="pad"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${x.plate ? `<span class="plate big">${e(x.plate)}</span>` : `<strong style="font-size:17px">${e(t(`tr_noplate`))}</strong>`}${limitTag(x)}</div>
-        <dl class="dl">${row(`tr_driver`, x.driver ? `<strong>${e(x.driver)}</strong>` : `<span class="muted">${e(t(`tr_nodriver`))}</span>`)}${row(`tr_phone`, ph ? `<a href="tel:+${ph}">+${ph}</a> <a class="btn btn-text btn-sm" style="color:var(--wa)" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>` : ``)}${row(`tr_route`, `${e(tripPlace(x.from))} → ${e(tripPlace(x.to))}`)}${row(`col_status`, e(t(`tr_${x.status}`)))}${row(`tr_place`, e(x.place))}${row(`tr_dep`, tripOut(x) || x.departedAt ? formatDateTimeShort(tripStart(x)) : ``)}${row(`tr_due`, tripOut(x) ? formatDateTimeShort(tripDue(x)) : ``)}${row(`tr_partner`, e(x.partner))}${row(`tr_goods`, e(x.goods))}${row(`tr_plan`, e(x.plan))}</dl>
-        <form class="sec grid2" onsubmit="saveTripCard(event,'${e(x.id)}')"><label class="field"><span>${e(t(`tr_plate`))}</span><input class="inp" name="plate" maxlength="20" value="${e(x.plate)}" data-old="${e(x.plate)}" autocomplete="off" role="combobox" aria-expanded="false" oninput="openDrv(this)" onfocus="openDrv(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120)"></label><label class="field"><span>${e(t(`tr_driver`))}</span><input class="inp" name="driver" maxlength="80" value="${e(x.driver)}" data-old="${e(x.driver)}" autocomplete="off" role="combobox" aria-expanded="false" oninput="openDrv(this)" onfocus="openDrv(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120)"></label>
+        <dl class="dl">${row(`tr_driver`, x.driver ? `<strong>${e(x.driver)}</strong>` : `<span class="muted">${e(t(`tr_nodriver`))}</span>`)}${row(`tr_phone`, ph ? `<a href="tel:+${ph}">+${ph}</a> <a class="btn btn-text btn-sm" style="color:var(--wa)" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>` : ``)}${row(`tr_route`, `${e(tripPlace(x.from))} → ${e(tripPlace(x.to))}`)}${row(`col_status`, e(t(`tr_${x.status}`)))}${row(`tr_place`, e(x.place))}${row(`tr_dep`, tripOut(x) || x.departedAt ? formatDateTimeShort(tripStart(x)) : ``)}${row(`tr_due`, tripOut(x) ? formatDateTimeShort(tripDue(x)) : ``)}${row(`tr_partner`, e(x.partner))}${row(`tr_goods`, e(x.goods))}${row(`tr_plan`, e(x.plan))}</dl>${x.src === `task` ? `<button type="button" class="btn btn-line btn-sm" onclick="openDetail('${e(x.id)}')">${e(t(`tr_open_task`))}</button>` : ``}
+        <form class="sec grid2" onsubmit="saveTripCard(event,'${e(x.id)}')"><label class="field"><span>${e(t(`tr_plate`))}</span><input class="inp" name="plate" maxlength="20" value="${e(x.plate)}" data-old="${e(x.plate)}" autocomplete="off" role="combobox" aria-expanded="false" oninput="openDrv(this)" onfocus="openDrv(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120,this)"></label><label class="field"><span>${e(t(`tr_driver`))}</span><input class="inp" name="driver" maxlength="80" value="${e(x.driver)}" data-old="${e(x.driver)}" autocomplete="off" role="combobox" aria-expanded="false" oninput="openDrv(this)" onfocus="openDrv(this)" onkeydown="sugKey(event)" onblur="setTimeout(closeSug,120,this)"></label>
         <label class="field"><span>${e(t(`tr_phone`))}</span><input class="inp" name="phone" type="tel" maxlength="20" value="${e(x.phone)}"></label><label class="field ${isAdminUser() ? `` : `hidden`}"><span>${e(t(`tr_dep`))}</span><input class="inp" name="departedAt" type="datetime-local" value="${e(x.departedAt)}"></label>
         <p class="muted sm wide">${e(t(`tr_sug_d`))}</p><button class="btn btn-main wide">${e(t(`tr_save`))}</button></form></div>`;
     }
@@ -2590,13 +2632,15 @@ function phieu(docx, d) {
       pullTasks(); fmDirty = true;
       renderSign();
     }
-    function openForm(id) { const f = forms.find(x => x.id === id); if (!f) return; const d = formData(f); fm = Object.assign({ who: `all`, pl: true }, d, { id: f.id, no: f.no, date: f.date, from: f.from, to: f.to, status: f.status }); fmDirty = false; renderSign(); }
+    function openForm(id) { const f = forms.find(x => x.id === id); if (!f) return; const d = formData(f); fm = Object.assign({ who: `all`, pl: true }, d, { id: f.id, no: f.no, date: f.date, from: f.from, to: f.to, status: f.status }); refreshTrucks(); fmDirty = false; renderSign(); }
+    // Phiếu chưa ký luôn lấy thông tin xe mới nhất; phiếu đã ký giữ nguyên
+    function refreshTrucks() { if (fm && fm.status !== `signed`) fm.viec.forEach(v => { const k = appState.tasks.find(y => y.id === v.id); if (k) { v.truck = k.truck || ``; v.driver = (k.xe && k.xe.driver) || ``; v.phone = (k.xe && k.xe.phone) || ``; } }); }
     function closeForm(btn) { if (fmDirty && btn.dataset.armed !== `true`) { btn.dataset.armed = `true`; btn.textContent = t(`sg_leave`); return; } fm = null; fmDirty = false; renderSign(); }
     // Lấy việc có hạn trong kỳ; giữ lại bản dịch đã sửa của việc cũ
     function pullTasks() {
       const old = new Map(fm.viec.map(v => [v.id, v]));
       fm.viec = appState.tasks.filter(k => k.deadline.slice(0, 10) >= fm.from && k.deadline.slice(0, 10) <= fm.to && (fm.who === `all` || k.assigneeId === fm.who)).sort((a, b) => a.deadline < b.deadline ? -1 : 1)
-        .map(k => ({ id: k.id, who: k.assigneeId, hub: k.hubId, truck: k.truck || ``, deadline: k.deadline, t: old.has(k.id) && old.get(k.id).t.vi === k.title ? old.get(k.id).t : { vi: k.title, en: ``, ht: `` } }));
+        .map(k => ({ id: k.id, who: k.assigneeId, hub: k.hubId, truck: k.truck || ``, driver: (k.xe && k.xe.driver) || ``, phone: (k.xe && k.xe.phone) || ``, deadline: k.deadline, t: old.has(k.id) && old.get(k.id).t.vi === k.title ? old.get(k.id).t : { vi: k.title, en: ``, ht: `` } }));
       syncPeople();
     }
     function syncPeople() {
@@ -2635,6 +2679,7 @@ function phieu(docx, d) {
       renderFormEditor();
     }
     async function saveForm(btn) {
+      refreshTrucks();
       btn.disabled = true;
       const { id, no, date, from, to, status, who, nguoi, viec, yc, pl } = fm;
       try {
@@ -2665,7 +2710,7 @@ function phieu(docx, d) {
       const started = fm.viec.some(v => kq(live(v)));
       return Object.assign({ lang, so: fm.no, yeuCau: fm.yc[lang] }, T, {
         nguoi: fm.nguoi.map(p => [p.code, p.name, p.phone ? `+${waPhone(p.phone) || p.phone}`.replace(/^\+509/, ``) : ``, p.title || getRoleLabel(p.role), p.zone, T[p.part]]),
-        viec: fm.viec.map((v, i) => [`${i + 1}`, title(v), name(v.who), hub(v) + (v.truck ? `\n${T.xe} ${v.truck}` : ``), gio(v)]),
+        viec: fm.viec.map((v, i) => [`${i + 1}`, title(v), name(v.who), hub(v) + (v.truck ? `\n${T.xe} ${v.truck}` : ``) + (v.driver ? `\n${v.driver}${v.phone ? `, ${(waPhone(v.phone) || v.phone).replace(/^509(?=\d{8}$)/, ``)}` : ``}` : ``), gio(v)]),
         ketQua: fm.pl ? fm.viec.map((v, i) => { const k = live(v), done = k && isDone(k) ? isoDay(new Date(doneAt(k))) : ``; return [`${i + 1}`, title(v), name(v.who), D(v.deadline).slice(0, 5), done ? D(done).slice(0, 5) : ``, kq(k), ``]; }) : null,
         tongHop: fm.nguoi.map(p => { const mine = fm.viec.filter(v => v.who === p.id).map(live).filter(Boolean), m = computeKpis(mine), on = m.onTimeRate === null ? 0 : Math.round(m.onTimeRate * m.completedCount / 100); return started ? [p.name, `${mine.length}`, `${m.completedCount}`, `${on}`, `${m.overdueCount}`, t(evalOf({ all: m.total, late: m.overdueCount, rate: m.onTimeRate })[1])] : [p.name, `${mine.length}`, ``, ``, ``, ``]; }) });
     }); }

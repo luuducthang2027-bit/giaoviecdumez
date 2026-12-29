@@ -129,14 +129,20 @@ function handle_(p) {
       if (!t) return {};
       need(coTren_(me, t, read_('Staff')) || (t.createdBy === me.id && t.status !== 'completed'));
       remove_('Tasks', d.id);
+      remove_('Trips', d.id);
       ['Lịch sử Công việc', 'Điều vận Xe'].forEach(x => catDong_(x, d.id, me));
       return {};
     }
-    case 'trips': need(canTruck); return {trips:chuyen_(), from:XE_TU_NGAY, url:!isAdmin ? '' : 'https://docs.google.com/spreadsheets/d/' + xeSheet_() + '/edit#gid=' + XE_GID};
+    case 'trips': {
+      need(canTruck);
+      let tuSheet = [], loi = '';
+      try { tuSheet = chuyen_(); } catch (err) { loi = String(err.message || err); console.error('chuyen_: ' + loi); }
+      return {trips:chuyenViec_().concat(tuSheet).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0), sheetError:loi, from:XE_TU_NGAY, url:!isAdmin ? '' : 'https://docs.google.com/spreadsheets/d/' + xeSheet_() + '/edit#gid=' + XE_GID};
+    }
     case 'drivers': need(canTruck); return {drivers:taiXe_()};
     case 'saveTrip': {
       need(canTruck);
-      const c = chuyen_().find(x => x.id === d.id);
+      const viec = read_('Tasks').find(t => t.id === d.id), c = viec ? xeCuaViec_(viec, read_('Trips').find(x => x.id === d.id)) : chuyen_().find(x => x.id === d.id);
       if (!c || !XE_TRANG_THAI[d.status]) throw new Error('Không tìm thấy chuyến xe, bấm tải lại');
       if (!isAdmin) d.departedAt = d.status === 'wait' ? '' : c.departedAt || d.departedAt;   // giờ khởi hành quyết định hạn 4 ngày, chỉ admin sửa
       const v = {id:c.id, date:c.date, route:c.from + ' - ' + c.to, status:d.status, place:String(d.place || '').trim().slice(0, 100), note:'', plate:String(d.plate || '').trim().toUpperCase().slice(0, 20), driver:String(d.driver || '').trim().slice(0, 80), phone:String(d.phone || '').replace(/\D/g, '').slice(0, 15),
@@ -145,6 +151,11 @@ function handle_(p) {
       ghi_('Điều vận Xe', 'Mã chuyến', c.id, {'Ngày':c.date, 'Loại chuyến':c.type, 'Chi nhánh / NCC':c.to, 'Trạng thái xe':XE_TRANG_THAI[d.status],
         'Biển số xe':v.plate, 'Dự kiến về kho':d.dueText ? String(d.dueText).slice(0, 20) : '',
         'Thực tế về kho':d.status === 'back' ? ngay_(new Date(), 'yyyy-MM-dd HH:mm') : '', 'Người cập nhật & Ghi chú':[me.fullname, c.partner, v.driver && 'tài xế ' + v.driver, v.phone, v.place && 'vị trí ' + v.place].filter(Boolean).join(' - ')});
+      if (viec) {   // xe của một việc: ghi biển số vào việc và để lại lịch sử
+        viec.truck = v.plate; viec.updatedAt = v.updatedAt;
+        upsert_('Tasks', viec);
+        nhatKy_(viec.id, me, 'truck', [v.status, v.plate, v.driver, v.place].map(x => String(x).replace(/\|/g, ' ')).join('|'));
+      }
       return {trip:v};
     }
     case 'forms': need(isAdmin); return {forms:read_('Forms')};
@@ -227,6 +238,11 @@ function all_(me) {
     canTask:canTask_(s), canTruck:canTruck_(s), code:me.role === 'admin' ? s.code : '', title:me.role === 'admin' ? s.title : '', phone:canTask_(me) || s.id === me.id ? s.phone || '' : ''}));
   const tasks = read_('Tasks').map(t => Object.assign(t, {progress:Number(t.progress) || 0,
     returning:String(t.returning) === 'true', completedAt:t.completedAt || null}));
+  // Thông tin xe đi kèm việc; số điện thoại tài xế chỉ cho người liên quan
+  const xe = {};
+  read_('Trips').forEach(x => xe[x.id] = x);
+  tasks.forEach(t => { const x = xe[t.id]; if (x) t.xe = {status:x.status, place:x.place, driver:x.driver, departedAt:x.departedAt, by:x.by, updatedAt:x.updatedAt,
+    phone:canTask_(me) || canTruck_(me) || t.createdBy === me.id || t.assigneeId === me.id ? x.phone : ''}; });
   const logs = me.role === 'admin'
     ? read_('Logs').slice(-200).reverse().map(l => Object.assign(l, {success:String(l.success) === 'true'})) : [];
   const xem = {};
@@ -301,7 +317,7 @@ function ghiViec_(t, me) {
     'Người giao': me.fullname, 'Người phụ trách': p ? p.fullname : '', 'Hạng mục kho': LOAI_VIEC[t.kind] ? LOAI_VIEC[t.kind] + (t.hubId && t.hubId !== 'pap' ? ' - ' + DIEM[t.hubId] : '') : t.truck ? 'Vận chuyển' : 'Công việc kho', 'Nội dung công việc': t.title,
     'Mức ưu tiên': {high:'Cao', medium:'Trung bình', low:'Thấp'}[t.priority] || '', 'Trạng thái': daXong ? 'Hoàn thành' : t.status === 'review' ? 'Chờ duyệt' : t.status === 'pending' ? 'Chưa làm' : 'Đang làm',
     'Tiến độ (%)': (Number(t.progress) || 0) / 100, 'Đánh giá hạn': moc > hanChu ? 'Quá hạn' : daXong ? 'Đúng hạn' : 'Trong hạn', 'Ghi chú & Đánh giá': t.notes || ''});
-  if (t.truck) ghi_('Điều vận Xe', 'Mã chuyến', t.id, {
+  if (t.truck && !read_('Trips').some(x => x.id === t.id)) ghi_('Điều vận Xe', 'Mã chuyến', t.id, {
     'Ngày': ngay_(tao, 'yyyy-MM-dd'), 'Loại chuyến': 'Xuất hàng', 'Biển số xe': t.truck, 'Chi nhánh / NCC': DIEM[t.hubId] || '', 'Trạng thái xe': daXong ? 'Đã về kho' : String(t.returning) === 'true' ? 'Đang quay về' : 'Đang di chuyển',
     'Dự kiến về kho': hanChu, 'Thực tế về kho': xong ? ngay_(xong, 'yyyy-MM-dd HH:mm') : '', 'Người cập nhật & Ghi chú': me.fullname + (t.notes ? ' - ' + t.notes : '')});
 }
@@ -326,6 +342,17 @@ function dongBoSheet() {
 const xeSheet_ = () => PropertiesService.getScriptProperties().getProperty('XE_SHEET') || '';
 const XE_GID = 257444868, XE_TU_NGAY = '2026-12-27';   // chuyến trước ngày này không lấy
 const XE_TRANG_THAI = {wait:'Chưa khởi hành', depart:'Đã khởi hành', moving:'Đang đi', arrived:'Đã đến điểm đến', unload:'Đang dỡ hàng', return:'Đang quay trở về', back:'Đã về kho'};
+// Việc loại "Điều hành đặt xe" hoặc việc đã có biển số cũng là một chuyến xe
+function xeCuaViec_(t, v) {
+  v = v || {};
+  return {id:t.id, src:'task', date:String(t.deadline).slice(0, 10), type:'Giao việc', from:'Dumez', to:DIEM[t.hubId] || 'Dumez', goods:t.title + (t.notes ? '. ' + t.notes : ''), plan:'', partner:'', status:v.status || 'wait', place:v.place || '',
+    updatedAt:v.updatedAt || '', by:v.by || '', plate:t.truck || '', driver:v.driver || '', phone:v.phone || '', departedAt:v.departedAt || ''};
+}
+function chuyenViec_() {
+  const da = {};
+  read_('Trips').forEach(x => da[x.id] = x);
+  return read_('Tasks').filter(t => da[t.id] || ((t.kind === 'truck' || t.truck) && t.status !== 'completed' && String(t.deadline).slice(0, 10) >= XE_TU_NGAY)).map(t => xeCuaViec_(t, da[t.id]));
+}
 function chuyen_() {
   const ss = SpreadsheetApp.openById(xeSheet_()), sh = ss.getSheets().filter(x => x.getSheetId() === XE_GID)[0];
   if (!sh || sh.getLastRow() < 5) return [];
