@@ -133,6 +133,7 @@ tr:last-child td{border-bottom:0}
 .plate{display:inline-block;border:1.5px solid var(--ink);border-radius:3px;padding:0 7px;background:#fff;font-weight:700;letter-spacing:.03em}.plate.big{font-size:20px;padding:2px 11px}
 #tr-table td{vertical-align:top}#tr-table tr.sel td{background:var(--soft)}#tr-table .inp{min-height:38px;padding:6px 10px}#tr-table td:nth-child(5){width:190px}#tr-table td:nth-child(6){width:210px}.goods>div{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:36ch}
 #tr-table .st-depart,#tr-table .st-moving{border-left:4px solid var(--info)}#tr-table .st-arrived,#tr-table .st-unload{border-left:4px solid #7c5cc4}#tr-table .st-return{border-left:4px solid var(--brand)}#tr-table .st-back{border-left:4px solid var(--ok)}
+#panel-map.loc{display:flex;flex-direction:column-reverse;gap:16px}#panel-map.loc>.panel{margin-top:0!important}
 .sug{position:fixed;z-index:95;max-height:220px;overflow:auto;background:#fff;border:1px solid #cfcac5;border-radius:6px;box-shadow:0 8px 22px rgba(28,25,23,.16)}.sug button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;font-size:14px}.sug button:hover,.sug button.on{background:var(--soft)}
 .legend .ut::before{content:'↶';width:auto;height:auto;background:none;font-weight:700}.mk:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .sg{display:grid;grid-template-columns:minmax(340px,1fr) minmax(0,680px);gap:16px;align-items:start}.sg-view{overflow:auto;background:#dedbd7;border-radius:8px;padding:18px}.sg-p,.sg-t{display:flex;gap:10px;align-items:center;margin-bottom:8px}.sg-p strong{display:block}.sg-p .inp{width:auto}.sg-t{align-items:flex-start}.sg-t .num{padding-top:9px;min-width:16px}.sg-t .inp{min-height:58px}
@@ -289,7 +290,7 @@ tr:last-child td{border-bottom:0}
       <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
       <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span><b id="badge-late" class="hidden"></b></button>
       <button type="button" data-tab="review" class="need-admin" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span><b id="badge-review" class="hidden"></b></button>
-      <button type="button" data-tab="map" class="need-admin" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
+      <button type="button" data-tab="map" class="need-truck" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
       <button type="button" data-tab="wa" class="need-admin" onclick="switchTab('wa')"><svg class="i"><use href="#i-message-circle"/></svg><span data-i18n="nav_wa"></span></button>
       <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
       <button type="button" data-tab="sign" class="need-admin" onclick="switchTab('sign')"><svg class="i"><use href="#i-pen"/></svg><span data-i18n="nav_sign"></span></button>
@@ -322,7 +323,7 @@ tr:last-child td{border-bottom:0}
       <div class="panel facts" id="ov-facts"></div>
       <div class="ov"><div><div class="panel"><div class="panel-h"><h2 data-i18n="ov_now"></h2></div><div id="ov-now"></div></div></div>
       <div><div class="panel"><div class="panel-h"><h2 data-i18n="ov_load"></h2></div><div id="ov-load" style="padding:6px 0"></div><div class="key" style="padding:4px 18px 16px;margin:0"><span style="--c:var(--ok)" data-i18n="status_completed"></span><span style="--c:#e9a15b" data-i18n="rep_open"></span><span style="--c:var(--err)" data-i18n="status_overdue"></span></div></div>
-      <div class="panel need-admin"><div class="panel-h"><h2 data-i18n="fleet_panel_title"></h2></div><div id="ov-trips"></div></div></div></div>
+      <div class="panel need-truck"><div class="panel-h"><h2 data-i18n="fleet_panel_title"></h2></div><div id="ov-trips"></div></div></div></div>
     </section>
 
     <section id="panel-review" class="tab-panel hidden"><div class="panel" id="review-list"></div></section>
@@ -401,7 +402,7 @@ tr:last-child td{border-bottom:0}
     <button type="button" data-tab="overview" onclick="switchTab('overview')"><svg class="i"><use href="#i-layout-dashboard"/></svg><span data-i18n="nav_overview"></span></button>
     <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><svg class="i"><use href="#i-list-checks"/></svg><span data-i18n="nav_tasks"></span></button>
     <button type="button" data-tab="review" class="need-admin" onclick="switchTab('review')"><svg class="i"><use href="#i-circle-check"/></svg><span data-i18n="nav_review"></span></button>
-    <button type="button" data-tab="map" class="need-admin" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
+    <button type="button" data-tab="map" class="need-truck" onclick="switchTab('map')"><svg class="i"><use href="#i-truck"/></svg><span data-i18n="nav_map"></span></button>
     <button type="button" data-tab="report" onclick="switchTab('report')"><svg class="i"><use href="#i-chart-column"/></svg><span data-i18n="nav_report"></span></button>
   </nav>
 </div>
@@ -442,7 +443,8 @@ tr:last-child td{border-bottom:0}
       <label class="field"><span data-i18n="staff_username"></span><input class="inp" id="staff-username" autocapitalize="none" autocomplete="off" required></label>
       <label class="field"><span data-i18n="staff_password"></span><input class="inp" id="staff-password" type="password" autocomplete="new-password" minlength="8"><small class="muted" id="staff-password-note"></small></label>
       <div class="wide" style="display:flex;flex-direction:column;gap:10px"><span class="lab" data-i18n="staff_perms"></span>
-        <label class="check"><input type="checkbox" id="staff-can-task"><span data-i18n="perm_task"></span></label><small class="muted" data-i18n="perm_note"></small></div>
+        <label class="check"><input type="checkbox" id="staff-can-task"><span data-i18n="perm_task"></span></label>
+        <label class="check"><input type="checkbox" id="staff-can-truck"><span data-i18n="perm_truck"></span></label><small class="muted" data-i18n="perm_note"></small></div>
     </div>
     <footer><button class="btn btn-main grow" id="btn-submit-staff" data-i18n="btn_save_staff"></button><button type="button" class="btn btn-line" onclick="closeDrawers()" data-i18n="btn_cancel"></button></footer>
   </form>
@@ -514,9 +516,9 @@ tr:last-child td{border-bottom:0}
         staff_username: `Tên đăng nhập`,
         staff_perms: `Chức năng được phép dùng`,
         perm_task: `Duyệt, sửa, xóa việc của mọi người`,
-        perm_truck: `Cập nhật xe & tiến độ mọi chuyến`,
+        perm_truck: `Định vị xe: cập nhật vị trí và trạng thái chuyến xe`,
         perm_task_short: ``,
-        perm_truck_short: `Cập nhật xe`,
+        perm_truck_short: `Định vị xe`,
         role_admin: `Quản trị (Admin)`,
         role_deputy: `Phó phòng`,
         role_warehouse_chief: `Trưởng kho`,
@@ -586,9 +588,9 @@ tr:last-child td{border-bottom:0}
         staff_username: `Username`,
         staff_perms: `Allowed functions`,
         perm_task: `Approve, edit and delete everyone's tasks`,
-        perm_truck: `Update trucks & progress on any trip`,
+        perm_truck: `Truck tracking: update truck location and status`,
         perm_task_short: ``,
-        perm_truck_short: `Update trucks`,
+        perm_truck_short: `Truck tracking`,
         role_admin: `Admin`,
         role_deputy: `Deputy Manager`,
         role_warehouse_chief: `Warehouse Chief`,
@@ -658,9 +660,9 @@ tr:last-child td{border-bottom:0}
         staff_username: `Non itilizatè`,
         staff_perms: `Fonksyon ki pèmèt`,
         perm_task: `Apwouve, modifye, efase travay tout moun`,
-        perm_truck: `Mete kamyon ak pwogrè ajou sou tout vwayaj`,
+        perm_truck: `Swiv kamyon: mete kote ak estati kamyon yo ajou`,
         perm_task_short: ``,
-        perm_truck_short: `Mete kamyon ajou`,
+        perm_truck_short: `Swiv kamyon`,
         role_admin: `Administratè (Admin)`,
         role_deputy: `Vis-Chèf`,
         role_warehouse_chief: `Chèf Depo`,
@@ -700,7 +702,7 @@ tr:last-child td{border-bottom:0}
       per_week: ['Theo tuần', 'Weekly', 'Pa semèn'], per_month: ['Theo tháng', 'Monthly', 'Pa mwa'], month_n: ['Tháng {n}', 'Month {n}', 'Mwa {n}'], print: ['In / lưu PDF', 'Print / save PDF', 'Enprime / PDF'],
       p_title: ['BÁO CÁO KẾT QUẢ GIAO VIỆC', 'TASK RESULTS REPORT', 'RAPÒ REZILTA TRAVAY'], p_co: ['CÔNG TY NATCOM', 'NATCOM S.A.', 'NATCOM S.A.'], p_dept: ['PHÒNG QUẢN LÝ TÀI SẢN', 'ASSET DEPARTMENT', 'DEPATMAN JESYON BYEN'], p_no: ['Số:', 'No.:', 'Nº:'], p_rep: ['CỘNG HOÀ HAITI', 'REPUBLIC OF HAITI', 'REPIBLIK AYITI'], p_motto: ['Tự do – Bình đẳng – Bác ái', 'Liberty – Equality – Fraternity', 'Libète – Egalite – Fratènite'],
       p_1: ['I. Kết quả chung', 'I. Overall results', 'I. Rezilta jeneral'], p_2: ['II. Kết quả từng người', 'II. Results by person', 'II. Rezilta pa moun'], p_3: ['III. Danh sách công việc', 'III. Task list', 'III. Lis travay'], p_next: ['Kỳ sau', 'Next period', 'Pwochen peryòd'], p_prev: ['Kỳ trước', 'Previous period', 'Peryòd anvan'], p_now: ['Kỳ này', 'This period', 'Peryòd sa a'], p_item: ['Chỉ tiêu', 'Indicator', 'Endikatè'], p_sign: ['TRƯỞNG PHÒNG QLTS', 'HEAD OF ASSET DEPARTMENT', 'CHÈF DEPATMAN BYEN'], p_sign2: ['(Ký, ghi rõ họ tên)', '(Signature and full name)', '(Siyati ak non konplè)'], no_col: ['STT', 'No.', 'Nº'],
-      nav_sign: ['Trình ký', 'For signature', 'Pou siyen'], perm_task_short: ['Duyệt mọi việc', 'Approves all tasks', 'Apwouve tout travay'], perm_all: ['Toàn quyền', 'Full access', 'Tout dwa'], perm_base: ['Tạo và làm việc', 'Create and do tasks', 'Kreye ak fè travay'], perm_note: ['Mọi tài khoản đều xem được Tổng quan, Công việc, Báo cáo và tạo việc giao cho người khác. Các mục còn lại chỉ admin thấy.', 'Every account can see Overview, Tasks and Report and assign tasks to others. The other sections are admin only.', 'Tout kont ka wè Apèsi, Travay, Rapò epi bay lòt moun travay. Lòt seksyon yo se pou admin sèlman.'],
+      nav_loc: ['Vị trí xe', 'Truck location', 'Kote kamyon yo'], nav_sign: ['Trình ký', 'For signature', 'Pou siyen'], perm_task_short: ['Duyệt mọi việc', 'Approves all tasks', 'Apwouve tout travay'], perm_all: ['Toàn quyền', 'Full access', 'Tout dwa'], perm_base: ['Tạo và làm việc', 'Create and do tasks', 'Kreye ak fè travay'], perm_note: ['Mọi tài khoản đều xem được Tổng quan, Công việc, Báo cáo và tạo việc giao cho người khác. Người có quyền Định vị xe thấy thêm Chuyến xe. Các mục còn lại chỉ admin thấy.', 'Every account can see Overview, Tasks and Report and assign tasks to others. Truck tracking adds the Trucks section. The rest is admin only.', 'Tout kont ka wè Apèsi, Travay, Rapò epi bay lòt moun travay. Swiv kamyon ajoute seksyon Kamyon. Lòt yo se pou admin sèlman.'],
       staff_code: ['Mã nhân viên', 'Staff code', 'Kòd anplwaye'], staff_title: ['Chức danh', 'Position', 'Pòs'], by_new: ['Người giao', 'Assigned by', 'Moun ki bay li'],
       tr_wait: ['Chưa khởi hành', 'Not departed', 'Poko pati'], tr_depart: ['Đã khởi hành', 'Departed', 'Pati'], tr_moving: ['Đang đi', 'On the way', 'Sou wout'], tr_arrived: ['Đã đến điểm đến', 'Arrived', 'Rive'], tr_unload: ['Đang dỡ hàng', 'Unloading', 'Ap dechaje'], tr_return: ['Đang quay trở về', 'Returning', 'Ap tounen'], tr_back: ['Đã về kho', 'Back at depot', 'Tounen nan depo'],
       tr_g_all: ['Tất cả', 'All', 'Tout'], tr_g_wait: ['Chưa đi', 'Not departed', 'Poko pati'], tr_g_road: ['Trên đường', 'On the way', 'Sou wout'], tr_g_dest: ['Tại điểm đến', 'At destination', 'Nan destinasyon'], tr_g_ret: ['Quay về', 'Returning', 'Ap tounen'], tr_g_late: ['Quá hạn', 'Overdue', 'An reta'], tr_g_back: ['Đã về', 'Back', 'Tounen'],
@@ -1354,9 +1356,10 @@ tr:last-child td{border-bottom:0}
     // Tích sẵn chức năng theo vai trò, hoặc theo quyền đã lưu khi sửa một nhân sự
     function applyRolePermDefaults(saved) {
       const role = document.getElementById(`staff-role`).value;
-      const task = document.getElementById(`staff-can-task`);
+      const task = document.getElementById(`staff-can-task`), truck = document.getElementById(`staff-can-truck`);
       task.checked = saved ? saved.canTask : role !== `staff`;
-      task.disabled = role === `admin`;
+      truck.checked = role === `admin` || Boolean(saved && saved.canTruck);
+      task.disabled = truck.disabled = role === `admin`;
     }
 
     async function deleteStaffWithConfirm(staffId, btnEl) {
@@ -1615,7 +1618,7 @@ tr:last-child td{border-bottom:0}
       document.querySelectorAll(`[data-ph]`).forEach(el => { el.placeholder = t(el.dataset.ph); });
       document.querySelectorAll(`[data-al]`).forEach(el => { el.setAttribute(`aria-label`, t(el.dataset.al)); });
       $id(`mute-label`).textContent = t(isAudioMuted ? `sound_off` : `sound_on`);
-      $id(`page-title`).textContent = t(`nav_${currentTab}`);
+      $id(`page-title`).textContent = t(navKey(currentTab));
       if (currentUser) $id(`me-role`).textContent = getRoleLabel(currentUser.role);
       updateSyncBadgeUI();
     }
@@ -1651,11 +1654,15 @@ tr:last-child td{border-bottom:0}
       $id(`me-name`).textContent = currentUser.fullname;
       $id(`btn-notify`).classList.toggle(`hidden`, typeof Notification === `undefined` || Notification.permission === `granted`);
       document.querySelectorAll(`.need-admin`).forEach(b => b.classList.toggle(`hidden`, !isAdminUser()));
+      document.querySelectorAll(`[data-tab=map] span`).forEach(x => { x.dataset.i18n = navKey(`map`); });
+      $id(`panel-map`).classList.toggle(`loc`, !isAdminUser());
+      document.querySelectorAll(`.need-truck`).forEach(b => b.classList.toggle(`hidden`, !currentUser.canTruck));
       populateSelects();
       applyTranslations();
       switchTab(`overview`);
       checkDeadlines();
-      if (isAdminUser()) { loadPortalContacts(); loadTrips(); }
+      if (isAdminUser()) loadPortalContacts();
+      if (currentUser.canTruck) loadTrips();
     }
 
     function handleLogout() {
@@ -1676,8 +1683,10 @@ tr:last-child td{border-bottom:0}
       $id(`side-veil`).classList.toggle(`hidden`, !open);
     }
 
+    // Người chỉ có quyền Định vị xe thấy tab tên "Vị trí xe", bảng cập nhật nằm trên bản đồ
+    const navKey = tab => tab === `map` && currentUser && !isAdminUser() ? `nav_loc` : `nav_${tab}`;
     function switchTab(tab) {
-      if (![`overview`, `tasks`, `report`].includes(tab) && !isAdminUser()) tab = `overview`;
+      if (![`overview`, `tasks`, `report`].includes(tab) && !isAdminUser() && !(tab === `map` && currentUser.canTruck)) tab = `overview`;
       currentTab = tab;
       toggleSide(false);
       document.querySelectorAll(`[data-tab]`).forEach(b => {
@@ -1685,7 +1694,7 @@ tr:last-child td{border-bottom:0}
         b.dataset.tab === tab ? b.setAttribute(`aria-current`, `page`) : b.removeAttribute(`aria-current`);
       });
       document.querySelectorAll(`.tab-panel`).forEach(p => p.classList.toggle(`hidden`, p.id !== `panel-${tab}`));
-      $id(`page-title`).textContent = t(`nav_${tab}`);
+      $id(`page-title`).textContent = t(navKey(tab));
       renderAllViews();
       if (tab === `map`) { renderTrips(); loadTrips(); }
       if (tab === `sign`) loadForms();
@@ -2163,7 +2172,7 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     function renderStaffTable() {
       $id(`staff-table-tbody`).innerHTML = appState.staff.map(s => {
-        const perms = s.role === `admin` ? t(`perm_all`) : s.canTask ? t(`perm_task_short`) : t(`perm_base`), id = escapeHtml(s.id);
+        const perms = s.role === `admin` ? t(`perm_all`) : [t(s.canTask ? `perm_task_short` : `perm_base`), s.canTruck && t(`perm_truck_short`)].filter(Boolean).join(`, `), id = escapeHtml(s.id);
         return `<tr><td><strong>${escapeHtml(s.fullname)}</strong></td><td>${escapeHtml(getRoleLabel(s.role))}</td><td>${escapeHtml(s.username)}</td><td class="num">${waPhone(s.phone) ? `+${waPhone(s.phone)}` : `<button type="button" class="btn btn-text btn-sm" onclick="openStaffForm('${id}')">${escapeHtml(t(`wa_addphone`))}</button>`}</td><td>${escapeHtml(s.zone || `-`)}</td><td>${escapeHtml(perms || `-`)}</td><td><div class="acts"><button type="button" class="btn btn-text btn-sm" onclick="openStaffForm('${id}')">${escapeHtml(t(`btn_edit`))}</button>${s.id === `st_admin` ? `` : `<button type="button" class="btn btn-del btn-sm" onclick="deleteStaffWithConfirm('${id}',this)">${escapeHtml(t(`btn_delete`))}</button>`}</div></td></tr>`;
       }).join(``);
     }
@@ -2185,7 +2194,7 @@ tr:last-child td{border-bottom:0}
       const role = $id(`staff-role`).value, btn = $id(`btn-submit-staff`);
       const data = { id: $id(`staff-edit-id`).value || `st_${Date.now()}`, fullname: $id(`staff-fullname`).value.trim(), role, zone: $id(`staff-zone`).value.trim(), username: $id(`staff-username`).value.trim(),
         phone: waPhone($id(`staff-phone`).value) || $id(`staff-phone`).value.replace(/\D/g, ``), password: $id(`staff-password`).value,
-        canTask: role === `admin` || $id(`staff-can-task`).checked, code: $id(`staff-code`).value.trim(), title: $id(`staff-title`).value.trim() };
+        canTask: role === `admin` || $id(`staff-can-task`).checked, canTruck: role === `admin` || $id(`staff-can-truck`).checked, code: $id(`staff-code`).value.trim(), title: $id(`staff-title`).value.trim() };
       btn.disabled = true; btn.textContent = t(`saving`);
       try {
         await callApi({ action: `upsertStaff`, data });
@@ -2324,7 +2333,7 @@ tr:last-child td{border-bottom:0}
     const dmy = v => String(v || ``).slice(0, 10).split(`-`).reverse().join(`/`);
 
     async function loadTrips(notify) {
-      if (!isAdminUser()) return;
+      if (!currentUser || !currentUser.canTruck) return;
       try {
         const j = await callApi({ action: `trips` });
         const sel = tripSel;
@@ -2344,6 +2353,7 @@ tr:last-child td{border-bottom:0}
       const e = escapeHtml;
       $id(`tr-chips`).innerHTML = Object.keys(TRIP_GROUPS).map(k => `<button type="button" class="chip ${k === `late` ? `bad` : ``} ${tripFilter === k ? `on` : ``}" aria-pressed="${tripFilter === k}" onclick="tripFilter='${k}';renderTrips()">${e(t(`tr_g_${k}`))}<b class="num">${trips.filter(TRIP_GROUPS[k]).length}</b></button>`).join(``);
       $id(`tr-sheet`).href = tripUrl || `#`;
+      $id(`tr-sheet`).classList.toggle(`hidden`, !tripUrl);
       const list = trips.filter(TRIP_GROUPS[tripFilter]), none = $id(`tr-none`);
       $id(`tr-table`).classList.toggle(`hidden`, !list.length);
       none.classList.toggle(`hidden`, Boolean(list.length));
@@ -2430,10 +2440,10 @@ tr:last-child td{border-bottom:0}
       const known = [...new Map(trips.filter(k => k.plate).map(k => [k.plate, k])).values()], names = [...new Set(trips.map(k => k.driver).filter(Boolean))];
       box.innerHTML = `<div class="pad"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${x.plate ? `<span class="plate big">${e(x.plate)}</span>` : `<strong style="font-size:17px">${e(t(`tr_noplate`))}</strong>`}${limitTag(x)}</div>
         <dl class="dl">${row(`tr_driver`, x.driver ? `<strong>${e(x.driver)}</strong>` : `<span class="muted">${e(t(`tr_nodriver`))}</span>`)}${row(`tr_phone`, ph ? `<a href="tel:+${ph}">+${ph}</a> <a class="btn btn-text btn-sm" style="color:var(--wa)" target="_blank" rel="noopener" href="https://wa.me/${ph}">WhatsApp</a>` : ``)}${row(`tr_route`, `${e(tripPlace(x.from))} → ${e(tripPlace(x.to))}`)}${row(`col_status`, e(t(`tr_${x.status}`)))}${row(`tr_place`, e(x.place))}${row(`tr_dep`, tripOut(x) || x.departedAt ? formatDateTimeShort(tripStart(x)) : ``)}${row(`tr_due`, tripOut(x) ? formatDateTimeShort(tripDue(x)) : ``)}${row(`tr_partner`, e(x.partner))}${row(`tr_goods`, e(x.goods))}${row(`tr_plan`, e(x.plan))}</dl>
-        <form class="sec grid2" onsubmit="saveTripCard(event,'${e(x.id)}')"><label class="field"><span>${e(t(`tr_plate`))}</span><input class="inp" name="plate" list="dl-plate" maxlength="20" value="${e(x.plate)}" onchange="fillDriver(this)"></label><label class="field"><span>${e(t(`tr_driver`))}</span><input class="inp" name="driver" list="dl-driver" maxlength="80" value="${e(x.driver)}"></label>
+        ${!isAdminUser() ? `` : `<form class="sec grid2" onsubmit="saveTripCard(event,'${e(x.id)}')"><label class="field"><span>${e(t(`tr_plate`))}</span><input class="inp" name="plate" list="dl-plate" maxlength="20" value="${e(x.plate)}" onchange="fillDriver(this)"></label><label class="field"><span>${e(t(`tr_driver`))}</span><input class="inp" name="driver" list="dl-driver" maxlength="80" value="${e(x.driver)}"></label>
         <label class="field"><span>${e(t(`tr_phone`))}</span><input class="inp" name="phone" type="tel" maxlength="20" value="${e(x.phone)}"></label><label class="field"><span>${e(t(`tr_dep`))}</span><input class="inp" name="departedAt" type="datetime-local" value="${e(x.departedAt)}"></label>
         <button class="btn btn-main wide">${e(t(`tr_save`))}</button></form>
-        <datalist id="dl-plate">${known.map(k => `<option value="${e(k.plate)}">${e(k.driver)}</option>`).join(``)}</datalist><datalist id="dl-driver">${names.map(n => `<option value="${e(n)}">`).join(``)}</datalist></div>`;
+        <datalist id="dl-plate">${known.map(k => `<option value="${e(k.plate)}">${e(k.driver)}</option>`).join(``)}</datalist><datalist id="dl-driver">${names.map(n => `<option value="${e(n)}">`).join(``)}</datalist>`}</div>`;
     }
     function fillDriver(inp) { const k = trips.find(x => x.plate && fold(x.plate) === fold(inp.value) && x.driver), f = inp.form; if (k && !f.driver.value) { f.driver.value = k.driver; f.phone.value = k.phone; } }
     async function saveTripCard(ev, id) {

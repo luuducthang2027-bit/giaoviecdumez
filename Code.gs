@@ -17,8 +17,8 @@ function coTren_(me, t, nguoi) {
   const cap = id => { const p = nguoi.find(s => s.id === id); return p ? CAP[p.role] || 1 : 0; }, giao = cap(t.createdBy);
   return cap(t.assigneeId) <= CAP[me.role] && (giao === CAP.admin || giao <= CAP[me.role]);
 }
-// Chuyến xe, trình ký, chờ duyệt, nhắn tin, quản trị: chỉ admin
-const canTruck_ = s => s.role === 'admin';
+// Định vị xe: admin cấp riêng từng người, chỉ sửa được vị trí và trạng thái. Trình ký, chờ duyệt, nhắn tin, quản trị: chỉ admin.
+const canTruck_ = s => s.role === 'admin' || s.canTruck === 'true';
 
 // Đặt lại mật khẩu admin: ghi mật khẩu vào cột B dòng "admin" của tab "Phân quyền Tài khoản",
 // chọn hàm datLaiAdmin rồi bấm Chạy. Mật khẩu không nằm trong mã nguồn.
@@ -132,11 +132,12 @@ function handle_(p) {
       ['Lịch sử Công việc', 'Điều vận Xe'].forEach(x => catDong_(x, d.id, me));
       return {};
     }
-    case 'trips': need(isAdmin); return {trips:chuyen_(), from:XE_TU_NGAY, url:'https://docs.google.com/spreadsheets/d/' + xeSheet_() + '/edit#gid=' + XE_GID};
+    case 'trips': need(canTruck); return {trips:chuyen_(), from:XE_TU_NGAY, url:!isAdmin ? '' : 'https://docs.google.com/spreadsheets/d/' + xeSheet_() + '/edit#gid=' + XE_GID};
     case 'saveTrip': {
-      need(isAdmin);
+      need(canTruck);
       const c = chuyen_().find(x => x.id === d.id);
       if (!c || !XE_TRANG_THAI[d.status]) throw new Error('Không tìm thấy chuyến xe, bấm tải lại');
+      if (!isAdmin) Object.assign(d, {plate:c.plate, driver:c.driver, phone:c.phone, departedAt:d.status === 'wait' ? '' : c.departedAt || d.departedAt});
       const v = {id:c.id, date:c.date, route:c.from + ' - ' + c.to, status:d.status, place:String(d.place || '').trim().slice(0, 100), note:'', plate:String(d.plate || '').trim().toUpperCase().slice(0, 20), driver:String(d.driver || '').trim().slice(0, 80), phone:String(d.phone || '').replace(/\D/g, '').slice(0, 15),
         departedAt:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(d.departedAt) ? d.departedAt : '', updatedAt:new Date().toISOString(), by:me.fullname};
       upsert_('Trips', v);
@@ -171,7 +172,7 @@ function handle_(p) {
       if (list.some(s => s.id !== d.id && s.username.toLowerCase() === name)) throw new Error('Tên đăng nhập đã tồn tại');
       const rec = {id:d.id, fullname:d.fullname, role:d.role, zone:d.zone, username:name,
         salt: old ? old.salt : '', hash: old ? old.hash : '',
-        canTask: d.canTask === true, canTruck: d.role === 'admin', code: String(d.code || '').trim().slice(0, 20), title: String(d.title || '').trim().slice(0, 80), phone: String(d.phone || '').replace(/\D/g, '')};
+        canTask: d.canTask === true, canTruck: d.role === 'admin' || d.canTruck === true, code: String(d.code || '').trim().slice(0, 20), title: String(d.title || '').trim().slice(0, 80), phone: String(d.phone || '').replace(/\D/g, '')};
       if (d.id === 'st_admin') { rec.role = 'admin'; rec.username = 'admin'; }
       if (d.password) {
         if (d.password.length < 8) throw new Error('Mật khẩu tối thiểu 8 ký tự');
