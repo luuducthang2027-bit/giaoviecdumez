@@ -350,15 +350,15 @@ function chuyen_() {
 // Gợi ý xe, tài xế: tab VanChuyen của file biên bản bàn giao (mã file ở thuộc tính HANDOVER_SHEET), thêm người chỉ có trong BienBan.
 // Chỉ đọc. Không lấy số giấy tờ tùy thân.
 function taiXe_() {
-  const cache = CacheService.getScriptCache(), san = cache.get('tai_xe');
+  const cache = CacheService.getScriptCache(), san = cache.get('tai_xe_2');
   if (san) return JSON.parse(san);
   const ma = PropertiesService.getScriptProperties().getProperty('HANDOVER_SHEET');
   if (!ma) return [];
   const ss = SpreadsheetApp.openById(ma), kq = [], da = {};
-  const them = (ten, xe, viTri, sdt) => {
+  const them = (ten, xe, viTri, sdt, chat) => {
     const m = String(xe).toUpperCase().match(/[A-Z]{1,3}[- ]?\d{2,6}/), plate = m && m[0] !== 'ABC-123' ? m[0].replace(' ', '-') : '';
     const name = String(ten).replace(/\s+/g, ' ').trim(), khoa = name.toLowerCase() + '|' + plate;
-    if (!name || da[khoa]) return;
+    if (!name || da[khoa] || /^[A-Z]{1,3}[- ]?\d{2,6}$/i.test(name) || (chat && !(plate && /driver/i.test(viTri)))) return;   // biên bản ghi lệch cột thì bỏ
     da[khoa] = 1;
     kq.push({name:name, plate:plate, phone:String(sdt).split('/')[0].replace(/\D/g, ''), by:/partner/i.test(viTri) ? String(viTri).replace(/^.*partner/i, '').trim() : ''});
   };
@@ -366,9 +366,9 @@ function taiXe_() {
   if (vc && vc.getLastRow() > 1) vc.getRange(2, 1, vc.getLastRow() - 1, 5).getDisplayValues().forEach(r => them(r[0], r[1], r[2], r[4]));
   if (bb && bb.getLastRow() > 1) {
     const dau = bb.getRange(1, 1, 1, bb.getLastColumn()).getDisplayValues()[0].map(x => x.trim()), c = dau.indexOf('Shipping name') + 1;
-    if (c) bb.getRange(2, c, bb.getLastRow() - 1, 5).getDisplayValues().reverse().forEach(r => them(r[0], r[1], r[2], r[4]));
+    if (c) bb.getRange(2, c, bb.getLastRow() - 1, 5).getDisplayValues().reverse().forEach(r => them(r[0], r[1], r[2], r[4], true));
   }
-  try { cache.put('tai_xe', JSON.stringify(kq), 600); } catch (err) { console.error('tai_xe: ' + err); }
+  try { cache.put('tai_xe_2', JSON.stringify(kq), 600); } catch (err) { console.error('tai_xe: ' + err); }
   return kq;
 }
 
