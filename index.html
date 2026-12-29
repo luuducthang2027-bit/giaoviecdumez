@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-q="viec">
+<html lang="en" data-q="viec">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
@@ -844,7 +844,7 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     // 3. STATE MANAGEMENT & PERSISTENCE (SANDBOX + STANDALONE FALLBACK)
     // =========================================================================
-    const STORE_KEY = `natcom_haiti_wh_v3`;
+    const STORE_KEY = `natcom_haiti_wh_v4`;
     // DÁN LINK WEB APP (kết thúc bằng /exec) VÀO ĐÂY
     const GAS_URL = `https://script.google.com/macros/s/AKfycbyfFgNaaUv25pgD6BAah9AFJM4IoKSnmUYaqAPz9OPMe-2Z65okHzs-Y4Voyen-nYv3/exec`;
     let sessionToken = null;
@@ -875,7 +875,7 @@ tr:last-child td{border-bottom:0}
     }
 
     function createDefaultSeedState() {
-      return { initialized: true, lang: `vi`, staff: [], tasks: [], loginLogs: [],
+      return { initialized: true, lang: `en`, staff: [], tasks: [], loginLogs: [],
         sheetsConfig: { gasUrl: GAS_URL, sheetUrl: ``, autoSync: true, lastSyncAt: null, lastSyncStatus: `idle` } };
     }
 
@@ -885,7 +885,7 @@ tr:last-child td{border-bottom:0}
       if (!store) return;
       try {
         store.removeItem(`natcom_haiti_wh_v2`); // xóa dữ liệu cũ có mật khẩu
-        appState.lang = store.getItem(STORE_KEY) || `vi`;
+        appState.lang = store.getItem(STORE_KEY) || `en`;
       } catch (_) {}
     }
 
@@ -1496,7 +1496,11 @@ tr:last-child td{border-bottom:0}
     // =========================================================================
     // 14. EXPORT CSV & UTILITIES
     // =========================================================================
-    function exportTasksCsv() {
+    function exportTasksCsv() {   // file tải về luôn không dùng tiếng Việt
+      const l0 = appState.lang; if (l0 === `vi`) appState.lang = `en`;
+      try { return exportTasksCsv_(); } finally { appState.lang = l0; }
+    }
+    function exportTasksCsv_() {
       const headers = [`ID`, ...[`col_task`, `col_assignee`, `field_hub`, `col_truck`, `col_deadline`, `col_progress`, `col_status`].map(k => t(k))];
       const rows = appState.tasks.map(tk => {
         const st = findStaffById(tk.assigneeId);
@@ -1519,7 +1523,7 @@ tr:last-child td{border-bottom:0}
           content: csv,
           contentType: `text/csv`,
           encoding: `UTF-8`,
-          filename: `natcom_giao_viec_tuan.csv`
+          filename: `natcom_weekly_tasks.csv`
         });
         return;
       }
@@ -1528,7 +1532,7 @@ tr:last-child td{border-bottom:0}
       const url = URL.createObjectURL(blob);
       const a = document.createElement(`a`);
       a.href = url;
-      a.download = `natcom_giao_viec_tuan.csv`;
+      a.download = `natcom_weekly_tasks.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
