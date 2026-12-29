@@ -1,6 +1,6 @@
 const SHEET_ID = '1dm9onUOfoSFuRyjTjnpw2VEPjTStcN_4Qqnvz4Su_do';
 const COLS = {
-  Tasks: ['id','title','assigneeId','priority','hubId','truck','deadline','progress','status','returning','notes','completedAt','updatedAt','notifiedAt','submittedAt','approvedBy','createdBy'],
+  Tasks: ['id','title','assigneeId','priority','hubId','truck','deadline','progress','status','returning','notes','completedAt','updatedAt','notifiedAt','submittedAt','approvedBy','createdBy','kind'],
   Staff: ['id','fullname','role','zone','username','salt','hash','canTask','canTruck','phone','code','title'],
   Logs: ['id','timestamp','username','role','device','success'],
   History: ['id','taskId','at','by','kind','text'],
@@ -86,7 +86,7 @@ function handle_(p) {
       }
       if (!String(moi.title || '').trim()) throw new Error('Chưa nhập nội dung');
       // Mã do trình duyệt gửi lên phải đúng dạng, chặn chèn mã độc vào màn hình người khác
-      if (!/^[\w-]{1,60}$/.test(moi.id) || ['pending','in_progress','returning','review','completed'].indexOf(moi.status) < 0 || (moi.hubId && !DIEM[moi.hubId]) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(moi.deadline || '')) throw new Error('Yêu cầu không hợp lệ');
+      if (!/^[\w-]{1,60}$/.test(moi.id) || ['pending','in_progress','returning','review','completed'].indexOf(moi.status) < 0 || (moi.hubId && !DIEM[moi.hubId]) || (moi.kind && !LOAI_VIEC[moi.kind]) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(moi.deadline || '')) throw new Error('Yêu cầu không hợp lệ');
       ['title','truck','notes'].forEach(k => moi[k] = String(moi[k] == null ? '' : moi[k]).slice(0, k === 'notes' ? 2000 : 300));
       if (!read_('Staff').some(s => s.id === moi.assigneeId)) throw new Error('Chưa chọn người phụ trách');
       moi.createdBy = old ? old.createdBy : me.id;
@@ -236,7 +236,9 @@ function all_(me) {
 
 // ===== Ghi mọi thay đổi trên web sang các tab dễ đọc của Google Sheet =====
 const VAI_TRO = {admin:'Admin', deputy:'Phó phòng', warehouse_chief:'Trưởng kho', staff:'Nhân viên'};
-const DIEM = {pap:'Port-au-Prince (Tổng kho)', cap:'Cap-Haïtien', gon:'Gonaïves', stm:'Saint-Marc', cay:'Les Cayes', jac:'Jacmel', jer:'Jérémie', hin:'Hinche', pdp:'Port-de-Paix', ftl:'Fort-Liberté'};
+// 8 chi nhánh: NOR, NOT, ART, CEN, SUD, OUE01, OUE02, OUE03. Bốn điểm cuối chỉ giữ cho việc cũ.
+const DIEM = {pap:'Port-au-Prince (Tổng kho)', cap:'NOR, Cap-Haïtien', pdp:'NOT, Port-de-Paix', gon:'ART, Gonaïves', hin:'CEN, Hinche', cay:'SUD, Les Cayes', oue1:'OUE01, Pétion-Ville', oue2:'OUE02, Léogâne', oue3:'OUE03, Bon Repos', stm:'Saint-Marc', jac:'Jacmel', jer:'Jérémie', ftl:'Fort-Liberté'};
+const LOAI_VIEC = {truck:'Điều hành đặt xe', prep:'Soạn hàng hóa'};
 function ngay_(d, f) { return d && !isNaN(d) ? Utilities.formatDate(d, 'America/Port-au-Prince', f) : ''; }
 
 // Tìm dòng theo mã ở cột đầu (chưa có thì dùng dòng trống kế tiếp) rồi ghi theo tên cột. Lỗi ở đây không được làm hỏng web.
@@ -294,7 +296,7 @@ function ghiViec_(t, me) {
   const hanChu = String(t.deadline || '').replace('T', ' '), moc = ngay_(xong || new Date(), "yyyy-MM-dd HH:mm");
   ghi_('Lịch sử Công việc', 'Mã việc', t.id, {
     'Tuần': tuan_(t.deadline), 'Ngày giao': ngay_(tao, 'yyyy-MM-dd'), 'Hạn chót': hanChu, 'Ngày hoàn thành': xong ? ngay_(xong, 'yyyy-MM-dd HH:mm') : '',
-    'Người giao': me.fullname, 'Người phụ trách': p ? p.fullname : '', 'Hạng mục kho': t.truck ? 'Vận chuyển' : 'Công việc kho', 'Nội dung công việc': t.title,
+    'Người giao': me.fullname, 'Người phụ trách': p ? p.fullname : '', 'Hạng mục kho': LOAI_VIEC[t.kind] ? LOAI_VIEC[t.kind] + (t.hubId && t.hubId !== 'pap' ? ' - ' + DIEM[t.hubId] : '') : t.truck ? 'Vận chuyển' : 'Công việc kho', 'Nội dung công việc': t.title,
     'Mức ưu tiên': {high:'Cao', medium:'Trung bình', low:'Thấp'}[t.priority] || '', 'Trạng thái': daXong ? 'Hoàn thành' : t.status === 'review' ? 'Chờ duyệt' : t.status === 'pending' ? 'Chưa làm' : 'Đang làm',
     'Tiến độ (%)': (Number(t.progress) || 0) / 100, 'Đánh giá hạn': moc > hanChu ? 'Quá hạn' : daXong ? 'Đúng hạn' : 'Trong hạn', 'Ghi chú & Đánh giá': t.notes || ''});
   if (t.truck) ghi_('Điều vận Xe', 'Mã chuyến', t.id, {
@@ -352,7 +354,7 @@ function lichSu_(cu, moi, me) {
   const chuoi = v => String(v == null ? '' : v);
   if (cu.status !== moi.status) nhatKy_(moi.id, me, moi.status === 'review' ? 'submit' : moi.status === 'completed' ? 'approve' : 'status', moi.status);
   else if (chuoi(Number(cu.progress) || 0) !== chuoi(Number(moi.progress) || 0)) nhatKy_(moi.id, me, 'progress', (Number(cu.progress) || 0) + '% > ' + (Number(moi.progress) || 0) + '%');
-  const doi = ['title','assigneeId','deadline','priority','hubId','truck','notes'].filter(k => chuoi(cu[k]) !== chuoi(moi[k]));
+  const doi = ['title','kind','assigneeId','deadline','priority','hubId','truck','notes'].filter(k => chuoi(cu[k]) !== chuoi(moi[k]));
   if (doi.length) nhatKy_(moi.id, me, 'edit', doi.join(','));
   if (moi.notifiedAt && chuoi(cu.notifiedAt) !== chuoi(moi.notifiedAt)) nhatKy_(moi.id, me, 'notify', '');
 }
