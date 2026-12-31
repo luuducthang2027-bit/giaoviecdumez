@@ -1550,7 +1550,7 @@ tr:last-child td{border-bottom:0}
     function formatDateTimeShort(isoStr) {
       if (!isoStr) return `-`;
       const d = new Date(isoStr);
-      if (Number.isNaN(d.getTime())) return isoStr;
+      if (Number.isNaN(d.getTime())) return escapeHtml(String(isoStr));
       const loc = (appState && appState.lang === `en`) ? `en-GB` : ((appState && appState.lang === `ht`) ? `fr-HT` : `vi-VN`);
       return d.toLocaleString(loc, { day: `2-digit`, month: `2-digit`, hour: `2-digit`, minute: `2-digit`, hour12: false });
     }
